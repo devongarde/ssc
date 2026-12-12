@@ -1,6 +1,6 @@
 ﻿/*                                                                 ,
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ typedef enum { acn_auto, acn_contain, acn_none } e_acn;
 typedef enum { av_sell, av_rent, av_trade, av_meet, av_announce, av_offer, av_wanted, av_event, av_service } e_action;
 typedef enum { at_toggle, at_statusline, at_tooltip, at_highlight } e_actiontype;
 typedef enum { act_insert, act_update, act_delete, act_static, act_unknown } e_activity;
-typedef enum { ea_auto, ea_user } e_actuate;
+typedef enum { ea_none, ea_onload, ea_onrequest, es_other } e_actuate;
 typedef enum { ad_replace, ad_sum } e_additive;
 typedef enum { aftw_at, aftw_from, aftw_to, aftw_with } e_aftw;
 typedef enum { adn_allow_discrete, adn_normal } e_allow_ad_n;
@@ -110,13 +110,15 @@ CONSTEXPR ::std::size_t first_ao_ontology = aoo_adms;
 CONSTEXPR ::std::size_t last_ao_ontology = aoo_xsd;
 
 typedef enum { aan_all, aan_auto, aan_none } e_all_auto_none;
+typedef enum { aflm_all, aflm_first, aflm_last, aflm_media } e_aflm;
 typedef enum { ad_allow, ad_deny } e_allow_deny;
 typedef enum { af_allow_end, af_force_end } e_allow_force;
 typedef enum { alp_auto, alp_landscape, alp_portrait } e_alp;
 typedef enum { csp_always, csp_auto, csp_never } e_always_auto_never;
 typedef enum { ean_always, ean_normal } e_always_normal;
-typedef enum { anal_default, anal_original, anal_aug25, anal_dec25 } e_analysis;
-CONSTEXPR e_analysis max_analysis = anal_dec25;
+typedef enum { anal_default, anal_original, anal_aug25, anal_dec25, anal_nov26 } e_analysis;
+CONSTEXPR e_analysis max_analysis = anal_nov26;
+typedef enum { eat_none, eat_accesskey, eat_begin, eat_end, eat_indefinite, eat_marker, eat_repeat, eat_wallclock } e_anim_timing;
 typedef enum {  at_none, at_custom, at_angle, at_colour, at_coordinate, at_discrete, at_frequency, at_integer, at_percentage, at_length, at_list, at_number, at_paint, at_time,
                 at_transform, at_url, at_other } e_animation_type;
 typedef enum { anw_auto, anw_nowrap, anw_wrap } e_anw;
@@ -158,10 +160,11 @@ typedef enum { att_text, att_html, att_xhtml } e_atom_type; // text first
 
 typedef enum
 {   a_unknown, a_custom,
-        a_abbr, a_about, a_above, a_abstract, a_accent, a_accent_height, a_accentunder, a_accept, a_accept_charset, a_accesskey, a_accumulate, a_action, a_actiontype,
-        a_activate, a_active, a_additive, a_airplay, a_align, a_alignment_baseline, a_alignmentscope, a_alink, a_allow, a_allow_zoom_and_pan, a_allowfullscreen,
-        a_allowpaymentrequest, a_allowusermedia, a_alpha, a_alphabetic, a_alt, a_altimg, a_altimg_height, a_altimg_width, a_altimg_valign, a_alttext,
-        a_amplitude, a_anchor, a_animate, a_arabic_form, a_archive, a_arg, a_aria_activedescendant, a_aria_atomic, a_aria_autocomplete, a_aria_braillelabel,
+        a_abbr, a_about, a_above, a_abstract, a_accelerate, a_accent, a_accent_height, a_accentunder, a_accept, a_accept_charset, a_accesskey, a_accumulate,
+        a_action, a_actiontype, a_activate, a_active, a_actuate, a_additive, a_airplay, a_align, a_alignment_baseline, a_alignmentscope, a_alink, a_allow,
+        a_allow_zoom_and_pan, a_allowfullscreen, a_allowpaymentrequest, a_allowusermedia, a_alpha, a_alphabetic, a_alt, a_altimg, a_altimg_height,
+        a_altimg_width, a_altimg_valign, a_alttext, a_amplitude, a_anchor, a_animate, a_arabic_form, a_archive, a_arg, a_aria_activedescendant,
+        a_aria_atomic, a_aria_autocomplete, a_aria_braillelabel,
         a_aria_brailleroledescription, a_aria_busy, a_aria_checked, a_aria_colcount, a_aria_colindex, a_aria_colindextext, a_aria_colspan, a_aria_controls,
         a_aria_current, a_aria_describedby, a_aria_description, a_aria_details, a_aria_disabled, a_aria_dropeffect, a_aria_errormessage, a_aria_expanded,
         a_aria_flowto, a_aria_grabbed, a_aria_haspopup, a_aria_hidden, a_aria_invalid, a_aria_keyshortcuts, a_aria_label, a_aria_labelledby, a_aria_level,
@@ -170,35 +173,35 @@ typedef enum
         a_aria_rowspan, a_aria_selected, a_aria_setsize, a_aria_sort, a_aria_valuemax, a_aria_valuemin, a_aria_valuenow, a_aria_valuetext, a_as, a_ascent,
         a_async, a_at, a_atom_href, a_atom_hreflang, a_atom_label, a_atom_length, a_atom_rel, a_atom_scheme, a_atom_src, a_atom_term, a_atom_title,
         a_atom_type, a_atom_uri, a_atom_version, a_attributename, a_attributetype, a_attributionsrc, a_audio, a_audio_level, a_author, a_autobuffer,
-        a_autocapitalise, a_autocomplete, a_autocorrect, a_autofocus, a_autopictureinpicture, a_autoplay, a_autosubmit, a_axes, a_axis, a_azimuth,
-    a_background, a_background_colour, a_background_fill, a_balance, a_bandwidth, a_base, a_basefrequency, a_baseline, a_baseline_shift, a_baseprofile,
-        a_bbox, a_begin, a_behaviour, a_below, a_bevelled, a_bgcolour, a_bias, a_blocking, a_border, a_bottommargin, a_box, a_browsingtopics, a_bubbles,
-        a_buffered, a_buffered_rendering, a_by,
+        a_autocapitalise, a_autocomplete, a_autocorrect, a_autofocus, a_autopictureinpicture, a_autoplay, a_autoreverse, a_autosubmit, a_axes, a_axis, a_azimuth,
+    a_background, a_background_colour, a_background_fill, a_backgroundcolour, a_balance, a_bandwidth, a_base, a_basefrequency, a_baseline, a_baseline_shift,
+        a_baseprofile, a_bbox, a_begin, a_behaviour, a_below, a_bevelled, a_bgcolour, a_bias, a_blocking, a_border, a_bordercolour, a_borderwidth, a_bottom,
+        a_bottommargin, a_box, a_browsingtopics, a_bubbles, a_buffered, a_buffered_rendering, a_by,
     a_cache, a_calcmode, a_cancelable, a_cap_height, a_capture, a_cd, a_cdgroup, a_cell, a_cellpadding, a_cellspacing, a_challenge, a_char, a_charalign,
         a_charoff, a_charset, a_charspacing, a_checked, a_cite, a_class, a_classid, a_clear, a_clip, a_clip_begin, a_clip_end, a_clip_path, a_clip_rule,
-        a_clippathunits, a_clip_to_self, a_close, a_closedby, a_closure, a_code, a_codebase, a_codetype, a_coldef, a_colour, a_colour_interpolation,
+        a_clipbegin, a_clipend, a_clippathunits, a_clip_to_self, a_close, a_closedby, a_closure, a_code, a_codebase, a_codetype, a_coldef, a_colour, a_colour_interpolation,
         a_colour_interpolation_filters, a_colour_profile, a_colour_rendering, a_colourspace, a_cols, a_colspan, a_colspec, a_columnalign, a_columnlines,
         a_columnspacing, a_columnspan, a_columnwidth, a_command, a_commandfor, a_compact, a_comp_op, a_compositing, a_condition, a_connect, a_content,
         a_contenteditable, a_contentlength, a_contentscripttype, a_contentstyletype, a_contextmenu, a_continue, a_controls, a_controlslist, a_coords,
-        a_copyright, a_credentialless, a_crossorigin, a_crossout, a_csp, a_currenttime, a_cursor, a_cx, a_cy,
-    a_d, a_data, a_datafld, a_dataformatas, a_datasrc, a_datatype, a_datawild, a_datetime, a_decimalcharacter, 
-        a_decimalpoint, a_declare, a_decoding, a_default, a_defaultaction, a_defer, a_definitionurl, a_denomalign, a_depth, a_descent, a_dh,
-        a_diffuseconstant, a_dingbat, a_dir, a_direction, a_dirname, a_disabled, a_disablepictureinpicture, a_disableremoteplayback, a_display,
+        a_copyright, a_credentialless, a_crossorigin, a_crossout, a_csp, a_currenttime, a_cursor, a_customelementregistry, a_customtest, a_cx, a_cy,
+    a_d, a_data, a_datafld, a_dataformatas, a_data_nosnippet, a_datasrc, a_datatype, a_datawild, a_datetime, a_decelerate, a_decimalcharacter, a_decimalpoint, a_declare, a_decoding,
+        a_default, a_defaultaction, a_defaultstate, a_defer, a_definitionurl, a_denomalign, a_depth, a_descent, a_destinationlevel, a_destinationplaystate,
+        a_dh, a_diffuseconstant, a_dingbat, a_dir, a_direction, a_dirname, a_disabled, a_disablepictureinpicture, a_disableremoteplayback, a_display,
         a_display_align, a_displaystyle, a_divisor, a_dominant_baseline, a_download, a_dp, a_draggable, a_dropzone, a_dur, a_duration, a_dw, a_dx, a_dy,
     a_edge, a_edgemode, a_edit, a_editable, a_effect, a_elementtiming, a_elevation, a_enable_background, a_encoding, a_enctype, a_end, a_endprogress,
-        a_endsync, a_enterkeyhint, a_equalcolumns, a_equalrows, a_error, a_event, a_eventtarget, a_evevent, a_exponent, a_exportparts,
-        a_externalresourcesrequired,
+        a_endsync, a_enterkeyhint, a_equalcolumns, a_equalrows, a_erase, a_error, a_event, a_eventtarget, a_evevent, a_exponent, a_exportparts,
+        a_external, a_externalresourcesrequired,
     a_face, a_fadecolour, a_fecolourmatrix, a_fecomposite, a_fegaussianblur, a_femorphology, a_fence, a_fetchpriority, a_fetile, a_fill, a_fill_opacity,
-        a_fill_rule, a_filter, a_filterres, a_filterunits, a_fit, a_flatness, a_flood_colour, a_flood_opacity, a_focusable, a_focushighlight, a_font,
-        a_font_feature_settings, a_font_family, a_font_kerning, a_font_size,
+        a_fill_rule, a_filldefault, a_filltransition, a_filter, a_filterres, a_filterunits, a_fit, a_flatness, a_flood_colour, a_flood_opacity, a_focusable,
+        a_focushighlight, a_font, a_font_feature_settings, a_font_family, a_font_kerning, a_font_size,
         a_font_size_adjust, a_font_stretch, a_font_style, a_font_variant, a_font_variant_caps, a_font_variant_east_asian, a_font_variant_ligatures,
         a_font_variant_numeric, a_font_variant_position, a_font_weight, a_fontfamily, a_fontsize, a_fontstretch, a_fontstyle, a_fontvariant,
-        a_fontweight, a_for, a_form, a_formaction, a_format, a_formenctype, a_formmethod, a_formnovalidate, a_forms, a_formtarget, a_fr,
+        a_fontweight, a_for, a_form, a_formaction, a_format, a_formenctype, a_formmethod, a_formnovalidate, a_forms, a_formtarget, a_fr, a_fragment,
         a_fragmentshader, a_frame, a_frameborder, a_framespacing, a_from, a_full, a_function, a_fx, a_fy,
     a_g1, a_g2, a_generator_unable, a_glyph_orientation_vertical, a_glyphname, a_glyph_orientation_horizontal, a_glyphref, a_gradienttransform,
         a_gradientunits, a_groupalign, a_gutter,
-    a_handler, a_hanging, a_headers, a_headingoffset, a_headingreset, a_height, a_hidden, a_high, a_horiz_adv_x, a_horiz_origin_x, a_horiz_origin_y,
-        a_href, a_hreflang, a_hrefmedia, a_hreftype, a_hspace, a_html, a_httpequiv, a_hyphens,
+    a_handler, a_hanging, a_headers, a_headingoffset, a_headingreset, a_height, a_higher, a_hidden, a_high, a_horiz_adv_x, a_horiz_origin_x,
+        a_horiz_origin_y, a_horzrepeat, a_href, a_hreflang, a_hrefmedia, a_hreftype, a_hspace, a_html, a_httpequiv, a_hyphens,
     a_icon, a_id, a_ideographic, a_idref, a_if, a_image_rendering, a_imagemap, a_imagesizes, a_imagesrcset, a_implements, a_importance,
         a_in, a_in2, a_incremental, a_indent, a_indentalign, a_indentalignfirst, a_indentalignlast, a_indentshift, a_indentshiftfirst,
         a_indentshiftlast, a_indenttarget, a_index, a_inert, a_infixlinebreakstyle, a_initialvisibility, a_inline_size, a_inlist,
@@ -209,11 +212,11 @@ typedef enum
     a_label, a_labels, a_lang, a_language, a_largeop, a_layout, a_ldelim, a_left, a_leftmargin, a_leftoverhang, a_length, a_lengthadjust,
         a_letter_spacing, a_lighting_colour, a_limitingconeangle, a_linebreak, a_line_break, a_linebreakmultichar, a_linebreakstyle,
         a_line_height, a_line_increment, a_lineleading, a_linethickness, a_link, a_list, a_loading, a_local, a_location, a_longdesc,
-        a_longdivstyle, a_loop, a_loopcount, a_loopend, a_loopstart, a_low, a_lquote, a_lspace,
+        a_longdivstyle, a_loop, a_loopcount, a_loopend, a_loopstart, a_low, a_lower, a_lquote, a_lspace,
     a_macros, a_manifest, a_marginheight, a_marginwidth, a_marker, a_marker_end, a_marker_mid, a_marker_start, a_markerheight, a_markerunits,
         a_markerwidth, a_mask, a_maskcontentunits, a_masktype, a_maskunits, a_math, a_mathbackground, a_mathematical, a_mathcolour, a_mathsize,
         a_mathvariant, a_max, a_maxlength, a_maxsize, a_max_unit_scale, a_maxwidth, a_md, a_media, a_mediacharacterencoding,
-        a_mediacontentencodings, a_mediagroup, a_mediasize, a_mediatime, a_mediummathspace, a_menu, a_method, a_methods, a_min,
+        a_mediacontentencodings, a_mediagroup, a_mediarepeat, a_mediasize, a_mediatime, a_mediummathspace, a_menu, a_method, a_methods, a_min,
         a_minlabelspacing, a_minlength, a_minsize, a_min_unit_scale, a_mode, a_movablelimits, a_mozactionhint, a_mozbrowser, a_moz_opaque,
         a_mrss_algo, a_mrss_average, a_mrss_bitrate, a_mrss_count, a_mrss_channels, a_mrss_currency, a_mrss_description, a_mrss_duration, a_mrss_end, a_mrss_expression,
         a_mrss_favourites, a_mrss_filesize, a_mrss_framerate, a_mrss_height, a_mrss_info, a_mrss_isdefault, a_mrss_lang, a_mrss_max, a_mrss_medium, a_mrss_min,
@@ -238,47 +241,50 @@ typedef enum
         a_onwebkitanimationend, a_onwebkitanimationiteration, a_onwebkitanimationstart, a_onwebkitmouseforcechanged, a_onwebkitmouseforcedown,
         a_onwebkitmouseforceup, a_onwebkitmouseforcewillbegin, a_onwebkittransitionend, a_onwheel, a_onzoom, a_opacity, a_open, a_operator,
         a_optimum, a_order, a_orient, a_orientation, a_origin, a_other, a_overflow, a_overflow_wrap, a_overlay, a_overlay_host, a_overline_position,
-        a_overline_thickness,
+        a_overline_thickness, a_override,
     a_pagex, a_pagey, a_page_orientation, a_paint_order, a_panose_1, a_params, a_part, a_path, a_pathlength, a_pattern, a_patterncontentunits,
-        a_patterntransform, a_patternunits, a_phase, a_ping, a_placeholder, a_plain, a_playbackorder, a_playcount, a_playsinline, a_pointer_events,
-        a_points, a_pointsatx, a_pointsaty, a_pointsatz, a_popover, a_popovertarget, a_popovertargetaction, a_position, a_poster, a_prefetch, a_prefix,
-        a_preload, a_preservealpha, a_preserveaspectratio, a_prevfocus, a_primitiveunits, a_print, a_privatetoken, a_profile, a_prompt, a_propagate,
-        a_property, a_pubdate, a_public,
-    a_r, a_radiogroup, a_radius, a_rdelim, a_rdf_about, a_rdf_datatype, a_rdf_id, a_rdf_nodeid, a_rdf_parsetype, a_rdf_resource, a_readonly, a_ref,
-        a_referrerpolicy, a_refx, a_refy, a_region, a_registrationmark, a_rel, a_rendering_colour_space, a_rendering_in_tents, a_repeat, a_repeatcount,
-        a_repeatdur, a_required, a_requiredextensions, a_requiredfeatures, a_requiredfonts, a_requiredformats, a_resource, a_restart, a_result,
-        a_results, a_rev, a_reverse, a_reversed, a_rightmargin, a_rightoverhang, a_role, a_rotate, a_row, a_rowalign, a_rowgroup, a_rowlines, a_rows,
-        a_rowspacing, a_rowspan, a_rquote, a_rspace, a_rsl_contactemail, a_rsl_contacturl, a_rsl_currency, a_rsl_encrypted, a_rsl_lastmod,
-        a_rsl_server, a_rsl_type, a_rsl_url, a_rss_domain, a_rss_ispermalink, a_rss_length, a_rss_path, a_rss_port, a_rss_protocol,
-        a_rss_registerprocedure, a_rss_url, a_rss_type, a_rss_version, a_rules, a_rx, a_ry,
+        a_patterntransform, a_patternunits, a_pausedisplay, a_peers, a_phase, a_ping, a_placeholder, a_plain, a_playbackorder, a_playcount,
+        a_playsinline, a_pointer_events, a_points, a_pointsatx, a_pointsaty, a_pointsatz, a_popover, a_popovertarget, a_popovertargetaction,
+        a_position, a_poster, a_prefetch, a_prefix, a_preload, a_preservealpha, a_preserveaspectratio, a_prevfocus, a_primitiveunits, a_print,
+        a_privatetoken, a_profile, a_prompt, a_propagate, a_property, a_pubdate, a_public,
+    a_r, a_radiogroup, a_radius, a_rdelim, a_rdf_about, a_rdf_datatype, a_rdf_id, a_rdf_nodeid, a_rdf_parsetype, a_rdf_resource, a_readindex,
+        a_readonly, a_ref, a_referrerpolicy, a_refx, a_refy, a_regalign, a_region, a_regionname, a_registrationmark, a_regpoint, a_rel,
+        a_rendering_colour_space, a_rendering_in_tents, a_repeat, a_repeatcount, a_repeatdur, a_required, a_requiredextensions, a_requiredfeatures,
+        a_requiredfonts, a_requiredformats, a_resource, a_restart, a_restartdefault, a_result, a_results, a_rev, a_reverse, a_reversed, a_right,
+        a_rightmargin, a_rightoverhang, a_role, a_rotate, a_row, a_rowalign, a_rowgroup, a_rowlines, a_rows, a_rowspacing, a_rowspan, a_rquote,
+        a_rspace, a_rsl_contactemail, a_rsl_contacturl, a_rsl_currency, a_rsl_encrypted, a_rsl_lastmod, a_rsl_server, a_rsl_type, a_rsl_url,
+        a_rss_domain, a_rss_ispermalink, a_rss_length, a_rss_path, a_rss_port, a_rss_protocol, a_rss_registerprocedure, a_rss_url, a_rss_type,
+        a_rss_version, a_rules, a_rx, a_ry,
     a_sandbox, a_scale, a_scheme, a_scope, a_scoped, a_script, a_scriptlevel, a_scriptminsize, a_scriptsizemultiplier, a_scrollamount, a_scrolldelay,
-        a_scrolling, a_seamless, a_seed, a_seethru, a_select, a_selected, a_selection, a_separator, a_separators, a_seqnum, a_setback_offset,
-        a_several, a_shadowinherit, a_shadowrootmode, a_shadowrootdelegatesfocus, a_shadowrootclonable, a_shadowrootserialisable,
+        a_scrolling, a_seamless, a_seed, a_seethru, a_select, a_selected, a_selection, a_sensitivity, a_separator, a_separators, a_seqnum,
+        a_setback_offset, a_several, a_shadowinherit, a_shadowrootmode, a_shadowrootdelegatesfocus, a_shadowrootclonable, a_shadowrootserialisable,
         a_shadowrootcustomelementregistry, a_shape, a_shape_image_threshold, a_shape_inside, a_shape_margin, a_shape_padding, a_shape_rendering,
-        a_shape_subtract, a_shift, a_show, a_side, a_size, a_sizes, a_skip, a_skip_content, a_slope, a_slot, a_snap, a_snapshottime, a_solid_colour, a_solid_opacity,
-        a_sortable, a_sorted, a_spacing, a_span, a_specularconstant, a_specularexponent, a_spellcheck, a_spreadmethod, a_src, a_srcdoc, a_srclang,
-        a_srcset, a_srctype, a_stackalign, a_standalone, a_standby, a_start, a_startoffset, a_startprogress, a_static, a_stddeviation, a_stemh,
-        a_stemv, a_step, a_stitchtiles, a_stop_colour, a_stop_opacity, a_streamedcontents, a_stretchy, a_strikethrough_position,
-        a_strikethrough_thickness, a_string, a_stroke, a_stroke_dasharray, a_stroke_dashoffset, a_stroke_linecap, a_stroke_linejoin,
-        a_stroke_miterlimit, a_stroke_opacity, a_stroke_width, a_style, a_subtype, a_subject, a_subscriptshift, a_summary, a_superscriptshift,
-        a_surfacescale, a_svg, a_sym, a_svg_transform, a_symmetric, a_syncbehaviour, a_syncbehaviourdefault, a_syncmaster, a_synctolerance,
-        a_synctolerancedefault, a_system, a_system_bitrate, a_system_captions, a_system_language, a_system_overdub_or_caption, a_system_required,
-        a_system_screen_size, a_system_screen_depth, a_systemlanguage,
-    a_tabindex, a_tablevalues, a_tag, a_target, a_targetid, a_targetrole, a_targetx, a_targety, a_template, a_text, a_text_align, a_text_align_last,
+        a_shape_subtract, a_shift, a_show, a_showbackground, a_side, a_size, a_sizes, a_skip, a_skip_content, a_slope, a_slot, a_snap, a_snapshottime,
+        a_solid_colour, a_solid_opacity, a_sortable, a_sorted, a_soundlevel, a_sourcelevel, a_sourceplaystate, a_spacing, a_span, a_specularconstant,
+        a_specularexponent, a_spellcheck, a_spreadmethod, a_speed, a_src, a_srcdoc, a_srclang, a_srcset, a_srctype, a_stackalign, a_standalone, a_standby,
+        a_start, a_startoffset, a_startprogress, a_static, a_stddeviation, a_stemh, a_stemv, a_step, a_stitchtiles, a_stop_colour, a_stop_opacity,
+        a_streamedcontents, a_stretchy, a_strikethrough_position, a_strikethrough_thickness, a_string, a_stroke, a_stroke_dasharray, a_stroke_dashoffset,
+        a_stroke_linecap, a_stroke_linejoin, a_stroke_miterlimit, a_stroke_opacity, a_stroke_width, a_style, a_subtype, a_subject, a_subscriptshift,
+        a_summary, a_superscriptshift, a_surfacescale, a_svg, a_switch, a_sym, a_svg_transform, a_symmetric, a_syncbehaviour, a_syncbehaviourdefault,
+        a_syncmaster, a_synctolerance, a_synctolerancedefault, a_system, a_systemaudiodesc, a_systembitrate, a_system_bitrate, a_systemcaptions,
+        a_system_captions, a_systemcomponent, a_systemcpu, a_systemlanguage, a_system_language, a_systemoperatingsystem, a_systemoverduborsubtitle,
+        a_system_overdub_or_caption, a_systemrequired, a_system_required, a_systemscreendepth, a_system_screen_depth, a_systemscreensize, a_system_screen_size,
+    a_tabindex, a_tablevalues, a_tag, a_target, a_targetelement, a_targetid, a_targetrole, a_targetx, a_targety, a_template, a_text, a_text_align, a_text_align_last,
         a_text_anchor, a_text_decoration, a_text_decoration_colour, a_text_decoration_fill, a_text_decoration_line, a_text_decoration_stroke,
         a_text_decoration_style, a_text_indent, a_text_justify, a_text_orientation, a_text_overflow, a_text_rendering, a_textlength, a_thickmathspace,
-        a_thinmathspace, a_timelinebegin, a_title, a_to, a_tooltip, a_top, a_topmargin, a_transform, a_transformbehaviour, a_transform_box,
-        a_transform_host, a_transform_origin, a_transformpath, a_transin, a_transout, a_translate, a_truespeed, a_type, a_typemustmatch, a_typeof,
-    a_u1, a_u2, a_underline_position, a_underline_thickness, a_unicode, a_unicode_bidi, a_unicode_range, a_units, a_units_per_em, a_until,
+        a_thinmathspace, a_timeaction, a_timecontainer, a_timelinebegin, a_title, a_to, a_tooltip, a_top, a_topmargin, a_transform, a_transformbehaviour,
+        a_transform_box, a_transform_host, a_transform_origin, a_transformpath, a_transin, a_transout, a_translate, a_truespeed, a_type, a_typemustmatch, a_typeof,
+    a_u1, a_u2, a_uid, a_underline_position, a_underline_thickness, a_unicode, a_unicode_bidi, a_unicode_range, a_units, a_units_per_em, a_until,
         a_updateviacache, a_urn, a_usemap,
     a_valign, a_v_alphabetic, a_value, a_values, a_valuetype, a_vector_effect, a_vectoreffectunits, a_version, a_vert_adv_y, a_vert_origin_x,
-        a_vert_origin_y, a_vertical_align, a_vertexmesh, a_vertexshader, a_verythickmathspace, a_verythinmathspace, a_veryverythickmathspace,
+        a_vert_origin_y, a_vertical_align, a_vertexmesh, a_vertexshader, a_vertrepeat, a_verythickmathspace, a_verythinmathspace, a_veryverythickmathspace,
         a_veryverythinmathspace, a_v_hanging, a_v_ideographic, a_viewbox, a_viewtarget, a_viewport_fill, a_viewport_fill_opacity,
         a_virtualkeyboardpolicy, a_visibility, a_vlink, a_v_mathematical, a_vocab, a_voffset, a_volume, a_vspace,
     a_webkitdirectory, a_while, a_white_space, a_width, a_widths, a_will_change, a_word_break, a_word_spacing, a_word_wrap, a_workertype, a_wrap,
         a_writing_mode, a_writingsuggestions,
-    a_x, a_x1, a_x2, a_xchannelselector, a_x_height, a_xlinkactuate, a_xlinkarcrole, a_xlinkhref, a_xlinkrole, a_xlinkshow, a_xlinktitle, a_xlinktype,
-        a_xmlbase, a_xmlid, a_xmllang, a_xmllink, a_xmlns, a_xmlns_xlink, a_xmlspace, a_xref, a_xsischemaloc, a_x_webkit_airplay,
+    a_x, a_x1, a_x2, a_xchannelselector, a_x_height, a_xlinkactuate, a_xlinkarcrole, a_xlinkfrom, a_xlinkhref, a_xlinklabel, a_xlinkrole, a_xlinkshow,
+        a_xlinktitle, a_xlinkto, a_xlinktype, a_xmlbase, a_xmlid, a_xmllang, a_xmllink, a_xmlns, a_xmlns_xlink, a_xmlspace, a_xref, a_xsischemaloc,
+        a_x_webkit_airplay,
     a_y, a_y1, a_y2, a_ychannelselector,
     a_z, a_z_index, a_zindex, a_zoomandpan,
     a_illegal
@@ -317,6 +323,7 @@ typedef enum { ano_auto, ano_none, ano_oblique_only } e_auto_none_oblique;
 typedef enum { ant_auto, ant_none, ant_thin } e_auto_none_thin;
 typedef enum { eas_auto, eas_smooth } e_auto_smooth;
 typedef enum { as_auto, as_stable } e_auto_stable;
+typedef enum { awa_always, awa_whenactive } e_awa; // t_awa
 typedef enum {  button_all,
                 button_clear, button_config,
                 button_css_add, button_css_erase, button_css_rename,
@@ -402,10 +409,10 @@ typedef enum { cm_discrete, cm_linear, cm_paced, cm_spline } e_calcmode;
 typedef enum { co_caption, co_overdub } e_caption_overdub;
 typedef enum { ca_bottom, cap_left, ca_right, ca_top } e_captionalign;
 typedef enum { cv_user, cv_environment } ev_capture;
-typedef enum {  ec_undefined, ec_aria, ec_atom, ec_attribute, ec_browser, ec_cache, ec_con, ec_corpus, ec_crc, ec_css, ec_directory, ec_element, ec_file, ec_fred,
-                ec_icu, ec_incorrectness, ec_init, ec_io, ec_ip, ec_json, ec_link, ec_microdata, ec_microformat, ec_mime, ec_mql, ec_namespace, ec_naughty,
-                ec_page, ec_parser, ec_program, ec_rdfa, ec_regex, ec_robotic, ec_rsl, ec_rss, ec_rudeness, ec_schema, ec_security, ec_shadow, ec_signing, ec_smil,
-                ec_spell, ec_ssi, ec_ssl, ec_tidyness, ec_type, ec_url, ec_utility, ec_vtt } e_category;
+typedef enum {  ec_undefined, ec_aria, ec_atom, ec_attribute, ec_browser, ec_cache, ec_con, ec_corpus, ec_crc, ec_css, ec_directory, ec_element, ec_file,
+                ec_fred, ec_icu, ec_incorrectness, ec_init, ec_io, ec_ip, ec_json, ec_link, ec_microdata, ec_microformat, ec_mime, ec_mql, ec_namespace,
+                ec_naughty, ec_ontology, ec_page, ec_parser, ec_program, ec_rdfa, ec_regex, ec_robotic, ec_rsl, ec_rss, ec_rudeness, ec_security, ec_shadow,
+                ec_signing, ec_smil, ec_spell, ec_ssi, ec_ssl, ec_tidyness, ec_type, ec_url, ec_utility, ec_vtt } e_category;
 CONSTEXPR e_category last_category = ec_vtt;
 typedef enum { ccp_derivativeworks, ccp_distribution, ccp_reproduction } e_cc_permits;
 typedef enum { ccr_attribution, ccr_notice, ccr_sharealike, ccr_sourcecode } e_cc_requires;
@@ -604,6 +611,7 @@ typedef enum { cou_context,
 } e_country;
 
 typedef enum { cpp_consistent, cpp_per_line, cpp_per_line_all } e_cpp;
+typedef enum { cpu_alpha, cpu_arm, cpu_arm32, cpu_arm64, cpu_hppa, cpu_m68k, cpu_mips, cpu_ppc, cpu_rs6000, cpu_vax, cpu_x86, cpu_x64, cpu_unknown } e_cpu;
 typedef enum { cp_create, cp_match_parent } e_create_parent;
 typedef enum { co_none, co_updiagonalstrike, co_downdiagonalstrike, co_verticalstrike, co_horizontalstrike } e_crossout;
 typedef enum { crfp_content, crfp_filename, crfp_fullpath, crfp_lines, crfp_linenumbers } e_cr_fileproperty;
@@ -1538,6 +1546,9 @@ typedef enum { dec_left, dec_center, dec_right, dec_justify, dec_decimal } e_dec
 typedef enum { ede_auto, ede_sync, ede_async } e_decoding;
 typedef enum { df_cancel, df_perform } e_defaultaction;
 typedef enum { dfn_default, dfn_none } e_default_none;
+typedef enum { dn_defer, dn_never } e_defer_never; // t_defer_never
+typedef enum { dhs_disable, dhs_hide, dhs_show } e_dhs; // t_dhs
+typedef enum { dnps_defer, dnps_never, dnps_paws, dnps_stop } e_dnps; // t_dnps
 typedef enum { dt_none, dt_a, dt_an, dt_the, dt_auto } e_determiner;
 typedef enum { dv_media, dv_fs, dv_rs232, dv_usb } e_device;
 typedef enum { dg_dash, dg_gaps } e_dg;
@@ -1572,7 +1583,7 @@ typedef enum { do_booboo, do_cgi, do_examine, do_simple } e_do;
 typedef enum {  ed_mishmash, ed_dict, ed_tags, ed_1, ed_plus, ed_2, ed_3, ed_32, ed_4, ed_41, ed_x1, ed_x11, ed_x2,
                 ed_50, ed_51, ed_52, ed_53,
                 ed_jan05, ed_jan06, ed_jan07, ed_jan08, ed_jan10, ed_jul10, ed_jan12, ed_jan13, ed_jan14, ed_jul17, ed_may20, ed_jul20, ed_jan21,
-                ed_apr21, ed_jul21, ed_apr22, ed_oct22, ed_jun23, ed_jul25, ed_aug25, ed_apr26,
+                ed_apr21, ed_jul21, ed_apr22, ed_oct22, ed_jun23, ed_jul25, ed_aug25, ed_apr26, ed_nov26, ed_dec26,
                 ed_svg_1_0, ed_svg_1_1, ed_svg_1_2_tiny, ed_svg_1_2_full, ed_svg_2_0, ed_svg_2_anim,
                 ed_math_1, ed_math_2, ed_math_3, ed_math_4, ed_math_core,
                 ed_aria_1_0, ed_aria_1_1, ed_aria_1_2, ed_aria_1_3, ed_aria_dp_1_0, ed_aria_dp_1_1, ed_aria_graphics, ed_aria_html, ed_aria_mdn,
@@ -1625,8 +1636,8 @@ typedef enum { ef_embed, ef_overlay, ef_new, ef_replace } e_effect;
 typedef enum {
     elem_undefined,
 
-    elem_faux_document, elem_faux_asp, elem_faux_cdata, elem_faux_char, elem_faux_code, elem_faux_comment, elem_faux_doctype, elem_faux_question, elem_faux_php,
-        elem_faux_ssi, elem_faux_stylesheet, elem_faux_text, elem_faux_xml, elem_faux_whitespace,
+    elem_faux_document, elem_faux_asp, elem_faux_cdata, elem_faux_char, elem_faux_code, elem_faux_comment, elem_faux_doctype, elem_faux_php, elem_faux_question,
+        elem_faux_ssi, elem_faux_stylesheet, elem_faux_text, elem_faux_whitespace, elem_faux_xml,
 
     elem_css_all, elem_css_cell, elem_css_child, elem_css_precede, elem_css_precede_immediate, elem_css_scope_descendent, elem_css_scope_root,
 
@@ -1641,16 +1652,17 @@ typedef enum {
         elem_atom_name, elem_atom_published, elem_atom_rights, elem_atom_source, elem_atom_subtitle, elem_atom_summary, elem_atom_title,
         elem_atom_updated, elem_atom_uri, elem_atop, elem_au, elem_audio,
     elem_b, elem_bb, elem_banner, elem_bar, elem_base, elem_basefont, elem_bdi, elem_bdo, elem_below, elem_bgsound, elem_big, elem_bind, elem_blink,
-        elem_blockcode, elem_blockquote, elem_body, elem_box, elem_bq, elem_br, elem_bt, elem_button, elem_bvar, elem_byline,
+        elem_blockcode, elem_blockquote, elem_body, elem_box, elem_bq, elem_br, elem_brush, elem_bt, elem_button, elem_bvar, elem_byline,
     elem_calendar, elem_canvas, elem_caption, elem_card, elem_cartesianproduct, elem_cbytes, elem_ccrss_licence, elem_cdata, elem_ceiling, elem_centre,
         elem_cerror, elem_changed, elem_choose, elem_ci, elem_circle, elem_cite, elem_clippath, elem_cmd, elem_cn, elem_code, elem_codomain, elem_col,
         elem_colgroup, elem_colour_profile, elem_command, elem_commandset, elem_comment, elem_complexes, elem_compose, elem_condition, elem_conjugate,
         elem_content, elem_cos, elem_cosh, elem_cot, elem_coth, elem_credit, elem_cs, elem_csc, elem_csch, elem_csymbol, elem_curl, elem_cursor,
+        elem_customattributes, elem_customtest,
     elem_data, elem_datagrid, elem_datalist, elem_datatemplate, elem_dd, elem_ddot, elem_declare, elem_definition_src, elem_defs, elem_degree, elem_del,
         elem_desc, elem_details, elem_determinant, elem_device, elem_devicecolour, elem_dfn, elem_di, elem_dialogue, elem_diff, elem_dir, elem_discard,
         elem_dispatchevent, elem_div, elem_divergence, elem_divide, elem_dl, elem_domain, elem_domainofapplication, elem_dot, elem_dt,
     elem_element, elem_elementdef, elem_ellipse, elem_em, elem_embed, elem_emptyset, elem_eq, elem_equivalent, elem_eulergamma, elem_event_source,
-        elem_eventsource, elem_exists, elem_exp, elem_exponentiale, elem_extensiondefs,
+        elem_eventsource, elem_excl, elem_exists, elem_exp, elem_exponentiale, elem_extensiondefs,
     elem_factorial, elem_factorof, elem_false, elem_fe, elem_feblend, elem_fecolourmatrix, elem_fecomponenttransfer, elem_fecomposite,
         elem_feconvolvematrix, elem_fecustom, elem_fediffuselighting, elem_fedisplacementmap, elem_fedistantlight, elem_fedropshadow, elem_feflood,
         elem_fefunca, elem_fefuncb, elem_fefuncg, elem_fefuncr, elem_fegaussianblur, elem_feimage, elem_femerge, elem_femergenode, elem_femorphology,
@@ -1683,17 +1695,18 @@ typedef enum {
         elem_mrss_statistics, elem_mrss_starrating, elem_mrss_subtitle, elem_mrss_tags, elem_mrss_text, elem_mrss_thumbnail, elem_mrss_title, elem_ms,
         elem_mscarries, elem_mscarry, elem_msgroup, elem_msline, elem_mspace, elem_msqrt, elem_msrow, elem_mstack, elem_mstyle, elem_msub, elem_msubsup,
         elem_msup, elem_mtable, elem_mtd, elem_mtext, elem_mtr, elem_multicol, elem_munder, elem_munderover,
-    elem_naturalnumbers, elem_nav, elem_navigation, elem_neq, elem_nest, elem_nextid, elem_nl, elem_nobr, elem_noembed, elem_noframes, elem_none,
+    elem_naturalnumbers, elem_nav, elem_navigation, elem_neq, elem_nest, elem_nextid, elem_nl, elem_nobr, elem_noembed, elem_noframes, elem_noindex, elem_none,
         elem_noscript, elem_not, elem_notanumber, elem_note, elem_notin, elem_notprsubset, elem_notsubset,
     elem_object, elem_of, elem_ol, elem_online, elem_optgroup, elem_option, elem_or, elem_otherwise, elem_outerproduct, elem_output, elem_over, elem_overlay,
     elem_p, elem_page, elem_pageset, elem_par, elem_param, elem_partialdiff, elem_path, elem_pattern, elem_person, elem_pi, elem_picture, elem_piece, elem_piecewise,
         elem_plaintext, elem_plus, elem_polygon, elem_polyline, elem_power, elem_pre, elem_prefetch, elem_preventdefault, elem_primes, elem_printed,
-        elem_product, elem_progress, elem_prototype, elem_prsubset,
+        elem_priorityclass, elem_product, elem_progress, elem_prototype, elem_prsubset,
     elem_q, elem_quote, elem_quotient,
     elem_radialgradient, elem_range, elem_rationals, elem_rb, elem_rbc, elem_rdf_1, elem_rdf_2, elem_rdf_3, elem_rdf_4, elem_rdf_5, elem_rdf_6, elem_rdf_7,
         elem_rdf_8, elem_rdf_9, elem_rdf_about, elem_rdf_abouteach, elem_rdf_abouteachprefix, elem_rdf_alt, elem_rdf_bag, elem_rdf_bagid, elem_rdf_datatype,
         elem_rdf_description, elem_rdf_id, elem_rdf_li, elem_rdf_nodeid, elem_rdf_parsetype, elem_rdf_rdf, elem_rdf_resource, elem_rdf_seq, elem_real,
-        elem_reals, elem_rect, elem_ref, elem_refcontent, elem_region, elem_reln, elem_rem, elem_removed, elem_removeeventlistener, elem_render, elem_right, elem_root,
+        elem_reals, elem_rect, elem_ref, elem_refcontent, elem_region, elem_regpoint, elem_reln, elem_rem, elem_removed, elem_removeeventlistener, elem_render,
+        elem_right, elem_root,
         elem_root_layout, elem_row, elem_rp, elem_rsl, elem_rsl_amount, elem_rsl_content, elem_rsl_copyright, elem_rsl_custom, elem_rsl_legal, elem_rsl_licence,
         elem_rsl_payment, elem_rsl_permits, elem_rsl_prohibits, elem_rsl_schema, elem_rsl_standard, elem_rsl_terms, elem_rss, elem_rss_author, elem_rss_category,
         elem_rss_channel, elem_rss_cloud, elem_rss_comments, elem_rss_copyright, elem_rss_day, elem_rss_description, elem_rss_docs, elem_rss_enclosure,
@@ -1706,8 +1719,9 @@ typedef enum {
         elem_stop, elem_stoppropagation, elem_strike, elem_strong, elem_style, elem_sub, elem_subset, elem_sum, elem_summary, elem_sup, elem_svg,
         elem_switch, elem_symbol,
     elem_t, elem_tab, elem_tabbox, elem_table, elem_tan, elem_tanh, elem_tbody, elem_tbreak, elem_td, elem_template, elem_tendsto, elem_text, elem_textarea,
-        elem_textpath, elem_textstream, elem_tfoot, elem_th, elem_thead, elem_think, elem_tilde, elem_time, elem_times, elem_title, elem_tr, elem_track, elem_trackback_about,
-        elem_trackback_ping, elem_traitdef, elem_transition, elem_transformer, elem_transpose, elem_tref, elem_true, elem_tspan, elem_tt,
+        elem_textpath, elem_textstream, elem_tfoot, elem_th, elem_thead, elem_think, elem_tilde, elem_time, elem_times, elem_title, elem_toplayout, elem_tr,
+        elem_track, elem_trackback_about, elem_trackback_ping, elem_traitdef, elem_transformer, elem_transition, elem_transitionfilter, elem_transpose,
+        elem_tref, elem_true, elem_tspan, elem_tt,
     elem_u, elem_ul, elem_union, elem_uplimit, elem_use,
     elem_var, elem_variance, elem_veaffine, elem_vec, elem_vector, elem_vectoreffect, elem_vectorproduct, elem_veexclude, elem_vefill, elem_veintersect,
         elem_vejoin, elem_vemarker, elem_vemarkerpath, elem_vepath, elem_vepathref, elem_vereverse, elem_vesetback, elem_vestroke, elem_vestrokepath,
@@ -1722,7 +1736,7 @@ CONSTEXPR e_element_tag last_element_tag = elem_error;
 CONSTEXPR e_element_tag first_css_tag = elem_css_all;
 typedef unsigned int e_element;
 
-typedef enum { emi_good, emi_math, emi_not_this_math, emi_math_svg, emi_not_svg, emi_not_this_svg, emi_svg, emi_rdfa, emi_untested } e_emi;
+typedef enum { emi_good, emi_math, emi_not_this_math, emi_math_svg, emi_not_svg, emi_not_this_svg, emi_svg, emi_rdfa, emi_smil, emi_not_this_smil, emi_untested } e_emi;
 typedef enum { ems_end, ems_middle, ems_start } e_ems;
 typedef enum { ee_www, e_multi, ee_text } e_enctype;
 typedef enum { es_end, es_start } e_end_start;
@@ -1745,7 +1759,7 @@ typedef enum { fr_nonzero, fr_evenodd, fr_inherit } e_fill_rule;
 typedef enum { fv_strokepaint, fv_fillpaint } e_fill_ve;
 typedef enum { fi_sourcegraphic, fi_sourcealpha, fi_backgroundimage, fi_backgroundalpha, fi_fillpaint, fi_strokepaint } e_filter_in;
 typedef enum { fl_first, fl_last } e_first_last;
-typedef enum { fit_hidden, fit_meet, fit_scroll, fit_slice } e_fit;
+typedef enum { fit_fill, fit_hidden, fit_meet, fit_scroll, fit_slice } e_fit;
 
 typedef enum {
     fc_aliceblue, fc_antiquewhite, fc_aqua, fc_aquamarine, fc_azure, fc_beige, fc_bisque, fc_black, fc_blanchedalmond, fc_blue,
@@ -1946,6 +1960,7 @@ typedef enum { ink_sourcegraphic, ink_sourcealpha, ink_backgroundimage, ink_back
 typedef enum { inl_inline_end, inl_inline_start } e_inline;
 typedef enum { inn_ignore, inn_none, inn_normal } e_inn;
 typedef enum { inn2_intersection, inn2_none, inn2_normal } e_inn2;
+typedef enum { eio_in, eio_out } e_in_out; // t_in_out
 typedef enum {  im_email, im_fullwidthlatin, im_katakana, im_kana, im_kananame, im_latin, im_latinname, im_latinprose, im_numeric,
                 im_tel, im_url, im_verbatim, im_decimal, im_none, im_search, im_text } e_inputmode;
 typedef enum {  ip_audio, ip_checkbox, ip_date, ip_float, ip_image, ip_int, ip_radio, ip_range, ip_reset, ip_scribble, ip_submit,
@@ -3158,7 +3173,18 @@ typedef enum
     ns_odd, ns_oex, ns_owl, ns_owlxml,
     ns_pam, ns_pamp, ns_pccm, ns_pcm, ns_pcv, ns_pdf, ns_photoshop, ns_pim, ns_pmi, ns_prism, ns_prism_ad, ns_prl, ns_prm, ns_prs,ns_psv, ns_ptr, ns_pur,
     ns_rdf, ns_rdfa, ns_rdfs, ns_rddl, ns_rsl, ns_rss,
-    ns_saxon, ns_smil, ns_smpte, ns_spdx, ns_stdim, ns_stevt, ns_stfnt, ns_stjob, ns_stref, ns_stver, ns_svg,
+    ns_saxon,
+    ns_smil_1, ns_smil_20, ns_smil_21, ns_smil_3,
+        ns_smil20_accesskeytiming, ns_smil20_audiolayout, ns_smil20_basicanimation, ns_smil20_basiccontentcontrol, ns_smil20_basicinlinetiming, ns_smil20_basiclayout,
+        ns_smil20_basiclinking, ns_smil20_basicmedia, ns_smil20_basictimecontainers, ns_smil20_basictransitions, ns_smil20_brushmedia, ns_smil20_customtestattributes,
+        ns_smil20_deprecatedfeatures, ns_smil20_eventtiming, ns_smil20_excltimecontainers, ns_smil20_filldefault, ns_smil20_hierarchicallayout, ns_smil20_hostlanguage,
+        ns_smil20_inlinetransitions, ns_smil20_integrationset, ns_smil20_language, ns_smil20_linkingattributes, ns_smil20_mediaaccessibility, ns_smil20_mediaclipmarkers,
+        ns_smil20_mediaclipping, ns_smil20_mediadescription, ns_smil20_mediamarkertiming, ns_smil20_mediaparam, ns_smil20_metainformation, ns_smil20_minmaxtiming,
+        ns_smil20_multiarctiming, ns_smil20_multiwindowlayout, ns_smil20_nestedtimecontainers, ns_smil20_objectlinking, ns_smil20_prefetchcontrol, ns_smil20_repeattiming,
+        ns_smil20_repeatvaluetiming, ns_smil20_restartdefault, ns_smil20_restarttiming, ns_smil20_skipcontentcontrol, ns_smil20_splineanimation, ns_smil20_structure,
+        ns_smil20_syncbasetiming, ns_smil20_syncbehavior, ns_smil20_syncbehaviordefault, ns_smil20_syncmaster, ns_smil20_timecontainerattributes, ns_smil20_timemanipulations,
+        ns_smil20_transitionmodifiers, ns_smil20_wallclocktiming,
+    ns_smpte, ns_spdx, ns_stdim, ns_stevt, ns_stfnt, ns_stjob, ns_stref, ns_stver, ns_svg,
     ns_trackback, ns_tt, ns_ttf, ns_ttp, ns_tts,
     ns_v, ns_vcard,
     ns_xalan, ns_xf, ns_xhv, ns_xi, ns_xlink, ns_xhtml, ns_xmlevents, ns_xmlns, ns_xmp, ns_xmpbj, ns_xmpdm, ns_xmpg, ns_xmpgimg, ns_xmpidq, ns_xmpmm,
@@ -3303,7 +3329,8 @@ typedef enum
     nit_cert, nit_et, nit_input_type, nit_known_insecure, nit_borked, nit_anchor, nit_css_position_try, nit_css_type,
     nit_negative, nit_css_function, nit_naughty, nit_pagination_template, nit_print_profile, nit_css_vendor, nit_konqueror,
     nit_route, nit_gap, nit_grid, nit_archaic, nit_refcomb, nit_gradient, nit_shape, nit_css_if, nit_bad_layout,
-    nit_smil_1_0, nit_missing_doctype, nit_smil, nit_smil_clock, nit_svg_begin, nit_naughty_title,
+    nit_smil_version, nit_missing_doctype, nit_smil, nit_smil_clock, nit_svg_begin, nit_naughty_title, nit_style,
+    nit_google_defect, nit_smil_animate, nit_tls_certificate, nit_bad_animation, nit_dubious_transition,
 
     nit_incompatible,
 
@@ -3332,9 +3359,9 @@ typedef enum
         nm_context_css_shape, nm_context_css_snap, nm_context_css_snap_point, nm_context_css_speech, nm_context_css_spatial, nm_context_css_style,
         nm_context_css_syntax, nm_context_css_table, nm_context_css_transform, nm_context_css_transition, nm_context_css_text, nm_context_css_text_decoration,
         nm_context_css_ui, nm_context_css_value, nm_context_css_version, nm_context_css_view, nm_css_context_viewport,
-        nm_context_css_will_change, nm_context_css_writing_mode, nm_context_custom_elements, nm_context_dc, nm_context_efficient,
+        nm_context_css_will_change, nm_context_css_writing_mode, nm_context_custom_elements, nm_context_dc, nm_context_efficient, nm_context_env_proc,
         nm_context_example, nm_context_excl_def_excl, nm_context_expand, nm_context_export_root, nm_context_exports, nm_context_extensions,
-        nm_context_ext_css, nm_context_extra, nm_context_force_version, nm_context_foaf, nm_context_forward, nm_context_fred, nm_context_gui,
+        nm_context_ext_css, nm_context_extra, nm_context_extra_certs, nm_context_force_version, nm_context_foaf, nm_context_forward, nm_context_fred, nm_context_gui,
         nm_context_help, nm_context_home, nm_context_http_11, nm_context_icu, nm_context_ie, nm_context_ignore, nm_context_index, nm_context_ipv4,
         nm_context_ipv6, nm_context_pretty, nm_context_info, nm_context_iterate, nm_context_jsonld, nm_context_jsonld_extension, nm_context_jsonld_ontology,
         nm_context_jsonld_version, nm_context_konqueror, nm_context_lang, nm_contect_line_length, nm_context_links, nm_context_local, nm_context_math, nm_context_main,
@@ -3419,6 +3446,7 @@ typedef enum { npr_new, npr_pause, npr_replace } e_npr;
 typedef enum { nsd_none, nsd_space, nsd_dashed } e_nsd;
 typedef enum { nss_none, nss_self, nss_src } e_nss;
 typedef enum { nuf_refurbished, nuf_new, nuf_used } e_nuf;
+typedef enum { nwd_never, nwd_whendone } e_nwd; // t_nwd
 
 typedef enum {
     og_activity, og_actor, og_album, og_article, og_athlete, og_author,
@@ -3595,12 +3623,15 @@ typedef enum
     cr_boundingbox,
     cr_contentextractionenumeration,
     cr_dataextraction, cr_datasource, cr_datatype,
-    cr_extract,
+    cr_evaluationresult, cr_evaluationspec, cr_evaluationtask, cr_executioninfo, cr_executionspec, cr_extract,
     cr_field, cr_filename, cr_fileobject, cr_filepropertyenumeration, cr_fileset, cr_format, cr_fullpath,
+    cr_implementationspec, cr_inputspec,
     cr_label, cr_linenumbers, cr_lines,
+    cr_metricspec,
+    cr_outputspec,
     cr_recordset, cr_reference,
     cr_segmentationmask, cr_split,
-    cr_testsplit, cr_trainsplit, cr_transform,
+    cr_task, cr_taskproblem, cr_tasksolution, cr_testsplit, cr_trainsplit, cr_transform,
     cr_validationsplit,
 
     // data quality
@@ -6148,7 +6179,7 @@ typedef enum
     sch_itotherthirdsectorentitycharity, sch_itphilanthropicentitycharity, sch_itsocialcompanycharity, sch_itsocialcooperativecharity, sch_itsocialenterprisecharity,
     sch_itsocialpromotioncharity, sch_itsportcompanycharity, sch_itvolunteerassociationcharity,
     
-    sch_jewellers, sch_jobposting, sch_joinaction, sch_joint,
+    sch_jaindiet, sch_jewellers, sch_jobposting, sch_joinaction, sch_joint,
 
     sch_keepproduct, sch_kosherdiet,
 
@@ -6600,16 +6631,18 @@ typedef enum
     cp_annotation, cp_applytransform, cp_arrayshape, cp_audio,
     cp_citeas, cp_column, cp_containedin, cp_content, cp_csvcolumn,
     cp_data, cp_dataextraction, cp_datatype, cp_delimiter, cp_distribution,
-    cp_equivalentproperty, cp_examples, cp_excludes, cp_extract,
+    cp_environment, cp_equivalentproperty, cp_evaluatedsolution, cp_evaluation, cp_evaluationresults, cp_examples, cp_excludes, cp_execution, cp_expectedmetric, cp_extract,
     cp_field, cp_fileextension, cp_fileobject, cp_fileproperty, cp_fileset, cp_format,
-    cp_includes, cp_isarray, cp_isenumeration, cp_islivedataset,
+    cp_implementation, cp_includes, cp_input, cp_isarray, cp_isenumeration, cp_islivedataset,
     cp_jsonpath, cp_jsonquery,
     cp_key,
-    cp_md5,
+    cp_lowerisbetter,
+    cp_md5, cp_metric,
+    cp_output,
     cp_parentfield, cp_path,
     cp_readlines, cp_recordset, cp_references, cp_regex, cp_repeated, cp_replace,
-    cp_samplingrate, cp_sdversion, cp_separator, cp_source, cp_subfield,
-    cp_transform,
+    cp_samplingrate, cp_schema, cp_sdversion, cp_separator, cp_source, cp_subfield, cp_subtask,
+    cp_tests, cp_transform,
     cp_unarchive,
     cp_value,
 
@@ -7947,9 +7980,17 @@ typedef enum
 typedef ::std::vector < e_ontology_property > vsp_t;
 
 typedef enum { op_arithmetic, op_atop, op_in, op_out, op_over, op_xor } e_operator;
+typedef enum {  os_aix, os_android, os_beos, os_bsdi, os_dgux, os_freebsd, os_hpux, os_ios, os_irix, os_linux, os_macos,
+                os_ncr, os_nec, os_netbsd, os_nextstep, os_nto, os_openbsd, os_openvms, os_os2, os_osf, os_osx, os_palmos,
+                os_qnx, os_sinix, os_rhapsody, os_sco, os_solaris, os_sonly, os_sunos, os_unix, os_unixware, os_win16,
+                os_win32, os_win9x, os_windows, os_wince, os_winnt, os_unknown } e_operatingsystem;
 typedef enum { or_h, or_v } e_orientation;
+typedef enum { erw_onrequest, erw_whenactive } e_orwa;
+typedef enum { esw_onstart, esw_whenactive } e_oswa; // t_oswa
 typedef enum { eot_bespoke, eot_html, eot_spec, eot_stylesheet, eot_test, eot_text, eot_xhtml } e_output_template;
 typedef enum { eo_none, eo_top } e_overlay;
+typedef enum { eov_hidden, eov_visible } e_override;
+typedef enum { eovs_overdub, eovs_subtitle } e_oversub;
 typedef enum { ou_over, ou_under } e_over_under;
 typedef enum { po_270, po_180, po_90, po0, po90, po180, po270 } e_page_orientation;
 typedef enum { pk_bad, pk_none, pk_child, pk_contextfill, pk_contextstroke, pk_currentcolour, pk_inherit, pk_icccolour, pk_url } e_paintkeyword;
@@ -7957,9 +7998,13 @@ typedef enum { po_normal, po_fill, po_stroke, po_markers } e_paint_order;
 typedef enum {  pccv_box, pccv_byline, pccv_caption, pccv_credit, pccv_dateline, pccv_deck, pccv_footnotes, pccv_introduction, pccv_leadin, pccv_pullquote,
                 pccv_recipe, pccv_sidebar, pccv_teaser, pccv_title } e_pam_ccv;
 typedef enum { pam_a, pam_c, pam_d, pam_u } e_pam_status;
+typedef enum { eps_paws, eps_stop } e_paws_stop; // t_paws_stop
 typedef enum { pcmm_draft, pcmm_beingnegotiated, pcmm_finalised, pcmm_uploaded, pcmm_upload_approved, pcmm_upload_rejected } e_pcmm_status;
 typedef enum { ph_bubble, ph_capture, ph_default, ph_target } e_phase_x;
 typedef enum { ph_html, ph_plain } e_plainhtml;
+typedef enum { epp_pause, epp_play } e_playpause;
+typedef enum { pps_pause, pps_play, pps_stop } e_playpausestop;
+
 typedef enum { ps_b, ps_i, ps_p, ps_s, ps_sub, ps_sup, ps_tt, ps_u } e_plusstyle;
 typedef enum {  pe_auto, pe_boundingbox, pe_bounding_box, pe_visiblepainted, pe_visiblefill, pe_visiblestroke, pe_visible, pe_painted, pe_fill,
                 pe_stroke, pe_all, pe_none, pe_inherit } e_pointer_events;
@@ -8003,6 +8048,7 @@ typedef enum {  port_context,
                 port_z3950, port_zabbix_agent, port_zabbix_trapper, port_zebra, port_zebrasrv, port_zip,
                 port_error } e_port_name;
 typedef enum { pr_auto, pr_metadata, pr_none } e_preload;
+typedef enum { eps_preserve, eps_strip } e_preservestrip;
 typedef enum { pic_bw, pic_colour, pic_duotone, pic_quadtone, pic_sepia, pic_tritone } e_pri_img_colour;
 typedef enum { pio_horizontal, pio_vertical } e_pri_img_orientation;
 typedef enum { pis_autumn, pis_spring, pis_summer, pis_winter } e_pri_img_season;
@@ -8251,6 +8297,7 @@ typedef enum {  ert_bake, ert_broil, ert_chill, ert_cool, ert_decorate, ert_gril
 
 typedef enum { rr_rect, rr_round } e_rect_round;
 typedef enum { rf_cross, rf_downgrade, rf_no, rf_nooopener_allow_popups, rf_origin, rf_same, rf_strict, rf_strictcross, rf_unsafe } e_referrer;
+typedef enum { erg_bottomleft, erg_bottommid, erg_bottomright, erg_centre, erg_midleft, erg_midright, erg_topleft, erg_topmid, erg_topright } e_regalign;
 
 typedef enum {
     r_context,
@@ -8359,7 +8406,8 @@ typedef enum
 
 typedef enum { rqp_none, rqp_all, rqp_front, rqp_index } e_required_page;
 
-typedef enum { re_always, re_whennotactive, re_never } e_restart;
+typedef enum { re_always, re_default, re_never, re_whennotactive } e_restart;
+typedef enum { red_always, red_inherit, red_never, red_whennotactive } e_restart_default;
 typedef enum { e8z_other, e8z_a, e8z_gmt, e8z_cdt, e8z_cst, e8z_edt, e8z_est, e8z_m, e8z_mdt, e8z_mst, e8z_n, e8z_pdt, e8z_pst, e8z_ut, e8z_y, e8z_z } e_rfc822_zone;
 typedef enum { rob_context, rob_allow, rob_crawl_delay, rob_disallow, rob_licence, rob_sitemaps, rob_user_agent } e_robotic;
 typedef enum { ru_rotate_left, ru_rotate_right, ru_upright } e_rotate_upright;
@@ -8409,7 +8457,7 @@ typedef enum {  doc_unknown, doc_context, doc_html, doc_public, doc_system, doc_
                 doc_html20, doc_html20_strict, doc_html20_int, doc_html21, doc_html21_strict, doc_html22, doc_html1, doc_html_tags,
                 doc_htmlplus, doc_sqopen, doc_sqclose,
                 doc_rss_91,
-                doc_smil_1_0,
+                doc_smil_1_0, doc_smil_2_0, doc_smil_2_1, doc_smil_3_0,
                 doc_compound_m, doc_compound_1_0, doc_compound_1_1 } e_sgml;
 CONSTEXPR e_sgml last_sgml = doc_compound_1_1;
 
@@ -8426,7 +8474,10 @@ typedef enum { sis_unknown, sis_none, sis_signing, sis_verifying, sis_borked } e
 typedef enum { siz_normal, siz_medium, siz_large, siz_huge } e_size3;
 typedef enum { esi_inline_size, esi_size } e_size_inlinesize;
 typedef enum { smei_start, smei_middle, smei_end, smei_inherit } e_smei;
-typedef enum { smfi_freeze, smfi_remove } e_smilfill; // t_smilfill, SMIL 3 has 6 values
+typedef enum { scm_bad, scm_marker, scm_npt, scm_smpte, scm_smpte_25, scm_smpte_30_drop } e_smilclipmetric;
+typedef enum {  ese_activateevent, ese_beginevent, ese_endevent, ese_focusinevent, ese_focusoutevent, ese_inboundsevent, ese_outofboundsevent, ese_repeatevent,
+                ese_toplayercloseevent, ese_toplayeropenevent } e_smilevent;
+typedef enum { smfi_auto, smfi_default, smfi_freeze, smfi_hold, smfi_remove, smfi_transition } e_smilfill;
 typedef enum { smil_css, smil_smil } e_smiltype;
 typedef enum { smv_none, smv_1_0, smv_2_0, smv_2_1, smv_3_0 } e_smil_version;
 typedef enum {  // mostly from SVG 1.1 17.1.4 Processing of IRI references
@@ -8534,6 +8585,7 @@ typedef enum { ac_false, ac_mixed, ac_true, ac_undefined  } e_tfmu;
 typedef enum { tfa_auto, tfa_false, tfa_true } e_tfa;
 typedef enum { tfi_false, tfi_true, tfi_inherit } e_tfi;
 typedef enum { tfu_false, tfu_true, tfu_undefined } e_tfu;
+typedef enum { tia_class, tia_display, tia_intrinsic, tia_none, tia_style, tia_visibility } e_timeaction; // t_timeaction
 
 typedef enum
 {   tld_context,
@@ -8685,6 +8737,57 @@ typedef enum { ta_translate, ta_scale, ta_rotate, ta_skewx, ta_skewy } e_transfo
 typedef enum { tb_geometric, tb_pinned, tb_pinned90, tb_pinned180, tb_pinned270 } e_transformbehaviour;
 typedef enum { tr_nowt, tr_matrix, tr_ref, tr_translate, tr_translatex, tr_translatey, tr_scale, tr_scalex, tr_scaley, tr_rotate, tr_skew, tr_skewx, tr_skewy } e_transform_fn;
 CONSTEXPR ::std::size_t max_transform_fn = static_cast < ::std::size_t > (tr_skewy);
+
+typedef enum {  
+    ts_bottom, ts_bottomcentre, ts_bottomleft, ts_bottomleftclockwise, ts_bottomleftanticlockwise, ts_bottomleftdiagonal,
+        ts_bottomright, ts_bottomrightclockwise, ts_bottomrightanticlockwise, ts_bottomrightdiagonal,
+    ts_centreright, ts_centretop, ts_circle, ts_clockwisebottom, ts_clockwisebottomleft,
+        ts_clockwisebottomright, ts_clockwiseleft,
+        ts_clockwisenine, ts_clockwiseright, ts_clockwisesix, ts_clockwisethree, ts_clockwisetop,
+        ts_clockwisetopleft, ts_clockwisetopright, ts_clockwisetwelve, ts_cornersin, ts_cornersout,
+        ts_crossfade,
+    ts_diagonalbottomleft, ts_diagonalbottomleftopposite, ts_diagonaltopleft,
+        ts_diagonaltopleftopposite, ts_diamond, ts_doublebarndoor, ts_doublediamond, ts_down,
+    ts_fadefromcolour, ts_fadetocolour, ts_faninhorizontal, ts_faninvertical, ts_fanouthorizontal,
+        ts_fanoutvertical,
+    ts_fivepoint, ts_fourblade, ts_fourboxhorizontal, ts_fourboxvertical, ts_fourpoint,
+        ts_frombottom, ts_fromleft, ts_fromright, ts_fromtop,
+    ts_heart, ts_horizontal, ts_horizontalleft, ts_horizontalleftsame, ts_horizontalright,
+        ts_horizontalrightsame, ts_horizontaltopleftopposite, ts_horizontaltoprightopposite,
+    ts_keyhole,
+    ts_left, ts_leftcentre, ts_lefttoright,
+    ts_oppositehorizontal, ts_oppositevertical,
+    ts_paralleldiagonal, ts_paralleldiagonalbottomleft, ts_paralleldiagonaltopleft, ts_parallelvertical,
+    ts_rectangle, ts_right, ts_rightcentre,
+    ts_sixpoint,
+    ts_top, ts_topcentre, ts_topleft, ts_topleftclockwise, ts_topleftanticlockwise, ts_topleftdiagonal,
+        ts_toplefthorizontal, ts_topleftvertical, ts_topright, ts_toprightclockwise,
+        ts_toprightanticlockwise, ts_toprightdiagonal, ts_toptobottom, ts_twobladehorizontal,
+        ts_twobladevertical, ts_twoboxbottom, ts_twoboxleft, ts_twoboxright, ts_twoboxtop,
+    ts_up,
+    ts_vertical, ts_verticalbottomleftopposite, ts_verticalbottomsame, ts_verticalleft, ts_verticalright,
+        ts_verticaltopleftopposite, ts_verticaltopsame
+} e_transition_subtype;
+
+typedef enum { // ensure TT_ #defines in flags.h correspond exactly to these values
+    tt_arrowheadwipe = 1, tt_arsewipe,
+    tt_barndoorwipe, tt_barnveewipe, tt_barnzigzagwipe, tt_barwipe, tt_bowtiewipe, tt_boxsnakeswipe, tt_boxwipe,
+    tt_clockwipe,
+    tt_diagonalwipe, tt_doublefanwipe, tt_doublesweepwipe,
+    tt_ellipsewipe, tt_eyewipe,
+    tt_fade, tt_fanwipe, tt_fourboxwipe,
+    tt_hexagonwipe,
+    tt_iriswipe,
+    tt_miscdiagonalwipe, tt_miscshapewipe,
+    tt_parallelsnakeswipe, tt_pentagonwipe, tt_pinwheelwipe, tt_pushwipe,
+    tt_roundrectwipe,
+    tt_saloondoorwipe, tt_singlesweepwipe, tt_slidewipe, tt_snakewipe, tt_spiralwipe, tt_starwipe,
+    tt_trianglewipe,
+    tt_veewipe,
+    tt_waterfallwipe, tt_windshieldwipe,
+    tt_zigzagwipe,
+} e_transition_type;
+
 typedef enum { tp_opaque, tp_transparent } e_transp;
 typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
@@ -8703,31 +8806,31 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_A_1 \
     t_a_b_c_d, t_a_v, t_aabn, t_abcfl, t_abfmt, t_ablr, t_abn, t_about, t_absolute_url, t_accept, t_accrual_method, t_accrual_periodicity, \
         t_accrual_policy, t_accumulate, t_accumulate0, t_accumulate1, t_accumulate2, t_aces, t_acm, t_acn, t_acn_2, t_action, \
-        t_actiontype, t_actiontype2
-#define SSC_TYPES_A_1_MAX t_actiontype2
+        t_actiontype, t_actiontype2, t_actuate
+#define SSC_TYPES_A_1_MAX t_actuate
 
 #define SSC_TYPES_A_2 \
         t_additive, t_advar, t_aesf, t_aesfs, t_aftw, t_aftws, t_align, t_align2070, t_align3, t_aligndec, t_alignfig, \
-        t_alignment_baseline, t_alignplus, t_all_auto_none, t_all_none, t_allow_ad_n, t_allow_deny, t_allow_list, t_allow_force, \
-        t_allow_numeric, t_alp, t_always_auto_never, t_always_normal 
+        t_alignment_baseline, t_alignplus, t_all_auto_none, t_aflm, t_all_none, t_allow_ad_n, t_allow_deny, \
+        t_allow_list, t_allow_force, t_allow_numeric, t_alp, t_always_auto_never, t_always_normal 
 #define SSC_TYPES_A_2_MAX t_always_normal
 
 #define SSC_TYPES_A_3 \
         t_analysis, t_anchor_centre, t_angle, t_angle_0, t_angle_a, t_angle_ai, t_angle_ar, t_angle_ars, t_angle_asr, t_angle_i, \
-        t_angle_n, t_angle_p, t_angular_colour_more, t_angular_colour_stop, t_anw, t_anywhere_break_normal, t_arabicenum, \
-        t_arabic_form, t_aria_autocomplete, t_aria_current, t_aria_invalidity, t_aria_live, t_aria_popup 
+        t_angle_n, t_angle_p, t_angular_colour_more, t_angular_colour_stop, t_anim_timing, t_anw, t_anywhere_break_normal, t_arabicenum, \
+        t_arabic_form, t_aria_autocomplete, t_aria_current, t_aria_invalidity, t_aria_live 
 #define SSC_TYPES_A_3_MAX t_aria_popup
 
 #define SSC_TYPES_A_4 \
-        t_aria_relevant, t_aria_relevants, t_aria_sort, t_arxiv, t_as, t_ass, t_as_units, t_at_pos, t_atom_mime, t_atom_type, t_attr, \
+        t_aria_popup, t_aria_relevant, t_aria_relevants, t_aria_sort, t_arxiv, t_as, t_ass, t_as_units, t_at_pos, t_atom_mime, t_atom_type, t_attr, \
         t_attributename, t_attributetype, t_attr_unit, t_audio_level, t_autocapitalise, t_auto, t_auto_break, t_auto_contain, \
         t_autocomplete, t_autocompletes, t_autocompletevaried
 #define SSC_TYPES_A_4_MAX t_autocompletevaried
 
 #define SSC_TYPES_A_5 \
         t_auto_contain_cover, t_auto_first_last, t_auto_focus_scroll, t_auto_hidden_visible, t_auto_inert, t_auto_manual, t_auto_manual_none, \
-        t_auto_merge_separate, t_auto_none, t_auto_none_oblique, t_auto_none_thin, t_auto_smooth, t_auto_stable
-#define SSC_TYPES_A_5_MAX t_auto_stable
+        t_auto_merge_separate, t_auto_none, t_auto_none_oblique, t_auto_none_thin, t_auto_smooth, t_auto_stable, t_awa
+#define SSC_TYPES_A_5_MAX t_awa
 
 #define SSC_TYPES_B_1 \
     t_b64, t_background, t_bandwidth, t_base, t_baseline, t_baseline_contain_none, t_baselineshift, t_bb, t_bcess, t_bcs, t_bdn, t_bdns, \
@@ -8736,7 +8839,7 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_B_2 \
         t_bihv, t_bixies, t_bixy, t_bixys, t_blink_none, t_blocking, t_block, t_block_inline, t_block_inline_2, t_blrt, t_bns, t_bool, t_bools, \
-        t_border, t_braille, t_braille_or_not, t_brs, t_btyy, t_buffered_rendering, t_button, t_byto
+        t_border, t_bordercolour, t_braille, t_braille_or_not, t_brs, t_btyy, t_buffered_rendering, t_button, t_byto
 #define SSC_TYPES_B_2_MAX t_byto
 
 #define SSC_TYPES_C_1 \
@@ -8745,12 +8848,12 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_C_1_MAX t_charspacing
 
 #define SSC_TYPES_C_2 \
-        t_cio, t_cipr, t_circle_ellipse, t_citype, t_class, t_clear, t_clear30, t_clip, t_clip_path_rule, t_clllr, t_closedby, t_closed_open, \
-        t_closure, t_cmx_1, t_cmx_2, t_cmx_12, t_cnn, t_cntype, t_coden, t_colour, t_colour_a, t_colour_ci, t_colour_cii, t_colour_i, t_colour_ii
-#define SSC_TYPES_C_2_MAX t_colour_ii
+        t_cio, t_cipr, t_circle_ellipse, t_citype, t_class, t_clear, t_clear30, t_clip, t_clip_path_rule, t_clllr, t_close, t_closedby, t_closed_open, \
+        t_closure, t_cmx_1, t_cmx_2, t_cmx_12, t_cnn, t_cntype, t_coden, t_colour, t_colour_a, t_colour_ci, t_colour_cii
+#define SSC_TYPES_C_2_MAX t_colour_cii
 
 #define SSC_TYPES_C_3 \
-        t_colour_interpolation, t_colour_ni, t_colour_profile, t_colour_profile_name, t_colour_profile_name_or_uri, t_colour_rendering, \
+        t_colour_i, t_colour_ii, t_colour_interpolation, t_colour_ni, t_colour_profile, t_colour_profile_name, t_colour_profile_name_or_uri, t_colour_rendering, \
         t_colour_scheme, t_colour_scheme_o, t_colour_schemes, t_colour_schemes_n, t_colour_schemes_o, t_colour_space, t_colour_trans, t_colour_trans_i, \
         t_colour_v, t_colourfn, t_colourspace, t_command, t_command2, t_command3, t_compact
 #define SSC_TYPES_C_3_MAX t_compact
@@ -8762,14 +8865,14 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_C_4_MAX t_cookies
 
 #define SSC_TYPES_C_5 \
-        t_coordinatesystem, t_coords, t_copy, t_corners_sides, t_corp, t_cors, t_countries, t_country, t_cpp, t_create_parent, t_cr_fileproperty, \
+        t_coordinatesystem, t_coords, t_copy, t_corners_sides, t_corp, t_cors, t_countries, t_country, t_cpp, t_cpu, t_create_parent, t_cr_fileproperty, \
         t_crossout, t_crs_tonecurvename, t_crs_whitebalance, t_cs, t_csp, t_csp_ancestor, t_csp_directive, t_csp_keyword, t_csp_sauce, t_csp_source, \
-        t_csvw_direction, t_curie, t_curie_safe, t_curies, t_currency
-#define SSC_TYPES_C_5_MAX t_currency
+        t_csvw_direction, t_curie
+#define SSC_TYPES_C_5_MAX t_curie
 
 #define SSC_TYPES_C_6 \
-        t_current_colour_sz, t_cursor, t_cursor_f, t_cursor_i, t_custom_element, t_custom_element_old, t_custom_element_new, t_custom_id, \
-        t_custom_ids, t_custom_ids_n, t_custom_property
+        t_curie_safe, t_curies, t_currency, t_current_colour_sz, t_cursor, t_cursor_f, t_cursor_i, t_custom_element, t_custom_element_old, \
+        t_custom_element_new, t_custom_id, t_custom_ids, t_custom_ids_n, t_custom_property
 #define SSC_TYPES_C_6_MAX t_custom_property
 
 #define SSC_TYPES_CSS_A_1 \
@@ -8947,10 +9050,10 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_CSS_L_2_MAX t_css_lengths_n_comma
 
 #define SSC_TYPES_CSS_L_3 \
-            t_css_length_size, t_css_length_twice, t_css_line_break, t_css_line_clamp, t_css_line_clamp_n, t_css_line_colour, t_css_line_colours, \
-            t_css_line_height, t_css_line_rule, t_css_line_rules, t_css_line_style, t_css_line_styles, t_css_line_width, t_css_line_width_border, \
-            t_css_line_width_border_2, t_css_line_width_border_4, t_css_line_width_e, t_css_line_widths, t_css_link_params, t_css_link_params_n, \
-            t_css_link_to, t_css_link_to_h, t_css_list_style
+            t_css_length_size, t_css_length_twice, t_css_line_break, t_css_line_clamp, t_css_line_clamp_n, t_css_line_colour, \
+            t_css_line_colours, t_css_line_height, t_css_line_rule, t_css_line_rules, t_css_line_style, t_css_line_styles, t_css_line_width, \
+            t_css_line_width_border, t_css_line_width_border_2, t_css_line_width_border_4, t_css_line_width_e, t_css_line_widths, t_css_link_params, \
+            t_css_link_params_n, t_css_link_to, t_css_link_to_h, t_css_list_style
 #define SSC_TYPES_CSS_L_3_MAX t_css_list_style
 
 #define SSC_TYPES_CSS_M_1 \
@@ -9066,23 +9169,26 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_D_1 \
     t_d, t_dashes, t_data, t_dataformatas, t_datetime, t_datetime_absolute, t_datetime_auto, t_datetime_autos, t_datetime_http, t_datetime_local, \
-        t_datetime_4, t_datetime_5, t_day, t_dcmitype, t_ddny, t_decalign, t_decibel, t_decoding, t_defaultaction, t_default_none, t_depth, t_determiner
-#define SSC_TYPES_D_1_MAX t_determiner
+        t_datetime_4, t_datetime_5, t_day, t_dcmitype, t_ddny, t_decalign, t_decibel, t_decoding, t_defaultaction
+#define SSC_TYPES_D_1_MAX t_defaultaction
 
 #define SSC_TYPES_D_2 \
-        t_device, t_device_or_height, t_device_or_width, t_dg, t_digits, t_dingbat, t_dir, t_direction, t_directive, t_display, t_display_align, \
-        t_display_none_parent, t_dnu, t_dominantbaseline, t_dosh, t_drop_raise, t_drag_nodrag
-#define SSC_TYPES_D_2_MAX t_drag_nodrag
+        t_default_none, t_defer_never, t_dnps, t_depth, t_determiner, t_device, t_device_or_height, t_device_or_width, t_dg, t_dhs, t_digits, t_dingbat, \
+        t_dir, t_direction, t_directive, t_display
+#define SSC_TYPES_D_2_MAX t_display
 
 #define SSC_TYPES_D_3 \
-        t_dsc, t_dsc2, t_dss, t_dsss, t_dur, t_dur_repeat, t_duration, t_duration_a, t_duration_media, t_durs, \
-        t_dynamic_range
+        t_display_align, t_display_none_parent, t_dnu , t_dominantbaseline, t_dosh, t_drop_raise, t_drag_nodrag, t_dsc, t_dsc2, t_dss, t_dsss, t_dur, \
+        t_dur_repeat, t_duration, t_duration_a, t_duration_media, t_durs, t_dynamic_range
 #define SSC_TYPES_D_3_MAX t_dynamic_range
 
-#define SSC_TYPES_E \
-    t_e_w, t_economy_exact, t_edgemode, t_edi, t_edit, t_editable, t_effect, t_email, t_emails, t_empty, t_ems, t_enable_background, t_enctype, \
-        t_end, t_endvaluelist, t_ens, t_enterkeyhint, t_environment_blending, t_eso, t_evt_action, t_exif_intind, t_existential, t_expected, t_exportpart
-#define SSC_TYPES_E_MAX t_exportpart
+#define SSC_TYPES_E_1 \
+    t_e_w, t_economy_exact, t_edgemode, t_edi, t_edit, t_editable, t_effect, t_email, t_emails, t_empty, t_ems, t_enable_background, t_enctype, t_end
+#define SSC_TYPES_E_1_MAX t_end
+
+#define SSC_TYPES_E_2 \
+        t_endvaluelist, t_ens, t_enterkeyhint, t_environment, t_environment_blending, t_eso, t_evt_action, t_exif_intind, t_existential, t_expected, t_exportpart
+#define SSC_TYPES_E_2_MAX t_exportpart
 
 #define SSC_TYPES_F_1 \
     t_fallback, t_fediverse_id, t_ffls, t_figalign, t_filename, t_filesize, t_fill, t_fill_v, t_fillanim, t_filled_open, t_fill_opacity, \
@@ -9112,22 +9218,24 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_H_MAX t_hwbfn
 
 #define SSC_TYPES_I_1 \
-    t_icalfreq, t_icc, t_icccolour, t_id, t_identifier_url, t_idref, t_idrefs, t_ign_stf, t_iiu, t_illegal, t_image_rendering, t_imcastr, \
-        t_imgsizes, t_imgsizes_a, t_importance, t_in, t_index, t_indentalign, t_indentalign2, t_indentshift2, t_infixlinebreakstyle, \
-        t_initialvisibility, t_inky
-#define SSC_TYPES_I_1_MAX t_inky
+    t_icalfreq, t_icc, t_icccolour, t_id, t_identifier_url, t_idref, t_idrefs, t_idrefsemi, t_idrefspl, t_ign_stf, t_iiu, t_illegal, \
+        t_image_rendering, t_imcastr, t_imgsizes, t_imgsizes_a, t_importance, t_in, t_in_out, t_index, t_indentalign, t_indentalign2
+#define SSC_TYPES_I_1_MAX t_indentalign2
 
 #define SSC_TYPES_I_2 \
-        t_inline, t_inlist, t_inn, t_inn2, t_inputaccept, t_inputmode, t_inputplus, t_inputtype, t_inputtype3, t_inputtype32, t_inputtype4, \
-        t_inputtype5,  t_inset, t_integer, t_integer_1_up, t_integer_1_up_inf, t_integer_1_up_inf_a, t_integer_1_up_inf_aa, \
-        t_integer_1_up_inf_aaa, t_integer_1_up_inf_aan, t_integer_ai, t_integer_i, t_integer_is, t_integer_ln
-#define SSC_TYPES_I_2_MAX t_integer_ln
+        t_indentshift2, t_infixlinebreakstyle, t_initialvisibility, t_inky, t_inline, t_inlist, t_inn, t_inn2, t_inputaccept, t_inputmode, \
+        t_inputplus, t_inputtype, t_inputtype3, t_inputtype32, t_inputtype4, t_inputtype5,  t_inset, t_integer, t_integer_1_up
+#define SSC_TYPES_I_2_MAX t_integer_1_up
 
 #define SSC_TYPES_I_3 \
-        t_integer_n, t_integer_nl, t_integer_oo, t_integer_or_percent, t_integers, t_integers_a, t_intent, t_intent_app, \
-        t_intent_args, t_intent_conlit, t_intent_hint, t_intent_ref, t_interactive_widget, t_inverted_colours, t_io, t_ios, t_ip_address, \
-        t_is, t_isbn, t_issn, t_itemid, t_itemprop, t_itemtype, t_itemref
-#define SSC_TYPES_I_3_MAX t_itemref
+        t_integer_1_up_inf, t_integer_1_up_inf_a, t_integer_1_up_inf_aa, t_integer_1_up_inf_aaa, t_integer_1_up_inf_aan, t_integer_ai, \
+        t_integer_i, t_integer_is, t_integer_ln, t_integer_n, t_integer_nl, t_integer_oo, t_integer_or_percent, t_integers, t_integers_a
+#define SSC_TYPES_I_3_MAX t_integers_a
+
+#define SSC_TYPES_I_4 \
+        t_intent, t_intent_app, t_intent_args, t_intent_conlit, t_intent_hint, t_intent_ref, t_interactive_widget, t_inverted_colours, t_io, \
+        t_ios, t_ip_address, t_is, t_isbn, t_issn, t_itemid, t_itemprop, t_itemtype, t_itemref
+#define SSC_TYPES_I_4_MAX t_itemref
 
 #define SSC_TYPES_J_K \
     t_js_lang, t_js_lang_map, t_js_map, t_js_term, t_js_type, t_js_value, t_js_version, t_json, t_jtoken, t_just_date, t_just_time, \
@@ -9136,7 +9244,7 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_L_1 \
     t_labfn, t_lang, t_lang_n, t_langq, t_langs, t_langqs, t_larnalign, t_layout, t_lchfn, t_lcralign, t_lcraligns, t_lcrnalign, \
-        t_lcrd, t_lcrds, t_lcrdss, t_legacy_scale, t_length, t_length_absolute, t_length_relative, t_lengthadjust, t_light_dark
+        t_lcrd, t_lcrds, t_lcrdss, t_left, t_legacy_scale, t_length, t_length_absolute, t_length_relative, t_lengthadjust, t_light_dark
 #define SSC_TYPES_L_1_MAX t_light_dark
 
 #define SSC_TYPES_L_2 \
@@ -9170,7 +9278,7 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_M_4 \
         t_media_inline, t_media_orientation, t_media_overflow, t_media_pointer, t_media_prefers, t_media_prefers_2, t_media_scripting, \
-        t_meetslice, t_menuitem, t_menutype, t_metaname, t_method, t_methodological, t_mf_availability, t_mf_category, t_mf_class, \
+        t_mediatime, t_meetslice, t_menuitem, t_menutype, t_metaname, t_method, t_methodological, t_mf_availability, t_mf_category, t_mf_class, \
         t_mf_identifier, t_mf_itemtype, t_mf_listing_action, t_mf_listing_actions, t_mf_method
 #define SSC_TYPES_M_4_MAX t_mf_method
 
@@ -9187,39 +9295,48 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_M_6_MAX t_nearest_none
 
 #define SSC_TYPES_N \
-    t_negative, t_nit_macro, t_nit_section, t_no_braille, t_none_objects, t_none, t_none_wrap, t_normal, t_normal_spell, \
+    t_negative, t_nwd, t_nit_macro, t_nit_section, t_no_braille, t_none_objects, t_none, t_none_wrap, t_normal, t_normal_spell, \
         t_normal_stretch, t_not_0, t_not_empty, t_not_neg, t_not_pos, t_notation, t_notations, t_npr, t_nsd, t_nsds, t_nss, t_nuf, t_num
 #define SSC_TYPES_N_MAX t_num
 
-#define SSC_TYPES_O \
+#define SSC_TYPES_O_1 \
     t_occurence, t_og, t_ogdet, t_ogtype, t_oklabfn, t_oklchfn, t_onetwo, t_onetwothree, t_onoff, t_onoffempty, t_ontology, t_opacity, \
-        t_opacity_percent, t_open, t_operator, t_order, t_orientation, t_origin, t_output_template, t_overflow, t_overlay, t_over_under
-#define SSC_TYPES_O_MAX t_over_under
+        t_opacity_percent, t_open
+#define SSC_TYPES_O_1_MAX t_open
+
+#define SSC_TYPES_O_2 \
+        t_operatingsystem, t_operator, t_order, t_orientation, t_origin, t_orwa, t_oswa, t_output_template, t_overflow, t_overlay, t_override, \
+        t_oversub, t_over_under
+#define SSC_TYPES_O_2_MAX t_over_under
 
 #define SSC_TYPES_P_1 \
-    t_p1_10, t_page_orientation, t_paint, t_paintkeyword, t_paint_order, t_paint_orders, t_pam_ccv, t_pam_status, t_panose1, t_part, t_pcmm_status, t_percent, \
-        t_percent_100, t_percent_b, t_percent_flexible, t_percent_int, t_percent_l, t_percent_n, t_percent_s, t_percent_w, t_percentish, t_percents_nf, \
-        t_percents_flexible, t_percents_n
-#define SSC_TYPES_P_1_MAX t_percents_n
+    t_p1_10, t_page_orientation, t_paint, t_paintkeyword, t_paint_order, t_paint_orders, t_pam_ccv, t_pam_status, t_panose1, t_part, t_paws_stop, \
+        t_pcmm_status, t_percent, t_percent_100, t_percent_b, t_percent_flexible, t_percent_int, t_percent_l, t_percent_n, t_percent_s, t_percent_w, \
+        t_percentish, t_percents_nf
+#define SSC_TYPES_P_1_MAX t_percents_nf
 
 #define SSC_TYPES_P_2 \
-        t_percent_or_neg, t_percent_or_not, t_permpol, t_phase, t_phase_x, t_pics, t_plainhtml, t_plus_1_7, t_plusstyle, t_pointer_events, \
-        t_points, t_popover, t_popovertargetaction, t_port, t_position, t_position_lcrtcb, t_position_lcrtcb_len, t_position_lr_len, \
-        t_position_lrtb_len, t_position_tb_len, t_position_tickleish, t_positions, t_positive
-#define SSC_TYPES_P_2_MAX t_positive
+        t_percents_flexible, t_percents_n, t_percent_or_neg, t_percent_or_not, t_permpol, t_phase, t_phase_x, t_pics, t_plainhtml, t_playpause, t_playpausestop, \
+        t_plus_1_7,  t_plusstyle, t_pointer_events, t_points, t_popover, t_popovertargetaction, t_port, t_position, t_position_lcrtcb, t_position_lcrtcb_len, \
+        t_position_lr_len
+#define SSC_TYPES_P_2_MAX t_position_lr_len
 
 #define SSC_TYPES_P_3 \
-        t_positive_1_2, t_positive_i, t_positive_n, t_pragma, t_prefix, t_preload, t_preload5, t_preserveaspectratio, t_preserveaspectratio10, \
-        t_preserveaspectratio12, t_pri_img_colour, t_pri_img_orientation, t_pri_img_season, t_pri_img_setting, t_pri_img_technique, t_pri_img_viewpoint, \
-        t_print, t_prism_ad_pos, t_prism_ad_type, t_prism_ag_type, t_prism_audience_sector, t_prism_ccv, t_prism_class, t_prism_contenttype
-#define SSC_TYPES_P_3_MAX t_prism_contenttype
+        t_position_lrtb_len, t_position_tb_len, t_position_tickleish, t_positions, t_positive,  t_positive_1_2, t_positive_i, t_positive_n, t_pragma, \
+        t_prefix, t_preload, t_preload5, t_preserveaspectratio, t_preserveaspectratio10, t_preserveaspectratio12, t_preservestrip, t_pri_img_colour, \
+        t_pri_img_orientation, t_pri_img_season, t_pri_img_setting, t_pri_img_technique, t_pri_img_viewpoint
+#define SSC_TYPES_P_3_MAX t_pri_img_viewpoint
 
 #define SSC_TYPES_P_4 \
-        t_prism_cvp, t_prism_fccv, t_prism_genre, t_prism_icv, t_prism_issue_type, t_prism_pasv, t_prism_pcv, t_prism_pfv, t_prism_ptv, t_prism_rcv, \
+        t_print, t_prism_ad_pos, t_prism_ad_type, t_prism_ag_type, t_prism_audience_sector, t_prism_ccv, t_prism_class, t_prism_contenttype, t_prism_cvp, \
+        t_prism_fccv, t_prism_genre, t_prism_icv, t_prism_issue_type, t_prism_pasv, t_prism_pcv, t_prism_pfv, t_prism_ptv, t_prism_rcv
+#define SSC_TYPES_P_4_MAX t_prism_rcv
+
+#define SSC_TYPES_P_5 \
         t_prism_rcv_opt, t_prism_role, t_prism_tablet_ad, t_private_token, t_protocol, t_prs_action, t_prs_duty, t_propagate, t_pseudo, \
         t_pseudonamedspace, t_pt, t_purls, \
     t_q, t_quote_style
-#define SSC_TYPES_P_4_MAX t_quote_style
+#define SSC_TYPES_P_5_MAX t_quote_style
 
 #define SSC_TYPES_R_1 \
     t_r0_to_1, t_radial_3, t_radial_4, t_radial_34, t_radial_ending, t_radial_size, t_radial_start, t_rap, t_ratio, t_ratio_a, t_rational, t_rationals, t_rating, \
@@ -9239,13 +9356,13 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_R_3_MAX t_rect_round
 
 #define SSC_TYPES_R_4 \
-        t_referrer, t_refresh, t_refx, t_refxs, t_refy, t_refys, t_regex, t_rel, t_rel_avoid, t_rel_css, t_rel_illegal, t_rel_obsolete, t_rendering_colour_space, \
-        t_rendering_in_tents, t_repeatcount, t_report, t_required_page, t_resolution, t_restart, t_result, t_reveal_trans, t_rfc822, t_rfc822_zone
-#define SSC_TYPES_R_4_MAX t_rfc822_zone
+        t_referrer, t_refresh, t_refx, t_refxs, t_refy, t_refys, t_regalign, t_regex, t_rel, t_rel_avoid, t_rel_css, t_rel_illegal, t_rel_obsolete, \
+        t_rendering_colour_space, t_rendering_in_tents, t_repeatcount, t_report, t_required_page, t_resolution, t_restart, t_restart_default 
+#define SSC_TYPES_R_4_MAX t_restart_default
 
 #define SSC_TYPES_R_5 \
-        t_rgbafn, t_rgbfn, t_rgbfn_3, t_rgbfn_4, t_rgbfn_5, t_robotic, t_role, t_roles, t_roman_dsc, t_root_url, t_rotate, t_rotate_anim, t_rotate_upright, \
-        t_round, t_row_column, t_rowscols
+        t_result, t_reveal_trans, t_rfc822, t_rfc822_zone, t_rgbafn, t_rgbfn, t_rgbfn_3, t_rgbfn_4, t_rgbfn_5, t_robotic, t_role, t_roles, t_roman_dsc, \
+        t_root_url, t_rotate, t_rotate_anim, t_rotate_upright, t_round, t_row_column, t_rowscols
 #define SSC_TYPES_R_5_MAX t_rowscols
 
 #define SSC_TYPES_R_6 \
@@ -9254,8 +9371,8 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_R_6_MAX t_rules
 
 #define SSC_TYPES_S_1 \
-    t_safe_unsafe, t_sandbox, t_sandboxen, t_scale_down, t_scan, t_scei, t_scope, t_script, t_scrolling, t_second, t_security, t_semitone, t_setback_offset, \
-        t_settype, t_severity, t_sex, t_sgml, t_sha1, t_sha256, t_shadow
+    t_safe_unsafe, t_sandbox, t_sandboxen, t_scale_down, t_scan, t_scei, t_scope, t_script, t_scrolling, t_second, t_security, t_semitone, t_sensitivity, \
+        t_setback_offset, t_settype, t_severity, t_sex, t_sgml, t_sha1, t_sha256, t_shadow
 #define SSC_TYPES_S_1_MAX t_shadow
 
 #define SSC_TYPES_S_2 \
@@ -9265,8 +9382,9 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_S_2_MAX t_size3
 
 #define SSC_TYPES_S_3 \
-        t_size_inlinesize, t_sizes, t_sizex, t_slash, t_smei, t_smilclip, t_smilclock, t_smilclocki, t_smilendsync, t_smilfill, t_smilmoment, t_smilrepeat, \
-        t_smilscreensize, t_smiltype, t_smil_version,  t_snap, t_source_target, t_spacer, t_spacing, t_speculationrules
+        t_size_inlinesize, t_sizes, t_sizex, t_slash, t_smei, t_smilclip, t_smilclipmetric, t_smilclock, t_smilclocki, t_smilendsync, t_smilevent, \
+        t_smilfill, t_smilmoment, t_smilrepeat, t_smilscreensize, t_smiltype, t_smil_version,  t_snap, t_source_target, t_spacer, t_spacing, \
+        t_speculationrules
 #define SSC_TYPES_S_3_MAX t_speculationrules
 
 #define SSC_TYPES_S_4 \
@@ -9281,8 +9399,8 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_S_6 \
         t_svg_display, t_svg_duration, t_svg_feature, t_svg_features, t_svg_fontstretch, t_svg_fontstretch_ff, t_svg_fontstyle, t_svg_fontstyle_ff, \
-        t_svg_fontvariant, t_svg_fontvariant_ff, t_svg_fontweight, t_svg_fontweight_ff, t_svg_fontweights, t_svg_host, t_svg_method, t_svg_mode, \
-        t_svg_name_iri, t_svg_overflow, t_svg_phase, t_svg_playbackorder, t_svg_profile_name
+        t_svg_fontvariant, t_svg_fontvariant_ff, t_svg_fontweight, t_svg_fontweight_ff, t_svg_fontweights, t_svg_host, t_svg_length_r, t_svg_method, \
+        t_svg_mode, t_svg_name_iri, t_svg_overflow, t_svg_phase, t_svg_playbackorder, t_svg_profile_name
 #define SSC_TYPES_S_6_MAX t_svg_profile_name
 
 #define SSC_TYPES_S_7 \
@@ -9297,8 +9415,8 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 #define SSC_TYPES_T_1_MAX t_tfmu
 
 #define SSC_TYPES_T_2 \
-        t_tfn, t_tfu, t_tld, t_tokens, t_to_lrtb, t_transform, t_transform_anim, t_transformbehaviour, t_transform_fn, t_transition_subtype, t_transition_type, t_transp, \
-        t_transparentsz, t_truefalseempty, t_turbulence_type, t_type, t_type_fn, t_typeof, t_tz
+        t_tfn, t_tfu, t_timeaction, t_timeactionex, t_tld, t_tokens, t_to_lrtb, t_transform, t_transform_anim, t_transformbehaviour, t_transform_fn, \
+        t_transition_subtype, t_transition_type, t_transp, t_transparentsz, t_truefalseempty, t_turbulence_type, t_type, t_type_fn, t_typeof, t_tz
 #define SSC_TYPES_T_2_MAX t_tz
 
 #define SSC_TYPES_U_1 \
@@ -9330,7 +9448,7 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_X_1 \
     t_x_content_type_options, t_x_dot_y, t_x_ua_compatible, t_xlinkactuate, t_xlinkactuate_onrequest, t_xlinkactuate_onload, t_xlinkshow, t_xlinkshow_a, \
-        t_xlinkshow_e, t_xlinkshow_o, t_xlinktype, t_xmllink, t_xmlliteral, t_xmlns, t_xmlspace, t_xmlurl, t_xmpdm_audio_channel, t_xmpdm_audio_sample
+        t_xlinkshow_e, t_xlinkshow_o, t_xlinktype, t_xlshow, t_xmllink, t_xmlliteral, t_xmlns, t_xmlspace, t_xmlurl, t_xmpdm_audio_channel, t_xmpdm_audio_sample
 #define SSC_TYPES_X_1_MAX t_xmpdm_audio_sample
 
 #define SSC_TYPES_X_2 \
@@ -9341,7 +9459,7 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
 
 #define SSC_TYPES_Y_Z \
     t_year, t_yearmonth, t_yesno, t_yesnoempty, \
-    t_zero_or_one, t_zero_to_one, t_zero_to_ones, t_zoompan
+    t_zero_or_one, t_zero_to_one, t_zero_to_ones, t_zindex, t_zoompan
 #define SSC_TYPES_Y_Z_MAX t_zoompan
 
 #define SSC_TYPES   SSC_TYPES_0_1, SSC_TYPES_2_9, SSC_TYPES_A_1, SSC_TYPES_A_2, SSC_TYPES_A_3, SSC_TYPES_A_4, SSC_TYPES_A_5, SSC_TYPES_B_1, SSC_TYPES_B_2, \
@@ -9352,10 +9470,10 @@ typedef enum { tu_fractal_noise, tu_turbulence } e_turbulence_type;
                     SSC_TYPES_CSS_J_K, SSC_TYPES_CSS_L_1, SSC_TYPES_CSS_L_2, SSC_TYPES_CSS_L_3, SSC_TYPES_CSS_M_1, SSC_TYPES_CSS_M_2, SSC_TYPES_CSS_N_O, \
                     SSC_TYPES_CSS_P_1, SSC_TYPES_CSS_P_Q, SSC_TYPES_CSS_R_1, SSC_TYPES_CSS_R_2, SSC_TYPES_CSS_S_1, SSC_TYPES_CSS_S_2, SSC_TYPES_CSS_S_3, \
                     SSC_TYPES_CSS_T_1, SSC_TYPES_CSS_T_2, SSC_TYPES_CSS_T_3, SSC_TYPES_CSS_T_4, SSC_TYPES_CSS_T_5, SSC_TYPES_CSS_U, SSC_TYPES_CSS_V, \
-                    SSC_TYPES_CSS_W_Z, SSC_TYPES_D_1, SSC_TYPES_D_2, SSC_TYPES_D_3, SSC_TYPES_E, SSC_TYPES_F_1, SSC_TYPES_F_2, SSC_TYPES_F_3, SSC_TYPES_G, \
-                    SSC_TYPES_H, SSC_TYPES_I_1, SSC_TYPES_I_2, SSC_TYPES_I_3, SSC_TYPES_J_K, SSC_TYPES_L_1, SSC_TYPES_L_2, SSC_TYPES_L_3, SSC_TYPES_M_1, \
-                    SSC_TYPES_M_2, SSC_TYPES_M_3, SSC_TYPES_M_4, SSC_TYPES_M_5, SSC_TYPES_M_6, SSC_TYPES_N, SSC_TYPES_O, SSC_TYPES_P_1, SSC_TYPES_P_2, \
-                    SSC_TYPES_P_3, SSC_TYPES_P_4, SSC_TYPES_R_1, SSC_TYPES_R_2, SSC_TYPES_R_3, SSC_TYPES_R_4, SSC_TYPES_R_5, SSC_TYPES_R_6, SSC_TYPES_S_1, \
+                    SSC_TYPES_CSS_W_Z, SSC_TYPES_D_1, SSC_TYPES_D_2, SSC_TYPES_D_3, SSC_TYPES_E_1, SSC_TYPES_E_2, SSC_TYPES_F_1, SSC_TYPES_F_2, SSC_TYPES_F_3, \
+                    SSC_TYPES_G, SSC_TYPES_H, SSC_TYPES_I_1, SSC_TYPES_I_2, SSC_TYPES_I_3, SSC_TYPES_I_4, SSC_TYPES_J_K, SSC_TYPES_L_1, SSC_TYPES_L_2, SSC_TYPES_L_3, SSC_TYPES_M_1, \
+                    SSC_TYPES_M_2, SSC_TYPES_M_3, SSC_TYPES_M_4, SSC_TYPES_M_5, SSC_TYPES_M_6, SSC_TYPES_N, SSC_TYPES_O_1, SSC_TYPES_O_2, SSC_TYPES_P_1, SSC_TYPES_P_2, \
+                    SSC_TYPES_P_3, SSC_TYPES_P_4, SSC_TYPES_P_5, SSC_TYPES_R_1, SSC_TYPES_R_2, SSC_TYPES_R_3, SSC_TYPES_R_4, SSC_TYPES_R_5, SSC_TYPES_R_6, SSC_TYPES_S_1, \
                     SSC_TYPES_S_2, SSC_TYPES_S_3, SSC_TYPES_S_4, SSC_TYPES_S_5, SSC_TYPES_S_6, SSC_TYPES_S_7, SSC_TYPES_T_1, SSC_TYPES_T_2, SSC_TYPES_U_1, \
                     SSC_TYPES_U_2, SSC_TYPES_V_1, SSC_TYPES_V_2, SSC_TYPES_W, SSC_TYPES_X_1, SSC_TYPES_X_2, SSC_TYPES_Y_Z
 
@@ -9431,6 +9549,8 @@ typedef enum { w_horiz, w_vert } e_wrap3;
 typedef enum { wm_lrtb, wm_rltb, wm_tbrl, wm_lr, wm_rl, wm_tb, wm_htb, wm_sideways_lr, wm_sideways_rl, wm_vrl, wm_vlr, wm_inherit } e_writingmode;
 typedef enum { wxia_abscentre, wxiabottom, wxia_centre, wxia_texttop } e_wximgalign;
 typedef enum { xls_new, xls_replace } e_xlinkshow_a;
+typedef enum { xl_embed, xl_new, xl_none, xl_other, xl_replace } e_xlshow;
+typedef enum { xlt_arc, xlt_extended, xlt_locator, xlt_none, xlt_resource, xlt_simple, xlt_title } e_xlinktype;
 
 typedef enum {  
     x_default,
@@ -9447,7 +9567,7 @@ typedef enum {
     x_owl,
     x_pam, x_pamp, x_pccm, x_pcm, x_pcv, x_pdf, x_photoshop, x_pim, x_pmi, x_prism, x_prism_ad, x_prl, x_prm, x_prs, x_psv, x_ptr, x_pur,
     x_rddl, x_rdf, x_rdfa, x_rdfs, x_rel, x_rng, x_rsl, x_rss,
-    x_saxon, x_smil, x_soapenc11, x_soapenc12, x_spdx, x_stdim, x_stevt, x_stfnt, x_stjob, x_stref, x_stver, x_svg, x_syn,
+    x_saxon, x_smil_1, x_smil_20, x_smil_21, x_smil_3, x_soapenc11, x_soapenc12, x_spdx, x_stdim, x_stevt, x_stfnt, x_stjob, x_stref, x_stver, x_svg, x_syn,
     x_trackback,
     x_v, x_vcard1, x_vcard,
     x_wsdl11, x_wsdl12,

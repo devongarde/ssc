@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/webkit-property/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/webkit-property/mdn.conf
 
 PASS ../toast/mdn/webkit-property/index.html
 2 naughty_lang

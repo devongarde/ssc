@@ -1,0 +1,5 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  ...
+  <ref src="menu.html" region="menubar">
+    <area fragment="menuitem1" href="#selection1"/>
+  </ref>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -222,6 +222,17 @@ template < > struct type_master < t_clip > : varied < t_clip >
             if (e.is_svg ()) validate_type < type_master < t_svg_clip > > (nits, v);
             else validate_type < type_master < t_points > > (nits, v); } };
 
+template < > struct type_master < t_close > : varied < t_close >
+{   using varied < t_close > :: varied;
+    static e_animation_type animation_type () noexcept { return at_coordinate; }
+    void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
+    {   if (good () || empty ())
+            switch (e.get ())
+            {   case elem_toplayout :
+                    validate_type < type_master < t_orwa > > (nits, v); break;
+                default :
+                    validate_type < type_master < t_text > > (nits, v); } } };
+
 template < > struct type_master < t_closure > : varied < t_closure >
 {   using varied < t_closure > :: varied;
     void verify_attribute (nitpick& nits, const html_version& v, const elem& , element* , const ::std::string& )
@@ -235,7 +246,8 @@ template < > struct type_master < t_colour_v > : varied < t_colour_v >
     static bool is_colourful () { return true; }
     void verify_attribute (nitpick& nits, const html_version& v, const elem& , element* , const ::std::string& )
     {   if (good () || empty ())
-            if (v.svg_version () != sv_none) validate_type < type_master < t_colour_i > > (nits, v);
+            if (v.smil ()) validate_type < type_master < t_css_col > > (nits, v);
+            else if (v.svg_version () != sv_none) validate_type < type_master < t_colour_i > > (nits, v);
             else validate_type < type_master < t_colour > > (nits, v); } };
 
 template < > struct type_master < t_direction > : varied < t_direction >
@@ -270,7 +282,9 @@ template < > struct type_master < t_durs > : varied < t_durs >
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (good () || empty ())
             switch (e.get ())
-            {   case elem_par :
+            {   case elem_excl :
+                case elem_par :
+                case elem_priorityclass :
                 case elem_seq :
                     validate_type < type_master < t_smilclocki > > (nits, v); break;
                 default :
@@ -284,8 +298,12 @@ template < > struct type_master < t_end > : varied < t_end >
             switch (e.get ())
             {   case elem_audio :
                 case elem_video :
-                    validate_type < type_master < t_just_time > > (nits, v); break;
+                    if (v.smil ()) validate_type < type_master < t_begins > > (nits, v);
+                    else validate_type < type_master < t_just_time > > (nits, v);
+                    break;
+                case elem_excl :
                 case elem_par :
+                case elem_priorityclass :
                 case elem_seq :
                     validate_type < type_master < t_smilmoment > > (nits, v); break;
                 default :
@@ -296,12 +314,12 @@ template < > struct type_master < t_fill_v > : varied < t_fill_v >
     static e_animation_type animation_type () noexcept { return at_paint; }
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (! fn ()) if (good () || empty ())
-            if ((e.get () == elem_vefill) || (e.get () == elem_vestroke))
+            if (v.smil ())
+                validate_type < type_master < t_smilfill > > (nits, v);
+            else if ((e.get () == elem_vefill) || (e.get () == elem_vestroke))
                 validate_type < type_master < t_fill_ve > > (nits, v);
             else if (((elem :: categories (e) & EF_SVG_ANIM) != 0) || (e.get () == elem_animation))
                 validate_type < type_master < t_fillanim > > (nits, v);
-            else if (v.smil ())
-                validate_type < type_master < t_smilfill > > (nits, v);
             else if (context.css_module (c_fill_stroke) >= 3)
                 validate_type < type_master < t_css_background > > (nits, v);
             else validate_type < type_master < t_paint > > (nits, v); } };
@@ -426,12 +444,24 @@ template < > struct type_master < t_in > : varied < t_in >
     static e_animation_type animation_type () noexcept { return at_other; }
     void verify_attribute (nitpick& , const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (good ())
-            if (v.svg_version () != sv_none)
-                if ((e.categories () & EF_SVG_FILTER) != 0)
-                {   nitpick nuts;
-                    concerned_ = test_value < t_filter_in > (nuts, v, varied < t_in > :: get_string ()); } }
+            if (v.smil_version () < smv_1_0)
+                if (v.svg_version () != sv_none)
+                    if ((e.categories () & EF_SVG_FILTER) != 0)
+                    {   nitpick nuts;
+                        concerned_ = test_value < t_filter_in > (nuts, v, varied < t_in > :: get_string ()); } }
     bool invalid_id (nitpick& nits, const html_version& v, ids_t& ids, element* pe)
-    {   if (concerned_) return false;
+    {   if (pe == nullptr) return false;
+        if (v.smil_version () > smv_1_0)
+        {   bool is_valid_element_id (element* pe, const ::std::string& s);
+            nitpick nuts;
+            vstr_t vs = split_by_semi (varied < t_in > :: get_string ());
+            bool res = false;
+            for (auto s : vs)
+                if (! is_valid_element_id (pe, s))
+                {   nits.pick (nit_unrecognised_class, es_warning, ec_smil, quote (s), " is an unrecognised ID");
+                    res = true; }
+            return res; }
+        if (concerned_) return false;
         return check_id_defined < type_master < t_idref > > (nits, v, ids, pe); } };
 
 template < > struct type_master < t_loop > : varied < t_loop >
@@ -461,7 +491,9 @@ template < > struct type_master < t_mode > : varied < t_mode >
     static e_animation_type animation_type () noexcept { return at_other; }
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (good () || empty ())
-            switch (e.get ())
+            if (v.smil_version () > smv_1_0)
+                validate_type < type_master < t_in_out > > (nits, v);
+            else switch (e.get ())
             {   case elem_math :
                     validate_type < type_master < t_mathmode > > (nits, v); break;
                 case elem_feblend :
@@ -475,11 +507,13 @@ template < > struct type_master < t_name > : varied < t_name >
     {   if (good () || empty ())
             switch (e.get ())
             {   case elem_meta :
-                    validate_type < type_master < t_metaname > > (nits, v); break;
+                    validate_type < type_master < t_metaname > > (nits, v);
+                    break;
                 case elem_a :
                 case elem_map :
                     validate_type < type_master < t_id > > (nits, v);
-                    e_ = e.get (); break;
+                    e_ = e.get ();
+                    break;
                 case elem_button :
                 case elem_input :
                 case elem_meter :
@@ -488,10 +522,12 @@ template < > struct type_master < t_name > : varied < t_name >
                 case elem_select :
                 case elem_textarea :
                     validate_type < type_master < t_id > > (nits, v);
-                    e_ = e.get (); break;
+                    e_ = e.get ();
+                    break;
                 case elem_colour_profile :
                     return;
-                default : break; }
+                default :
+                    break; }
         if (good () && v.is_5 () && form_bitset.test (e.get ()))
         {   ::std::string s (varied < t_name > :: get_string ());
             if (compare_complain (nits, v, "_charset_", s))
@@ -508,6 +544,7 @@ template < > struct type_master < t_name > : varied < t_name >
                         nits.pick (nit_special_name, ed_50, "4.10.19.1 Naming form controls: the name attribute", es_warning, ec_type, "avoid ", quote (s), ", it has special behaviour in older versions of HTML"); } } }
     bool invalid_id (nitpick& nits, const html_version& v, ids_t& ids, element* pe)
     {   ids_t& get_varied_names (element* pe);
+        if (v.smil ()) return check_id_defined < type_master < t_id > > (nits, v, ids, pe);
         switch (e_)
         {   case elem_a :
             case elem_map :
@@ -541,7 +578,9 @@ template < > struct type_master < t_occurence > : varied < t_occurence >
 template < > struct type_master < t_open > : varied < t_open >
 {   using varied < t_open > :: varied;
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
-    {   if (good () || empty ())
+    {   if (good () && v.smil ())
+            validate_type < type_master < t_oswa > > (nits, v);
+        else if (good () || empty ())
             if (! e.is_math ()) validate_type < type_master < t_existential > > (nits, v); } };
 
 template < > struct type_master < t_operator > : varied < t_operator >
@@ -802,6 +841,8 @@ template < > struct type_master < t_type > : varied < t_type >
                 case elem_style :
                 case elem_transformer :
                     validate_type < type_master < t_mime > > (nits, v); break;
+                case elem_animate :
+                    break;
                 case elem_animatetransform :
                     validate_type < type_master < t_transform_anim > > (nits, v); break;
                 case elem_bb :
@@ -911,7 +952,7 @@ template < > struct type_master < t_values > : varied < t_values >
     static e_animation_type animation_type () noexcept { return at_list; }
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (good () || empty ())
-            if (e.get () == elem_fecolourmatrix) return;  // process separately
+            if (v.smil () || (e.get () == elem_fecolourmatrix)) return;  // process separately
             else if ((elem :: categories (e) & EF_SVG_ANIM) != 0)
                 validate_type < type_master < t_svg_values > > (nits, v);
             else validate_type < type_master < t_matrix_values > > (nits, v); } };
@@ -977,14 +1018,18 @@ template < > struct type_master < t_height > : varied < t_height >
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (good () || empty ())
             switch (e.get ())
-            {   case elem_mspace :
-                    validate_type < type_master < t_vunit > > (nits, v); break;
-                case elem_mpadded :
-                    validate_type < type_master < t_pseudo > > (nits, v); break;
-                case elem_image :
+            {   case elem_image :
                     if (v.math_version () == math_2) validate_type < type_master < t_mathvertauto > > (nits, v);
                     else validate_type < type_master < t_vunit > > (nits, v);
                     break;
+                case elem_layout :
+                case elem_root_layout :
+                case elem_toplayout :
+                    validate_type < type_master < t_css_length_amm > > (nits, v); break;
+                case elem_mspace :
+                    validate_type < type_master < t_vunit > > (nits, v); break;
+                case elem_mpadded :
+                    validate_type < type_master < t_pseudo > > (nits, v); break;
                 case elem_textarea :
                     if (v.is_svg_12 ())
                     {   validate_type < type_master < t_measure_a > > (nits, v); break; }
@@ -992,6 +1037,13 @@ template < > struct type_master < t_height > : varied < t_height >
                 default :
                     if (context.wx ()) validate_type < type_master < t_unsigned > > (nits, v);
                     else validate_type < type_master < t_measure > > (nits, v); } } };
+
+template < > struct type_master < t_left > : varied < t_left >
+{   using varied < t_left > :: varied;
+    void verify_attribute (nitpick& nits, const html_version& v, const elem& , element* , const ::std::string& )
+    {   if (good () || empty ())
+            if (v.smil ()) validate_type < type_master < t_css_length_aia > > (nits, v);
+            else validate_type < type_master < t_unsigned > > (nits, v); } };
 
 template < > struct type_master < t_lspace > : varied < t_lspace >
 {   using varied < t_lspace > :: varied;
@@ -1030,7 +1082,11 @@ template < > struct type_master < t_width > : varied < t_width >
     void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
     {   if (good () || empty ())
             switch (e.get ())
-            {   case elem_mspace :
+            {   case elem_layout :
+                case elem_root_layout :
+                case elem_toplayout :
+                    validate_type < type_master < t_css_length_amm > > (nits, v); break;
+                case elem_mspace :
                     validate_type < type_master < t_mathspace > > (nits, v); break;
                 case elem_mpadded :
                     validate_type < type_master < t_pseudonamedspace > > (nits, v); break;
@@ -1083,4 +1139,15 @@ template < > struct type_master < t_xlinkshow > : varied < t_xlinkshow >
                 case elem_mtable :
                     validate_type < type_master < t_xlinkshow_o > > (nits, v); break;
                 default :
-                    PRESUME (false, __FILE__, __LINE__); break; } } };
+                    validate_type < type_master < t_xlshow > > (nits, v); break; } } };
+
+template < > struct type_master < t_zindex > : varied < t_zindex >
+{   using varied < t_zindex > :: varied;
+    static e_animation_type animation_type () noexcept { return at_coordinate; }
+    void verify_attribute (nitpick& nits, const html_version& v, const elem& e, element* , const ::std::string& )
+    {   if (good () || empty ())
+            switch (e.get ())
+            {   case elem_layout :
+                    validate_type < type_master < t_integer_ai > > (nits, v); break;
+                default :
+                    validate_type < type_master < t_unsigned > > (nits, v); } } };

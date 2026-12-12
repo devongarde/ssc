@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -54,6 +54,8 @@ public:
     bool style_att () const noexcept { return args_.styled_ != elem_undefined; }
     bool has (const e_id_category cat, const ::std::string& s) const
     {   return args_.has (cat, s); }
+    bool has (const e_css_statement st) const
+    {   return st_.has (st); }
     bool has_namespace (const ::std::string& ) const
     {   return false; }
     bool has_custom_media (const ::std::string& name) const

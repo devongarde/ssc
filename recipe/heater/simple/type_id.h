@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -37,13 +37,13 @@ template < > struct type_master < t_id > : tidy_string < t_id >
     {   tidy_string < t_id > :: set_value (nits, v, arg);
         tidy_string < t_id > :: status (set_id_value (nits, v, tidy_string < t_id > :: get_string (), box ()));
         tested_ = predefined_ = false; }
-   bool invalid_id (nitpick& nits, const html_version& , ids_t& ids, element* pe)
+   bool invalid_id (nitpick& nits, const html_version& v, ids_t& ids, element* pe)
    {    if (bad ()) return false;
         if (! tested_)
         {   ::std::string s (tidy_string < t_id > :: get_string ());
             predefined_ = ids.has_id (s);
             if (! predefined_) ids.insert_id (s, pe);
-            else if (ids.unique ())
+            else if (ids.unique () && ! v.smil ())
             {   nits.pick (nit_id_exists, es_error, ec_type, quote (s), " is defined elsewhere");
                 tidy_string < t_id > :: status (s_invalid); }
             tested_ = true; }
@@ -90,6 +90,38 @@ template < > struct type_master < t_idrefs > : many_ids < true >
 
 template < > struct type_master < t_itemref > : many_ids < false >
 { using many_ids < false > :: many_ids; };
+
+template < > struct type_master < t_idrefspl > : string_vector < t_idrefspl, sz__plus >
+{   using string_vector < t_idrefspl, sz__plus > :: string_vector;
+    void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
+    {   string_vector < t_idrefspl, sz__plus > :: set_value (nits, v, s);
+        if (string_vector < t_idrefspl, sz__plus > :: empty ())
+        {   nits.pick (nit_bad_id, es_error, ec_type, "the identifier list is empty");
+            string_vector < t_idrefspl, sz__plus > :: status (s_invalid); } }
+    void verify_id (element& e)
+    {   if (! string_vector < t_idrefspl, sz__plus > :: good ()) return;
+        bool allgood = true;
+        for (auto m : string_vector < t_idrefspl, sz__plus > :: get ())
+            if (! ids_t::is_good_id (e, m, ec_type, nit_bad_id, true)) allgood = false;
+        if (! allgood)
+        {   string_vector < t_idrefspl, sz__plus > :: status (s_invalid);
+            value_.clear (); } } };
+
+template < > struct type_master < t_idrefsemi > : string_vector < t_idrefsemi, sz_semicolon >
+{   using string_vector < t_idrefsemi, sz_semicolon > :: string_vector;
+    void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
+    {   string_vector < t_idrefsemi, sz_semicolon > :: set_value (nits, v, s);
+        if (string_vector < t_idrefsemi, sz_semicolon > :: empty ())
+        {   nits.pick (nit_bad_id, es_error, ec_type, "the identifier list is empty");
+            string_vector < t_idrefsemi, sz_semicolon > :: status (s_invalid); } }
+    void verify_id (element& e)
+    {   if (! string_vector < t_idrefsemi, sz_semicolon > :: good ()) return;
+        bool allgood = true;
+        for (auto m : string_vector < t_idrefsemi, sz_semicolon > :: get ())
+            if (! ids_t::is_good_id (e, m, ec_type, nit_bad_id, true)) allgood = false;
+        if (! allgood)
+        {   string_vector < t_idrefsemi, sz_semicolon > :: status (s_invalid);
+            value_.clear (); } } };
 
 template < > struct type_master < t_result > : tidy_string < t_result >
 {   typedef true_type has_int_type;

@@ -1,0 +1,100 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <audio dur="5s" end="foo.activateEvent" ...=""/>
+
+  <par dur="30s">
+    <img id="mutebutton" src="mute.jpg"/>
+    <text src="description.html" />
+    <audio src="audio.au" end="mutebutton.activateEvent"/>
+  </par>
+
+<seq>
+  <img src="slide1.jpg" dur="10s" end="click" />
+  <img src="slide2.jpg" dur="10s" end="click" />
+  <img src="slide3.jpg" dur="10s" end="click" />
+  <!-- etc., etc. -->
+</seq>
+
+  <img id="foo" dur="10s" ...=""/>
+  <img id="bar" end="foo.end" ...=""/>
+
+    <excl dur="indefinite">
+      <priorityClass peers="pause">
+        <img id="foo" dur="10s" ...=""/>
+        <img id="bar" begin="foo.activateEvent" dur="5s" ...=""/>
+      </priorityClass>
+    </excl>
+
+  <par begin="-10s" dur="20s">
+    <img id="slide1" src="slide1.jpg" dur="3s" />
+    <img id="slide2" src="slide2.jpg" begin="slide1.end+3s" dur="10s" />
+    <img id="note1" src="note1.jpg" begin="slide1.beginEvent" dur="20s" />
+  </par>
+
+  <img id="foo" begin="bar.begin" ...=""/>
+  <img id="bar" begin="foo.begin" ...=""/>
+
+  <img id="foo" begin="joe.end" ...=""/>
+  <img id="bar" begin="foo.begin" dur="3s" ...=""/>
+  <img id="joe" begin="0" end="bar.end" ...=""/>
+
+  <img id="foo" begin="0; bar.begin+2s" dur="3s" ...=""/>
+  <img id="bar" begin="foo.begin+2s" dur="3s" ...=""/>
+
+  <par dur="10s" repeatCount="11" >
+    <video id="foo" begin="0; bar.begin-1s" dur="10s" ...=""/>
+    <video id="bar" begin="foo.begin-1s" dur="10s" ...=""/>
+  </par>
+
+  <video dur="4s" repeatCount="4" ...=""/>
+
+  <par id="bad_example" begin="link9.activateEvent">
+    <img begin="link9.activateEvent" ...=""/>
+  </par>
+
+<par id="better_example" begin="link9.activateEvent">
+  <img begin="better_example.begin" ...=""/>
+</par>
+
+<audio src="bounce.wav" begin="foo.click"
+end="foo.click+3s" restart="whenNotActive"/>
+
+<audio src="bounce.wav" begin="foo.click" dur="3s"
+restart="whenNotActive"/>
+
+  <par begin="0">
+    <img id="A" begin="10s" ...=""/>
+    <img id="B" begin="A.begin+5s" ...=""/>
+    <img id="C" begin="B.click" ...=""/>
+    <img id="D" begin="C.begin+5s" ...=""/>
+    ...
+    <a href="#D">Begin image D</a>
+  </par>
+
+  <img id="foo" begin="bar.end" ...=""/>
+
+  <par>
+    <img id="img1" dur="10s" end="click" ...=""/>
+    <video begin="img1.end-3s" restart="whenNotActive" ...=""/>
+  </par>
+
+  <par endsync="last" >
+    <audio dur="8s" ...=""/>
+    <video begin="0" dur="10s" end="click" ...=""/>
+  </par>
+
+  <par dur="10s" repeatDur="25s">
+    <video dur="6s" repeatCount="2" ...=""/>
+    <text id="text1" begin="5s" dur="indefinite" ...=""/>
+    <audio begin="text1.end" ...=""/>
+  </par>
+
+  <par dur="5s">
+    <img id="img" min="7s" dur="4s" fill="freeze"...=""/>
+  </par>
+
+</body>
+</smil>

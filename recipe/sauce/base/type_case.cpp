@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "type/type.h"
 
 void compare_validate (nitpick& nits, const html_version& v, const ::std::string& naam, const ::std::string& s)
-{   if (v.xhtml () && (naam != s) && compare_no_case (naam, s))
+{   if (v.xhtml () && (! v.smil ()) && (naam != s) && compare_no_case (naam, s))
         if (naam.find_first_of (UPPERCASE) != ::std::string::npos)
             nits.pick (nit_xhtml_enum_lc, ed_x1, "4.11. Attributes with pre-defined value sets", es_warning, ec_type, quote (s), ": enumerations must have matching case in ", v.report (), " (", quote (naam), ")");
         else nits.pick (nit_xhtml_enum_lc, ed_x1, "4.11. Attributes with pre-defined value sets", es_warning, ec_type, quote (s), ": enumerations must be lower cased in ", v.report (), " (", quote (naam), ")"); }

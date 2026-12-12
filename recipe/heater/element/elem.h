@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -79,7 +79,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define EP_ATOM             0x0010000000000000
 #define EP_NODOCTYPE        0x0020000000000000
 #define EP_CAN_BE_TOP       0x0040000000000000
-// bit
+#define EP_OPENSMIL         0x0080000000000000
 
 #define EP_SMIL             0x0100000000000000
 #define EP_CCRSS            0x0200000000000000

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -147,6 +147,7 @@ hav_t havt_text [] =
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_line_break },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_line_height },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_overflow_wrap },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_text, a_repeat },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_text, a_rotate },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_shape_image_threshold },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_shape_inside },
@@ -159,8 +160,13 @@ hav_t havt_text [] =
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_word_break },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, a_word_wrap },
     HTML3_CLID_ATTRIBUTES (elem_text),
-    SMIL_MEDOBJ (elem_text),
-    SMIL_MEDTOO (elem_text),
+    SMIL_1_MEDOBJ (elem_text),
+    SMIL_1_TIMING (elem_text),
+    SMIL_20_CONTROL (elem_text),
+    SMIL_20_MED (elem_text),
+    SMIL_20_MEDXTRA (elem_text),
+    SMIL_20_SUBREGION (elem_text),
+    SMIL_1_MEDTOO (elem_text),
     SVG_CONDITIONAL_ATTRIBUTES (elem_text),
     SVG_DXY_ATTRIBUTES (elem_text),
     SVG_DOCUMENT_EVENT_ATTRIBUTES_EX (elem_text, HE_SVG_2),
@@ -218,9 +224,15 @@ hav_t havt_textarea [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_textstream [] =
-{   SMIL_MEDOBJ (elem_textstream),
-    SMIL_MEDTOO (elem_textstream),
-    SMIL_ATTRIBUTES (elem_textstream),
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_textstream, a_repeat },
+    SMIL_1_MEDOBJ (elem_textstream),
+    SMIL_1_TIMING (elem_textstream),
+    SMIL_20_CONTROL (elem_textstream),
+    SMIL_20_MEDXTRA (elem_textstream),
+    SMIL_1_MEDTOO (elem_textstream),
+    SMIL_20_MED (elem_textstream),
+    SMIL_20_SUBREGION (elem_textstream),
+    SMIL_20_COMMON (elem_textstream),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_textpath [] =

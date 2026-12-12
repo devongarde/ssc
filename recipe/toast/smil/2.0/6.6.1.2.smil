@@ -1,0 +1,20 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <head>
+    <layout>
+      <region id="HTML" width="100" height="100"/>
+      <region id="LinkText" width="100" top ="100"/>
+    </layout>
+  </head>
+  <body>
+    <par>
+      <text region="HTML" src="6.6.1.2.html" dur="indefinite">
+        <area fragment="link1" href="#LinkOne"/>
+        <area fragment="link2" href="#LinkTwo"/>
+      </text>
+      <excl dur="indefinite" >
+        <text id="LinkOne" region="LinkText" src="Link1.html" dur="indefinite"/>
+        <text id="LinkTwo" region="LinkText" src="Link2.html" dur="indefinite"/>
+      </excl>
+    </par>
+  </body>
+</smil>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -168,7 +168,8 @@ bool test_value (nitpick& nits, const html_version& v, const e_type t, const ::s
     if (t <= SSC_TYPES_D_1_MAX) return test_typed_value < SSC_TYPES_D_1, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_D_2_MAX) return test_typed_value < SSC_TYPES_D_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_D_3_MAX) return test_typed_value < SSC_TYPES_D_3, t_unknown > :: test (nits, v, t, s);
-    if (t <= SSC_TYPES_E_MAX) return test_typed_value < SSC_TYPES_E, t_unknown > :: test (nits, v, t, s);
+    if (t <= SSC_TYPES_E_1_MAX) return test_typed_value < SSC_TYPES_E_1, t_unknown > :: test (nits, v, t, s);
+    if (t <= SSC_TYPES_E_2_MAX) return test_typed_value < SSC_TYPES_E_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_F_1_MAX) return test_typed_value < SSC_TYPES_F_1, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_F_2_MAX) return test_typed_value < SSC_TYPES_F_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_F_3_MAX) return test_typed_value < SSC_TYPES_F_3, t_unknown > :: test (nits, v, t, s);
@@ -177,6 +178,7 @@ bool test_value (nitpick& nits, const html_version& v, const e_type t, const ::s
     if (t <= SSC_TYPES_I_1_MAX) return test_typed_value < SSC_TYPES_I_1, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_I_2_MAX) return test_typed_value < SSC_TYPES_I_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_I_3_MAX) return test_typed_value < SSC_TYPES_I_3, t_unknown > :: test (nits, v, t, s);
+    if (t <= SSC_TYPES_I_4_MAX) return test_typed_value < SSC_TYPES_I_4, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_J_K_MAX) return test_typed_value < SSC_TYPES_J_K, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_L_1_MAX) return test_typed_value < SSC_TYPES_L_1, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_L_2_MAX) return test_typed_value < SSC_TYPES_L_2, t_unknown > :: test (nits, v, t, s);
@@ -188,11 +190,13 @@ bool test_value (nitpick& nits, const html_version& v, const e_type t, const ::s
     if (t <= SSC_TYPES_M_5_MAX) return test_typed_value < SSC_TYPES_M_5, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_M_6_MAX) return test_typed_value < SSC_TYPES_M_6, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_N_MAX) return test_typed_value < SSC_TYPES_N, t_unknown > :: test (nits, v, t, s);
-    if (t <= SSC_TYPES_O_MAX) return test_typed_value < SSC_TYPES_O, t_unknown > :: test (nits, v, t, s);
+    if (t <= SSC_TYPES_O_1_MAX) return test_typed_value < SSC_TYPES_O_1, t_unknown > :: test (nits, v, t, s);
+    if (t <= SSC_TYPES_O_2_MAX) return test_typed_value < SSC_TYPES_O_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_P_1_MAX) return test_typed_value < SSC_TYPES_P_1, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_P_2_MAX) return test_typed_value < SSC_TYPES_P_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_P_3_MAX) return test_typed_value < SSC_TYPES_P_3, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_P_4_MAX) return test_typed_value < SSC_TYPES_P_4, t_unknown > :: test (nits, v, t, s);
+    if (t <= SSC_TYPES_P_5_MAX) return test_typed_value < SSC_TYPES_P_5, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_R_1_MAX) return test_typed_value < SSC_TYPES_R_1, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_R_2_MAX) return test_typed_value < SSC_TYPES_R_2, t_unknown > :: test (nits, v, t, s);
     if (t <= SSC_TYPES_R_3_MAX) return test_typed_value < SSC_TYPES_R_3, t_unknown > :: test (nits, v, t, s);

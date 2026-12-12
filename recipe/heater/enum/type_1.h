@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -43,7 +43,7 @@ template < e_type TYPE, class SZ > void one_value < TYPE, SZ > :: set_value (nit
 {   ::std::string t (trim_the_lot_off (s));
     if (t.empty ()) type_base < mono, TYPE > :: status (s_empty);
     else
-    {   if (v.xhtml () && ! v.svg () && (t.find_first_of (UPPERCASE) != ::std::string::npos))
+    {   if (v.xhtml () && ! v.svg () && ! v.smil () && (t.find_first_of (UPPERCASE) != ::std::string::npos))
             nits.pick (nit_xhtml_enum_lc, ed_x1, "4.11. Attributes with pre-defined value sets", es_warning, ec_type, "enumerations must be lower cased in ", v.report ());
         ::boost::to_lower (t);
         if ((t == SZ::sz ())) type_base < mono, TYPE > :: status (s_good);

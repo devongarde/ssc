@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -57,4 +57,8 @@ struct attr : symbol < html_version, e_attribute >
 CONSTEXPR inline bool is_custom_attribute (const e_attribute a) noexcept { return (a == a_custom); }
 CONSTEXPR inline bool is_error_attribute (const e_attribute a) noexcept { return (a == a_illegal); }
 CONSTEXPR inline bool is_unknown_attribute (const e_attribute a) noexcept { return (a == a_unknown); }
+inline bool is_attribute_everywhere (const e_attribute a)
+{   return attr :: first_version (a).is_everywhere (); }
+inline bool has_google_defect (const e_attribute a)
+{   return attr :: first_version (a).has_google_defect (); }
 void add_attributes (nitpick& nits, const vstr_t& v);

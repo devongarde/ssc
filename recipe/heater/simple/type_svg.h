@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -26,8 +26,8 @@ bool parse_beginvalue (nitpick& nits, const html_version& v, const ::std::string
 bool parse_d (nitpick& nits, const html_version& v, const ::std::string& d);
 bool parse_paint (nitpick& nits, const html_version& v, const ::std::string& d, bool recheck = false);
 bool parse_transform (nitpick& nits, const html_version& v, const ::std::string& d);
-bool test_animation_timing (nitpick& nits, const html_version& v, const ::std::string& d, const bool begin);
 e_attribute identify_svg_animation_attribute (nitpick& nits, const html_version& v, element& e, const ::std::string& s, const ::std::string& attnam);
+bool test_animation_timing (nitpick& nits, const html_version& v, const ::std::string& d, const bool begin, vstr_t& ids, vstr_t& events);
 
 template < > struct type_master < t_angle > : type_master < t_real >
 {   using type_master < t_real > :: type_master;
@@ -69,10 +69,11 @@ template < > struct type_master < t_attributename > : tidy_string < t_attributen
             string_value < t_attributename > :: status (s_invalid); } }
     void verify_attribute (nitpick& nits, const html_version& v, const elem& , element* pe, const ::std::string& attnam)
     {   VERIFY_NOT_NULL (pe, __FILE__, __LINE__);
-        if (tidy_string < t_attributename > :: good ())
-        {   value_ = identify_svg_animation_attribute (nits, v, *pe, tidy_string < t_attributename > :: get_string (), attnam);
-            if (value_ == a_unknown)
-                tidy_string < t_attributename > :: status (s_invalid); } } };
+        if (! v.smil ())
+            if (tidy_string < t_attributename > :: good ())
+            {   value_ = identify_svg_animation_attribute (nits, v, *pe, tidy_string < t_attributename > :: get_string (), attnam);
+                if (value_ == a_unknown)
+                    tidy_string < t_attributename > :: status (s_invalid); } } };
 
 template < > struct type_master < t_beginvalue > : tidy_string < t_beginvalue >
 {   ::std::string ref_;
@@ -102,6 +103,7 @@ template < > struct type_master < t_d > : tidy_string < t_d >
 
 template < > struct type_master < t_endvaluelist > : tidy_string < t_endvaluelist >
 {   using tidy_string < t_endvaluelist > :: tidy_string;
+    vstr_t ids_;
     static e_animation_type animation_type () noexcept { return at_list; }
     void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
     {   tidy_string < t_endvaluelist > :: set_value (nits, v, s);
@@ -109,13 +111,22 @@ template < > struct type_master < t_endvaluelist > : tidy_string < t_endvaluelis
         if (tidy_string < t_endvaluelist > :: empty ())
             nits.pick (nit_empty, es_error, ec_type, "a comma separated list of animation timings is expected");
         else if (tidy_string < t_endvaluelist > :: good ())
-        {   vstr_t ve (split_by_charset (tidy_string < t_endvaluelist > :: get_string (), ";"));
+        {   vstr_t ve (split_by_semi (tidy_string < t_endvaluelist > :: get_string ()));
             if (ve.empty ())
                 nits.pick (nit_empty, es_error, ec_type, "a comma separated list of animation timings is expected");
             else for (auto sss : ve)
-                if (! test_animation_timing (nits, v, sss, false)) good = false;
+            {   vstr_t ids, events;
+                if (! test_animation_timing (nits, v, sss, false, ids, events)) good = false;
+                for (auto id : ids) if (! id.empty ()) ids_.push_back (id); }
             if (good) return; }
-        tidy_string < t_endvaluelist > :: status (s_invalid); } };
+        tidy_string < t_endvaluelist > :: status (s_invalid); } 
+     bool invalid_id (nitpick& nits, const html_version& , ids_t& z, element* ) noexcept 
+     {  bool res = false;
+        for (auto s : ids_)
+            if (! z.has_id (s))
+            {   nits.pick (nit_bad_animation, es_error, ec_smil, quote (s), ": unknown");
+                res = true; }
+         return res; } };
 
 template < > struct type_master < t_fill_opacity > : tidy_string < t_fill_opacity >
 {   using tidy_string < t_fill_opacity > :: tidy_string;

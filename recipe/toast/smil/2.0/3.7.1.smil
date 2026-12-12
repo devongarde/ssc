@@ -1,0 +1,22 @@
+<smil>
+<head>
+</head>
+<body>
+  <animateColor attributeName="color" dur="10s" calcMode="discrete"
+  values="green; yellow; red" keyTimes="0.0; 0.8;" />
+  <animate attributeName="x" dur="10s" values="0; 50; 100"
+  keyTimes="0; .8; 1" calcMode="linear" />
+  <animate attributeName="x" dur="10s" values="0; 50; 100"
+  keyTimes="0; .8; 1" calcMode="spline"
+  keySplines=".5 0 .5 1; 0 0 1 1" />
+  <animate dur="4s" values="10; 20" keyTimes="0; 1"
+  calcMode="spline" keySplines={"as" in="" table=""} />
+  <animate attributeName="foo" from="10" to="20"
+  dur="10s" keyTimes="0.0; 0.7"
+  calcMode="spline" keySplines=".5 0 .5 1" />
+  <rect stroke-linecap="butt"...="">
+    <animate attributeName="stroke-linecap"
+    from="round" to="square" dur="10s"/>
+  </rect>
+</body>
+</smil>

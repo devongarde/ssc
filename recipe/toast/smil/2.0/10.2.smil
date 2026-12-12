@@ -1,0 +1,11 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par begin="0s" dur="33s">
+    <video begin="1s" dur="10s" repeatCount="2.5" fill="freeze" ...=""/>
+  </par>
+
+</body>
+</smil>

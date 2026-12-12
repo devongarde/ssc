@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/corner/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/corner/mdn.conf
 
 PASS ../toast/mdn/corner/corner-block-end-shape.html
 2 naughty_lang

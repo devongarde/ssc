@@ -1,0 +1,99 @@
+<smil>
+<head>
+</head>
+<body>
+  <par>
+    <video src="anchor.mpg" ...="" />
+    <switch>
+      <audio src="dutchHQ.aiff" systemBitrate="56000" ...="" />
+      <audio src="dutchMQ.aiff" systemBitrate="28800" ...="" />
+      <audio src="dutchLQ.aiff" ...="" />
+    </switch>
+  </par>
+
+  <par>
+    <audio src="audio.rm"/>
+    <video src="video.rm"/>
+    <textstream src="stockticker.rt"/>
+    <textstream src="closed-caps.rt" systemCaptions="on"/>
+  </par>
+
+  <par>
+    <text ...=""/>
+    <switch>
+      <par systemBitrate="40000">
+        ...
+      </par>
+      <par systemBitrate="24000">
+        ...
+      </par>
+      <par systemBitrate="10000">
+        ...
+      </par>
+    </switch>
+  </par>
+
+  <switch>
+    <audio src="joe-audio-better-quality" systemBitrate="16000" />
+    <audio src="joe-audio" />
+  </switch>
+
+  <switch>
+    <audio src="joe-audio-nederlands" systemLanguage="nl"/>
+    <audio src="joe-audio-english" systemLanguage="en"/>
+  </switch>
+
+  <switch>
+    <audio src="joe-audio-nederlands" systemLanguage="nl"/>
+    <audio src="joe-audio-english" />
+  </switch>
+
+  <par>
+    <text ...=""/>
+    <switch>
+      <par systemScreenSize="1024X1280" systemScreenDepth="16">
+        ...
+      </par>
+      <par systemScreenSize="480X640" systemScreenDepth="32">
+        ...
+      </par>
+      <par systemScreenSize="480X640" systemScreenDepth="16">
+        ...
+      </par>
+    </switch>
+  </par>
+
+  <par>
+    <video src="anchor.mpg" ...="" />
+    <audio src="dutch.aiff" systemLanguage="nl" ...="" />
+    <audio src="english.aiff" systemLanguage="en" ...="" />
+    <text src="dutch.html" systemLanguage="nl" systemCaption="on"...="" />
+    <text src="english.html" systemLanguage="en" systemCaption="on"...="" />
+  </par>
+
+  <par>
+    <switch>
+      <audio src="movie-aud-en.rm" systemLanguage="en"
+      systemOverdubOrSubtitle="overdub"/>
+      <audio src="movie-aud-de.rm" systemLanguage="de"
+      systemOverdubOrSubtitle="overdub"/>
+      <audio src="movie-aud-nl.rm" systemLanguage="nl"
+      systemOverdubOrSubtitle="overdub"/>
+      <!-- French for everyone else -->
+      <audio src="movie-aud-fr.rm"/>
+    </switch>
+    <video src="movie-vid.rm"/>
+    <switch>
+      <textstream src="movie-sub-en.rt" systemLanguage="en"
+      systemOverdubOrSubtitle="subtitle"/>
+      <textstream src="movie-sub-de.rt" systemLanguage="de"
+      systemOverdubOrSubtitle="subtitle"/>
+      <textstream src="movie-sub-nl.rt" systemLanguage="nl"
+      systemOverdubOrSubtitle="subtitle"/>
+      <!-- French captions for those that really want them -->
+      <textstream src="movie-caps-fr.rt" systemCaptions="on"/>
+    </switch>
+  </par>
+
+</body>
+</smil>

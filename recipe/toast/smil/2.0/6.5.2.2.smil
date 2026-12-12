@@ -1,0 +1,10 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <body>
+    <video src="video" title="Interview" >
+      <area shape="rect" coords="5,5,50,50"
+      title="Journalist" href="http://www.example.org/journalist"/>
+      <area shape="rect" coords="60,5,100,50"
+      title="Subject" href="http://www.example.org/subject"/>
+    </video>
+  </body>
+</smil>

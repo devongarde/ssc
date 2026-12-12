@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ template < > inline void enum_n < t_namespace, e_namespace > :: set_value (nitpi
         {   enum_base < e_namespace, t_namespace > :: status (s_good);
             enum_base < e_namespace, t_namespace > :: post_set_value (nits, v);
             return; }
-        v.check_math_svg (nits, from, name ());
+        v.check_math_svg_etc (nits, from, name ());
         nits.pick (nit_wrong_version, es_error, ec_type, quote (pret), " is invalid here in ", v.report (), " (1)"); }
     else
     {   check_identifier_spelling (nits, v, t);
@@ -50,7 +50,7 @@ template < > inline void enum_n < t_xmlns, e_xmlns > :: set_value (nitpick& nits
         {   enum_base < e_xmlns, t_xmlns > :: status (s_good);
             enum_base < e_xmlns, t_xmlns > :: post_set_value (nits, v);
             return; }
-        v.check_math_svg (nits, from, name ());
+        v.check_math_svg_etc (nits, from, name ());
         nits.pick (nit_wrong_version, es_error, ec_type, quote (s), " is invalid here in ", v.report (), " (2)"); }
     else nits.pick (nit_unrecognised_value, es_error, ec_type, quote (s), " is invalid here (3)");
     enum_base < e_xmlns, t_xmlns > :: status (s_invalid); }

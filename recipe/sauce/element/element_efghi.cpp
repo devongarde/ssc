@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -446,7 +446,7 @@ void element::examine_image ()
                     pick (nit_colour_profile, es_info, ec_attribute, "colour profile ", quote (naam), " might not have been declared"); } }
 
 void element::examine_img ()
-{   if ((page_ != nullptr) && (page_ -> dot_smil ())) { examine_smil_alt (); return; }
+{   if (node_.version ().smil ()) return;
     const bool alt_known = a_.known (a_alt);
     const bool alt_empty = alt_known ? a_.get_string (a_alt).empty () : false;
     const bool ancestor_a = ancestral_elements_.test (elem_a);

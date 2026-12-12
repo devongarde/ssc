@@ -1,4 +1,4 @@
--Y 1 -f ../toast/other/efficient/inefficient.conf
+-Y 1 -7 dec25 -f ../toast/other/efficient/inefficient.conf
 
 PASS ../toast/other/efficient/index.html
 2 naughty_lang

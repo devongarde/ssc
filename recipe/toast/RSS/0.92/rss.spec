@@ -1,4 +1,4 @@
--Y 1 -f ../toast/RSS/0.92/rss.conf
+-Y 1 -7 dec25 -f ../toast/RSS/0.92/rss.conf
 
 PASS ../toast/RSS/0.92/ex-1.rss
 10 protocol

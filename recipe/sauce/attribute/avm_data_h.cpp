@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -50,6 +50,7 @@ hav_t havt_head [] =
     HTML4_STANDARD_LANG_ATTRIBUTES (elem_head, MAJOR_4_0, MINOR_4_0),
     HTML4_STANDARD_SCRIPT_ATTRIBUTES (elem_head, HTML_2005, 0),
     EXTRA_HTML5_ATTRIBUTES (elem_head),
+    SMIL_20_COMMON (elem_head),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_header [] =

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -61,11 +61,12 @@ z
 
 #define VERSION_MAJOR   0
 #define VERSION_MINOR   2
-#define VERSION_RELEASE 37
-#define VERSION_STRING  "0.2.37"
+#define VERSION_RELEASE 38
+#define VERSION_STRING  "0.2.38"
 
 #define NBSP "&nbsp;"
-#define BUILD_YEAR "2026"
+#define BUILD_YEAR "2027"
+#define HTML_DEFAULT "2026/10/01"
 #define COPYRIGHT_AMP "&copy;"
 #define COPYRIGHT_SYMBOL "(c)"
 #define COPYRIGHT_FORENAME "Dylan"
@@ -235,6 +236,7 @@ z
 #define CONSTEXPR constexpr
 #endif // NOCONSTEXPR
 
+// here's hoping one day the compiler writers can solve this whoopsie
 #define LIMITED_META_COMPLEXITY
 
 // mostly for my sanity
@@ -363,7 +365,7 @@ BOOST_STATIC_ASSERT (BOOST_MAJOR == 1);
 
 #if BOOST_MINOR > 84
 #define NO_JSON_ERR
-#endif
+#endif // BOOST_MINOR
 
 #if BOOST_FILESYSTEM_VERSION == 4
 #define BOOST_COPY_OPTION ::boost::filesystem::copy_options
@@ -442,12 +444,12 @@ BOOST_STATIC_ASSERT (BOOST_MAJOR == 1);
 #include <boost/regex.hpp>
 #include <boost/scoped_ptr.hpp>
 
-#if BOOST_MINOR > 76
-#include <boost/system.hpp>
-#else // BOOST_MINOR
-#include <boost/system/error_code.hpp>
-#include <boost/system/system_error.hpp>
-#endif // BOOST_MINOR
+//#if BOOST_MINOR < 77
+//#include <boost/system/error_code.hpp>
+//#include <boost/system/system_error.hpp>
+//#elif BOOST_MINOR < 89
+//#include <boost/system.hpp>
+//#endif // BOOST_MINOR
 
 #include <boost/thread.hpp>
 
@@ -518,16 +520,20 @@ BOOST_STATIC_ASSERT (BOOST_MAJOR == 1);
 #include <windows.h>
 #include <process.h>
 #include <Security.h>
+#include <wincrypt.h>
 #endif // _MSC_VER
 
 #include <boost/filesystem.hpp>
 #include <boost/lexical_cast.hpp>
 #include <boost/algorithm/string.hpp>
 
-#ifdef SIGNING
+#if defined (SIGNING) || defined (ROOTCERTS)
 #include <openssl/pem.h>
 #include <openssl/evp.h>
 #include <openssl/err.h>
+#include <openssl/x509.h>
+#include <openssl/x509v3.h>
+#include <openssl/x509_vfy.h>
 #endif // SIGNING
 
 #ifndef NO_GSL
@@ -703,11 +709,26 @@ BOOST_STATIC_ASSERT (BOOST_MAJOR == 1);
 #define XCOM                XMLNS ".com"
 #define XOT                 XMLNS "xmlns.opentechnology.org/xslt-extensions"
 
+#define SMIL_10             W3_ORG "/TR/REC-smil"
+#define SMIL_20             W3_ORG "/2001/SMIL20/"
+#define SMIL_21             W3_ORG "/2005/SMIL21/"
+#define SMIL_30             W3_ORG "/2008/SMIL30/"
+
 #define HTTP_W3 HTTP W3_ORG
 #define HTTPS_W3 HTTPS W3_ORG
 
 #define HTTP_MF HTTP MICROFORMATS_ORG
 #define HTTPS_MF HTTPS MICROFORMATS_ORG
+
+#define HTTP_SMIL_10        HTTP_W3 SMIL_10
+#define HTTP_SMIL_20        HTTP SMIL_20
+#define HTTP_SMIL_21        HTTP SMIL_21
+#define HTTP_SMIL_30        HTTP SMIL_30
+
+#define HTTPS_SMIL_10       HTTPS SMIL_10
+#define HTTPS_SMIL_20       HTTPS SMIL_20
+#define HTTPS_SMIL_21       HTTPS SMIL_21
+#define HTTPS_SMIL_30       HTTPS SMIL_30
 
 #define NOFLAGS 0
 typedef uint64_t flags_t; // at least 64 bits; if expansion needed, consider boost's new int128.

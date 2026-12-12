@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -79,7 +79,7 @@ template < > inline void enum_n < t_role, e_aria_role > :: set_value (nitpick& n
             compare_validate (nits, v, get_string (), pret);
             const html_version f = symbol < html_version, e_aria_role > :: first ();
             if (! may_apply (v, f, symbol < html_version, e_aria_role > :: last ()))
-            {   v.check_math_svg (nits, f, name ());
+            {   v.check_math_svg_etc (nits, f, name ());
                 nits.pick (nit_wrong_version, es_error, ec_type, quote (pret), " is invalid here in ", v.report (), " (4)"); }
             else if (f.reject ())
                 nits.pick (nit_rejected, es_error, ec_type, quote (pret), " is valid but incompatible with ", v.report ());

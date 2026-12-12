@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -24,8 +24,73 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "coop/lox.h"
 #include "type/type.h"
 
-::boost::asio::io_context ioc;
-::boost::asio::ip::tcp::resolver resolver (ioc);
+#ifdef _MSC_VER
+// nicked from https://stackoverflow.com/questions/39772878/reliable-way-to-get-root-ca-certificates-on-windows
+bool load_root_certificates (nitpick& nits, ::boost::asio::ssl::context &cx)
+{   HCERTSTORE cert_store = ::CertOpenSystemStore (0, L"ROOT");
+    if (cert_store != nullptr)
+    {   X509_STORE *store = ::X509_STORE_new ();
+        if (store != nullptr)
+        {   PCCERT_CONTEXT cert_context = nullptr;
+            bool success = false;
+            try
+            {   while ((cert_context = ::CertEnumCertificatesInStore (cert_store, cert_context)) != nullptr)
+                {   X509 *x509 = d2i_X509 (nullptr,
+                                          (const unsigned char **) &cert_context -> pbCertEncoded,
+                                          cert_context -> cbCertEncoded);
+                    try
+                    {   if (x509 != nullptr)
+                        {   ::X509_STORE_add_cert (store, x509);                        
+                            success = true; } }
+                    catch (...)
+                    {   nits.pick (nit_tls_certificate, es_error, ec_ip, "Exception accessing Windows certificate store (1).");
+                        success = false; }
+                    if (x509 != nullptr) ::X509_free (x509); } }
+            catch (...)
+            {   nits.pick (nit_tls_certificate, es_error, ec_ip, "Exception accessing Windows certificate store (2).");
+                success = false; }
+            if (cert_context != nullptr) ::CertFreeCertificateContext (cert_context);
+            ::CertCloseStore (cert_store, 0);
+            ::SSL_CTX_set_cert_store (cx.native_handle (), store);
+            return success; }
+        ::CertCloseStore (cert_store, 0); }
+    return false; }
+//#elif defined (DARWIN)
+//bool load_root_certificates (::boost::asio::ssl::context &)
+//{   return false; }
+#else // _MSC_VER
+bool load_root_certificates (nitpick& nits, ::boost::asio::ssl::context &cx)
+/*
+thanks duckduckgo AI; after hours of searching across many search engines, I finally got a result that reflected my search terms. Talk about enshittification ...
+it's as though the dreadful con-magnifying Amazon search engine has inspired most of them ... 
+*/
+{   const sstr_t& ca = context.extra_ca ();
+    ::std::string cas (context.root_certs ().c_str ());
+    for (auto s : ca)
+        if ((! is_folder (s)) && (! is_normal_file (s)))
+            nits.pick (nit_cannot_read, es_warning, ec_file, "Cannot find ", quote (s), ".");
+        else
+        {   if (! cas.empty ()) cas += ':';
+            cas += s; }
+    if (cas.empty ())
+    {   nits.pick (nit_tls_certificate, es_error, ec_ip, "No root certificates defined or unable to access any root certificates.");
+        return false; }
+    X509_STORE* store = ::X509_STORE_new ();
+    if (store == nullptr) 
+    {   nits.pick (nit_tls_certificate, es_catastrophic, ec_ip, "Unable to allocate root certificate store.");
+        return false; }
+    try
+    {   if (::X509_STORE_load_locations (store, cas.c_str (), nullptr) != 1)   // https://man.openbsd.org/X509_STORE_load_locations.3
+        {   ::X509_STORE_free (store);
+            nits.pick (nit_tls_certificate, es_error, ec_ip, "Unable to load root certificates.");
+            return false; }
+        ::SSL_CTX_set_cert_store (cx.native_handle (), store); }
+    catch (...)
+    {   ::X509_STORE_free (store);
+        nits.pick (nit_tls_certificate, es_catastrophic, ec_ip, "Exception when loading root certificates.");
+        return false; }
+    return true; }
+#endif // _MSC_VER
 
 static bool oh_dear (nitpick& nits, const url& u, const ::boost::beast::error_code& ec)
 {   switch (ec.value ())
@@ -175,64 +240,82 @@ bool fetch (nitpick& nits, const url& u, const ::boost::beast::http::verb& vrb, 
 {   bool result = false;
     PRESUME (! u.invalid (), __FILE__, __LINE__);
     PRESUME (! u.domain ().empty (), __FILE__, __LINE__);
-    ::boost::beast::tcp_stream streamer (ioc);
-    ::boost::beast::error_code ec;
     if (context.comms () && u.is_usable ()) try
-    {   const ::std::string ds (u.domain ());
-        const ::std::string_view dom (ds);
+    {   ::boost::asio::io_context ioc;
+        ::boost::asio::ssl::context ctx (::boost::asio::ssl::context::tlsv12_client);
+        if (! load_root_certificates (nits, ctx))
+        {   nits.pick (nit_http_error, es_error, ec_ip, "cannot load root certificates");
+            return false; }
+        ctx.set_verify_mode (::boost::asio::ssl::verify_peer);
+        ::boost::asio::ip::tcp::resolver resolver (ioc);
+        ::boost::asio::ssl::stream < ::boost::beast::tcp_stream > stream (ioc, ctx);
+        ::boost::beast::error_code ec;
+
+        if (! SSL_set_tlsext_host_name (stream.native_handle (), u.domain ().c_str ()))
+        {   nits.pick (nit_http_error, es_error, ec_ip, u.original (), " status ",
+                GSL_NARROW_CAST < int > (::ERR_get_error ()), " (", ::boost::asio::error::get_ssl_category ().name (), ")");   
+            return false; }
+
+        stream.set_verify_callback (::boost::asio::ssl::host_name_verification (u.domain ()));
         ::std::string sch (u.scheme ());
+        const ::std::string ds (u.domain ());
+        const ::std::string_view dom (ds);
         if (sch.empty ()) sch = PR_HTTPS;
-        auto const lookup = resolver.resolve (dom, sch, ec);
+        auto const results = resolver.resolve (u.domain ().c_str (), sch, ec);
         if (ec) oh_dear (nits, u, ec);
         else 
-        {   streamer.connect (lookup);
-            try
-            {   ::boost::beast::http::request <::boost::beast::http::string_body> request { vrb, u.get_filepath (), 11 };
+        try
+        {   ::boost::beast::get_lowest_layer (stream).connect (results);
+            stream.handshake (::boost::asio::ssl::stream_base::client);
+            ::boost::beast::http::request < ::boost::beast::http::string_body > req { vrb, u.get_filepath (), 11 }; 
 #ifdef SULKINGSTRINGVIEW
-                request.set (::boost::beast::http::field::host, dom.data ());
+            req.set (::boost::beast::http::field::host, dom.data ());
 #else // SULKINGSTRINGVIEW
-                request.set (::boost::beast::http::field::host, dom);
+            req.set (::boost::beast::http::field::host, dom);
 #endif // SULKINGSTRINGVIEW
-                request.set (::boost::beast::http::field::user_agent, SSC_USER_AGENT);
-                request.set (::boost::beast::http::field::content_type, enum_n < t_mime, e_mimetype > :: name (content_type));
-                ::boost::beast::http::write (streamer, request, ec);
-                if (ec) oh_dear (nits, u, ec);
+            req.set (::boost::beast::http::field::user_agent, SSC_USER_AGENT);
+            req.set (::boost::beast::http::field::content_type, enum_n < t_mime, e_mimetype > :: name (content_type));
+            ::boost::beast::http::write (stream, req, ec);
+            if (ec) oh_dear (nits, u, ec);
+            else
+            {   ::boost::beast::flat_buffer buffer;
+                if (vrb == ::boost::beast::http::verb::head)
+                {   ::boost::beast::http::response_parser < ::boost::beast::http::empty_body > res;
+                    if (ec) oh_dear (nits, u, ec);
+                    else result = process_status (nits, u, res.get ().result ()); }
                 else
-                {   ::boost::beast::flat_buffer buffer;
-                    if (vrb == ::boost::beast::http::verb::head)
-                    {   ::boost::beast::http::response_parser < ::boost::beast::http::empty_body > res;
-                        if (ec) oh_dear (nits, u, ec);
-                        else result = process_status (nits, u, res.get ().result ()); }
+                {   ::boost::beast::http::response < ::boost::beast::http::dynamic_body > res;
+                    const std::size_t sz = ::boost::beast::http::read (stream, buffer, res, ec);
+                    if (ec) oh_dear (nits, u, ec);
+                    else if (! process_status (nits, u, res.base ().result ())) result = false;
+                    else if (sz == 0) nits.pick (nit_empty, es_info, ec_ip, u.original (), " is empty");
                     else
-                    {   ::boost::beast::http::response < ::boost::beast::http::dynamic_body > res;
-                        const std::size_t sz = ::boost::beast::http::read (streamer, buffer, res, ec);
-                        if (ec) oh_dear (nits, u, ec);
-                        else if (! process_status (nits, u, res.base ().result ())) result = false;
-                        else if (sz == 0) nits.pick (nit_empty, es_info, ec_ip, u.original (), " is empty");
-                        else
-                        {   ::std::stringstream ss;
-                            ss << res;
-                            content = ss.str ();
-                            result = true; } } } }
-                catch (const ::boost::beast::error_code& bec)
-                {   context.comms (false);
-                    result = oh_dear (nits, u, bec); }
-                catch (const ::std::exception& e)
-                {   context.comms (false);
-                    nits.pick (nit_http_error, es_error, ec_ip, "exception: ", e.what (), " (", u.original (), ")");
-                    result = false; }
-                catch (...)
-                {   context.comms (false);
-                    nits.pick (nit_http_error, es_error, ec_ip, "unknown exception accessing ", u.original ());
-                    result = false; }
-            streamer.socket ().shutdown (::boost::asio::ip::tcp::socket::shutdown_both, ec);
-            if (ec && (ec != ::boost::beast::errc::not_connected)) result = oh_dear (nits, u, ec); } }
+                    {   ::std::stringstream ss;
+                        ss << res;
+                        content = ss.str ();
+                        result = true; } } } }
+        catch (const ::boost::beast::error_code& bec)
+        {   context.comms (false);
+            result = oh_dear (nits, u, bec); }
+        catch (const ::std::exception& e)
+        {   context.comms (false);
+            nits.pick (nit_http_error, es_error, ec_ip, "exception: ", e.what (), " accessing ", u.original ());
+            result = false; }
+        catch (...)
+        {   context.comms (false);
+            nits.pick (nit_http_error, es_error, ec_ip, "unknown exception accessing ", u.original ());
+            result = false; }
+        stream.shutdown (ec);
+        if (ec &&
+            (ec != ::boost::beast::errc::not_connected) &&
+            (ec != ::boost::asio::ssl::error::stream_truncated))
+            result = oh_dear (nits, u, ec); }
     catch (const ::boost::beast::error_code& bec)
     {   context.comms (false);
         result = oh_dear (nits, u, bec); }
     catch (const ::std::exception& e)
     {   context.comms (false);
-        nits.pick (nit_http_error, es_error, ec_ip, "exception: ", e.what (), " (", u.original (), ")");
+        nits.pick (nit_http_error, es_error, ec_ip, "exception: ", e.what (), " accessing ", u.original ());
         result = false; }
     catch (...)
     {   context.comms (false);
@@ -240,9 +323,9 @@ bool fetch (nitpick& nits, const url& u, const ::boost::beast::http::verb& vrb, 
         result = false; }
     return result; }
 
-bool fetch_page (nitpick& nits, const url& u, bool , ::std::string& content)
+bool fetch_page (nitpick& nits, const url& u, ::std::string& content)
 {   return fetch (nits, u, ::boost::beast::http::verb::get, content); } 
 
-bool fetch_test (nitpick& nits, const url& u, bool b)
+bool fetch_test (nitpick& nits, const url& u)
 {   ::std::string s;
-    return fetch_page (nits, u, b, s); } 
+    return fetch_page (nits, u, s); } 

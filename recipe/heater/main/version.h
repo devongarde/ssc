@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -60,6 +60,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define HTML_2024   24
 #define HTML_2025   25
 #define HTML_2026   26
+#define HTML_2027   27
 #define HTML_2099   99
 
 #define MAJOR_TAGS   0
@@ -331,14 +332,16 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define HTML_AUG26  HTML_2026, HTML_AUG
 #define HTML_SEP26  HTML_2026, HTML_SEP
 #define HTML_OCT26  HTML_2026, HTML_OCT
+#define HTML_NOV26  HTML_2026, HTML_NOV
 #define HTML_DEC26  HTML_2026, HTML_DEC
+#define HTML_JAN27  HTML_2027, HTML_JAN
 #define HTML_DEC99  HTML_2099, (HTML_DEC + HTML_31ST)
 
 #define HTML_5_EARLIEST_YEAR    HTML_2005
 #define HTML_5_EARLIEST_MONTH   1
 
-#define HTML_LATEST_YEAR        HTML_2026
-#define HTML_LATEST_MONTH       12
+#define HTML_LATEST_YEAR        HTML_2027
+#define HTML_LATEST_MONTH       1
 
 #define HTML_CURRENT            HTML_OCT26
 
@@ -380,6 +383,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define HTML_RDFA112    HTML_2013, HTML_AUG
 #define HTML_RDFA113    HTML_2015, HTML_MAR
 #define HTML_RDFA       HTML_RDFA10
+
+#define HTML_SMIL_1_0   XHTML_1_0
+#define HTML_SMIL_2_0   XHTML_1_1
+#define HTML_SMIL_2_1   XHTML_1_1
+#define HTML_SMIL_3_0   XHTML_2_0
 
 #define HTML_SVG10      XHTML_1_0
 #define HTML_SVG11      XHTML_1_1
@@ -441,6 +449,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define MAX_MINOR_CROISSANT_1 22
 #define HTML_CROISSANT_1_100 HTML_FEB25
 #define HTML_CROISSANT_1_101 HTML_SEP25
+#define HTML_CROISSANT_1_102 HTML_SEP26
+#define HTML_CROISSANT_1_103 HTML_OCT26
 #define HTML_CSVW       HTML_JAN16
 #define HTML_CTAG       HTML_RDF10_CON
 #define HTML_DAQ        HTML_RDF10_CON
@@ -654,10 +664,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define HTML_SIOC       HTML_RDF10
 #define HTML_SKOS       HTML_JUN08
 #define HTML_SKOSXL     HTML_JUN08
-#define HTML_SMIL_1_0   HTML_4_0
-#define HTML_SMIL_2_0   HTML_JAN05
-#define HTML_SMIL_2_1   HTML_DEC05
-#define HTML_SMIL_3_0   HTML_DEC08
 #define HTML_SSN        HTML_RDF10_CON
 #define HTML_SPDX10     HTML_AUG11
 #define HTML_SPDX11     HTML_AUG12

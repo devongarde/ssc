@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/border/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/border/mdn.conf
 
 PASS ../toast/mdn/border/border.html
 2 naughty_lang

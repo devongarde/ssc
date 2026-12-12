@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -273,6 +273,9 @@ template < > struct type_master < t_css_masking_mode > : three_value < t_css_mas
 template < > struct type_master < t_css_pointer_source > : three_value < t_css_pointer_source, e_css_pointer_source, sz_nearest, sz_self, sz_source >
 { using three_value < t_css_pointer_source, e_css_pointer_source, sz_nearest, sz_self, sz_source > :: three_value; };
 
+template < > struct type_master < t_css_position_vvo > : three_value < t_css_position_vvo, e_css_position_vvo, sz_anchor_valid, sz_anchor_visible, sz_no_overflow >
+{ using three_value < t_css_position_vvo, e_css_position_vvo, sz_anchor_valid, sz_anchor_visible, sz_no_overflow > :: three_value; };
+
 template < > struct type_master < t_css_speak_header > : three_value < t_css_speak_header, e_css_speak_header, sz_always, sz_inherit, sz_once >
 { using three_value < t_css_speak_header, e_css_speak_header, sz_always, sz_inherit, sz_once > :: three_value; };
 
@@ -308,6 +311,9 @@ template < > struct type_master < t_csvw_direction > : three_value < t_csvw_dire
 
 template < > struct type_master < t_decoding > : three_value < t_decoding, e_decoding, sz_auto, sz_sync, sz_async >
 { using three_value < t_decoding, e_decoding, sz_auto, sz_sync, sz_async > :: three_value; };
+
+template < > struct type_master < t_dhs > : three_value < t_dhs, e_dhs, sz_disable, sz_hide, sz_show >
+{ using three_value < t_dhs, e_dhs, sz_disable, sz_hide, sz_show > :: three_value; };
 
 template < > struct type_master < t_display_none_parent > : three_value < t_display_none_parent, e_display_none_parent, sz_display, sz_none, sz_parent >
 { using three_value < t_display_none_parent, e_display_none_parent, sz_display, sz_none, sz_parent > :: three_value; };
@@ -426,6 +432,9 @@ template < > struct type_master < t_fnrs > : three_value < t_fnrs, e_fnrs, sz_fa
 template < > struct type_master < t_fns > : three_value < t_fns, e_fns, sz_fast, sz_none, sz_slow >
 { using three_value < t_fns, e_fns, sz_fast, sz_none, sz_slow > :: three_value; };
 
+template < > struct type_master < t_margin_padding_new > : three_value < t_margin_padding_new, e_margin_padding_new, sz_content_box, sz_margin_box, sz_padding_box >
+{ using three_value < t_margin_padding_new, e_margin_padding_new, sz_content_box, sz_margin_box, sz_padding_box > :: three_value; };
+
 template < > struct type_master < t_menuitem > : three_value < t_menuitem, e_menuitem, sz_command, sz_checkbox, sz_radio >
 { using three_value < t_menuitem, e_menuitem, sz_command, sz_checkbox, sz_radio > :: three_value; };
 
@@ -465,17 +474,14 @@ template < > struct type_master < t_nuf > : three_value < t_nuf, e_nuf, sz_refur
 template < > struct type_master < t_onetwothree > : three_value < t_onetwothree, e_onetwothree, sz_one, sz_two, sz_three >
 { using three_value < t_onetwothree, e_onetwothree, sz_one, sz_two, sz_three > :: three_value; };
 
-template < > struct type_master < t_margin_padding_new > : three_value < t_margin_padding_new, e_margin_padding_new, sz_content_box, sz_margin_box, sz_padding_box >
-{ using three_value < t_margin_padding_new, e_margin_padding_new, sz_content_box, sz_margin_box, sz_padding_box > :: three_value; };
+template < > struct type_master < t_playpausestop > : three_value < t_playpausestop, e_playpausestop, sz_pause, sz_play, sz_stop >
+{ using three_value < t_playpausestop, e_playpausestop, sz_pause, sz_play, sz_stop > :: three_value; };
 
 template < > struct type_master < t_popover > : three_value < t_popover, e_popover, sz_auto, sz_hint, sz_manual, false, true >
 { using three_value < t_popover, e_popover, sz_auto, sz_hint, sz_manual, false, true > :: three_value; };
 
 template < > struct type_master < t_popovertargetaction > : three_value < t_popovertargetaction, e_popovertargetaction, sz_hide, sz_show, sz_toggle >
 { using three_value < t_popovertargetaction, e_popovertargetaction, sz_hide, sz_show, sz_toggle > :: three_value; };
-
-template < > struct type_master < t_css_position_vvo > : three_value < t_css_position_vvo, e_css_position_vvo, sz_anchor_valid, sz_anchor_visible, sz_no_overflow >
-{ using three_value < t_css_position_vvo, e_css_position_vvo, sz_anchor_valid, sz_anchor_visible, sz_no_overflow > :: three_value; };
 
 template < > struct type_master < t_preload5 > : three_value < t_preload5, e_preload, sz_auto, sz_metadata, sz_none >
 { using three_value < t_preload5, e_preload, sz_auto, sz_metadata, sz_none > :: three_value; };
@@ -485,9 +491,6 @@ template < > struct type_master < t_pri_img_setting > : three_value < t_pri_img_
 
 template < > struct type_master < t_private_token > : three_value < t_private_token, e_private_token, sz_send_redemption_record, sz_token_redemption, sz_token_request >
 { using three_value < t_private_token, e_private_token, sz_send_redemption_record, sz_token_redemption, sz_token_request > :: three_value; };
-
-template < > struct type_master < t_restart > : three_value < t_restart, e_restart, sz_always, sz_whennotactive, sz_never >
-{ using three_value < t_restart, e_restart, sz_always, sz_whennotactive, sz_never > :: three_value; };
 
 template < > struct type_master < t_rsl_permits > : three_value < t_rsl_permits, e_rsl_permits, sz_geo, sz_usage, sz_user >
 { using three_value < t_rsl_permits, e_rsl_permits, sz_geo, sz_usage, sz_user > :: three_value; };

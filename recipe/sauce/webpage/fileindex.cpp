@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -552,7 +552,7 @@ bool fileindex_load_internal (nitpick& nits, bool& ok)
 					ok = true; return false; }
 				status = fl_version; break;
 			case fl_version :
-				{   vstr_t a (split_by_charset (buf, "."));
+				{   vstr_t a (split_by_spot (buf));
 					if (a.size () != 3)
 					{   nits.pick (nit_cannot_read, es_error, ec_file, p.string (), " appears corrupt");
 						ok = false; return false; }
@@ -624,7 +624,7 @@ bool fileindex_load_internal (nitpick& nits, bool& ok)
 				disk = buf;
 				status = fl_data; break;
 			case fl_data :
-				{   vstr_t args (split_by_charset (buf, PLAINSEP));
+				{   vstr_t args (split_by_plain (buf));
 					if (args.size () != PERSIST_ARG_COUNT) break;
 					const short v = lexical < short > :: cast (args.at (PERSIST_SPECIAL));
 					uintmax_t size = lexical < uintmax_t > :: cast (args.at (PERSIST_SIZE));

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ void headers::parse (nitpick& nits, const html_version& , const ::std::string& h
     if (context.tell (es_debug)) nits.pick (nit_debug, es_debug, ec_link, header_.size (), " lines processed in HTTP header"); }
 
 void headers::process_rels (nitpick& nits, const ::std::string& value)
-{   vstr_t links (split_by_charset (value, ";"));
+{   vstr_t links (split_by_semi (value));
     const ::std::size_t len = links.size ();
     if (len < 2) return;
     ::std::string target (trim_the_lot_off (GSL_AT (links, 0)));

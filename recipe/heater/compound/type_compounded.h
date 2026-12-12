@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -72,6 +72,9 @@ template < > struct type_master < t_bixys > : type_at_least_one < t_bixys, sz_sp
 
 template < > struct type_master < t_block_inline_2 > : type_at_least_one < t_block_inline_2, sz_space_char, t_block_inline >
 { using type_at_least_one < t_block_inline_2, sz_space_char, t_block_inline > :: type_at_least_one; };
+
+template < > struct type_master < t_bordercolour > : type_or_string < t_bordercolour, t_css_colour, sz_blend >
+{ using  type_or_string < t_bordercolour, t_css_colour, sz_blend > :: type_or_string; };
 
 template < > struct type_master < t_contents > : type_string < t_contents, sz_contents >
 { using type_string < t_contents, sz_contents > :: type_string; };
@@ -433,8 +436,11 @@ template < > struct type_master < t_refys > : type_at_least_one < t_refys, sz_co
 template < > struct type_master < t_rgbafn > : type_function_all < t_rgbafn, sz_rgba, t_integer_or_percent, t_integer_or_percent, t_integer_or_percent, t_zero_to_one >
 { using type_function_all < t_rgbafn, sz_rgba, t_integer_or_percent, t_integer_or_percent, t_integer_or_percent, t_zero_to_one > :: type_function_all; };
 
-template < > struct type_master < t_smilclocki > : type_or_string < t_smilclocki, t_smilclock, sz_indefinite >
-{ using type_or_string < t_smilclocki, t_smilclock, sz_indefinite > :: type_or_string; };
+template < > struct type_master < t_sensitivity > : public type_either_or < t_sensitivity, t_transp, t_percent >
+{ using type_either_or < t_sensitivity, t_transp, t_percent > :: type_either_or; };
+
+template < > struct type_master < t_smilclocki > : type_or_either_string < t_smilclocki, t_smilclock, sz_indefinite, sz_media >
+{ using type_or_either_string < t_smilclocki, t_smilclock, sz_indefinite, sz_media > :: type_or_either_string; };
 
 template < > struct type_master < t_snap > : type_string < t_snap, sz_snap >
 { using type_string < t_snap, sz_snap > :: type_string; };
@@ -531,9 +537,6 @@ template < > struct type_master < t_viewport_semi > : type_at_least_one < t_view
 
 template < > struct type_master < t_viewport > : public type_either_or < t_viewport, t_viewport_comma, t_viewport_semi >
 { using type_either_or < t_viewport, t_viewport_comma, t_viewport_semi > :: type_either_or; };
-
-template < > struct type_master < t_xlinktype > : type_string < t_xlinktype, sz_simple >
-{ using type_string < t_xlinktype, sz_simple > :: type_string; };
 
 template < bool REQ > struct tnu_properties
 {   static bool required (nitpick& , const ::std::string& )

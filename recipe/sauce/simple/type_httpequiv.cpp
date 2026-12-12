@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -571,7 +571,7 @@ template < > ::std::string validate_he_content < t_lang > (nitpick& nits, const 
     return ::std::string (); }
 
 vstr_t split_sides_at_semi (nitpick& nits, const ::std::string& s, const ::std::size_t min_args, const ::std::size_t max_args)
-{   vstr_t res (split_by_charset (s, ";"));
+{   vstr_t res (split_by_semi (s));
     if ((min_args > 0) && (res.size () < min_args))
         nits.pick (nit_missing_content, es_warning, ec_type, "at least ", min_args, " arguments expected in content");
     else if ((max_args > 0) && (res.size () > max_args))
@@ -753,7 +753,7 @@ e_status set_permissions_policy (nitpick& nits, const html_version& v, const ::s
     if (! he_perm_pol)
     {   nits.pick (nit_permissions_policy, es_warning, ec_type, "permission policies (allow lists) are experimental, unsupported in many browsers");
         he_perm_pol = true; }
-    vstr_t ss (split_by_charset (sss, " "));
+    vstr_t ss (split_by_space (sss));
     const ::std::string::size_type sl = ss.size ();
     PRESUME (sl > 0, __FILE__, __LINE__);
     if (! test_value (nits, v, t_directive, ss.at (0))) res = s_invalid;

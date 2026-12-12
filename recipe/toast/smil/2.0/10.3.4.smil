@@ -1,0 +1,9 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <audio id="foo" begin="bar.end; activateEvent+5s"...=""/>
+
+</body>
+</smil>

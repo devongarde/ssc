@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -997,12 +997,18 @@ const nitname nitnames [] =
     { nit_shape, "shape" },
     { nit_css_if, "css_if" },
     { nit_bad_layout, "bad_layout" },
-    { nit_smil_1_0, "smil_1_0" },
+    { nit_smil_version, "smil_version" },
     { nit_missing_doctype, "missing_doctype" },
     { nit_smil, "smil" },
     { nit_smil_clock, "smil_clock" },
     { nit_svg_begin, "svg_begin" },
     { nit_naughty_title, "naughty_title" },
+    { nit_style, "style" },
+    { nit_google_defect, "google_defect" },
+    { nit_smil_animate, "smil_animate" },
+    { nit_tls_certificate, "tls_certificate" },
+    { nit_bad_animation, "bad_animation" },
+    { nit_dubious_transition, "dubious_transition" },
 
     { nit_incompatible, "incompatible" },
 

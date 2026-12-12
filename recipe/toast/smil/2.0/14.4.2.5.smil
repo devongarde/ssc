@@ -1,0 +1,22 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language"
+xmlns:BrushMedia="http://www.w3.org/2001/SMIL20/BrushMedia" >
+  <head>
+    <layout>
+      <region id="colorbox" top="0px" left="0px" height="50px" width="50px" />
+    </layout>
+  </head>
+  <body>
+    <switch>
+      <seq systemRequired="BrushMedia">
+        <brush dur="5s" color="#0000FF" region="colorbox"/>
+        <brush dur="5s" color="#00FF00" region="colorbox"/>
+        <brush dur="5s" color="#FF0000" region="colorbox"/>
+      </seq>
+      <seq>
+        <img dur="5s" src="blue.jpg" region="colorbox"/>
+        <img dur="5s" src="green.jpg" region="colorbox"/>
+        <img dur="5s" src="red.jpg" region="colorbox"/>
+      </seq>
+    </switch>
+  </body>
+</smil>

@@ -447,7 +447,7 @@ PASS ../toast/SVG/1.2/animation.svg
 PASS ../toast/SVG/1.2/animation-1.html
 2 naughty_lang
 11 svg_version
-14 unrecognised_value keytimes
+14 unrecognised_value
 
 PASS ../toast/SVG/1.2/animation-2.html
 2 naughty_lang
@@ -705,9 +705,9 @@ PASS ../toast/SVG/1.2/prefetch02.svg
 0 title_required
 1 xhtml_5_0
 6 svg_version
-14 deprecated_value duration
-17 deprecated_value duration
-20 deprecated_value duration
+14 deprecated_value
+17 deprecated_value
+20 deprecated_value
 
 PASS ../toast/SVG/1.2/progrend01.svg
 0 title_required

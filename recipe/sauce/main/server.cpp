@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -77,13 +77,15 @@ void server_t::reinit () { }
 void server_t::teardown () { }
 
 int server_t::help ()
-{   context.os () -> console ("c   configure: enter a series of " PROG " command line options,\n"
-                    "    then a full stop on a line by itself\n"
-                    "C   clear the current configuration\n"
-                    "h   this text\n"
-                    "p   print the current configuration\n"
-                    "q   quit\n"
-                    "r   run using the current configuration\n");
+{   context.os () -> console (
+        "c   configure: enter a series of " PROG " command line options,\n"
+        "    then a full stop on a line by itself\n"
+        "C   clear the current configuration\n"
+        "h   this text\n"
+        "p   print the current configuration\n"
+        "q   quit\n"
+        "r   run using the current configuration\n"
+        "v   show " PROG " version\n");
     return NOTHING_TO_DO; }
 
 int server_t::print ()
@@ -93,6 +95,10 @@ int server_t::print ()
 int server_t::run ()
 {   if (o_.empty ()) return NOTHING_TO_DO; 
     return VALID_RESULT; }
+
+int server_t::version ()
+{   context.os () -> console (FULL_TITLE);
+    return NOTHING_TO_DO; }
 
 const vstr_t server_t::cmd () const
 {   const vstr_t sep = { " ", "\n" };
@@ -119,5 +125,6 @@ int server_t::process_and_progress ()
             case 'p' : res = print (); break;
             case 'q' : res = STOP_NOW; break;
             case 'r' : res = run (); break;
+            case 'v' : res = version (); break;
             default : context.os () -> console ("Unknown command; type h for help.\n"); }
     return res; }

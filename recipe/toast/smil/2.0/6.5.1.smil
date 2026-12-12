@@ -1,0 +1,38 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+<head>
+</head>
+<body>
+
+  <a href="http://www.example.org/somewhereelse.smi">
+    <video src="rtsp://www.example.org/graph.imf" region="l_window"/>
+  </a>
+
+    <a href="http://www.example.org/somewhereelse.smi" show="new">
+      <video src="rtsp://www.example.org/graph.imf" region="l_window"/>
+    </a>
+
+      <a href="http://www.example.org/somewebpage.html" show="new">
+        <video src="rtsp://www.example.org/graph.imf" region="l_window"/>
+      </a>
+
+        <a href="http://www.example.org/somewhereelse.smi" show="new" sourcePlaystate="pause">
+          <video src="rtsp://www.example.org/graph.imf" region="l_window"/>
+        </a>
+
+          <a href="http://www.example.org/presentationB#next">
+            <video src="rtsp://www.example.org/graph.imf"/>
+          </a>
+
+            <seq>
+              <video src="rtsp://www.example.org/graph.imf"/>
+              <par>
+                <video src="rtsp://www.example.org/timbl.rm" region="l_window"/>
+                <video id="next" src="rtsp://www.example.org/v1.rm" region="r_window"/>
+                ^^^^^^^^^
+                <text src="rtsp://www.example.org/caption1.html" region="l_2_title"/>
+                <text src="rtsp://www.example.org/caption2.rtx" region="r_2_title"/>
+              </par>
+            </seq>
+
+</body>
+</smil>

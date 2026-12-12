@@ -1,0 +1,12 @@
+<smil xmlns="http://www.w3.org/TR/REC-smil"
+xmlns:smil20="http://www.w3.org/2001/SMIL20">
+  <head>
+  </head>
+  <body>
+
+    <smil20:excl>
+      ...
+    </smil20:excl>
+
+  </body>
+</smil>

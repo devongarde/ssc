@@ -239,6 +239,7 @@
 ../toast/living/apr26/living.spec
 ../toast/living/jul26/living.spec
 ../toast/living/oct26/living.spec
+../toast/living/jan27/living.spec
 ../toast/math/1/math.spec
 ../toast/math/2/math.spec
 ../toast/math/3/math.spec
@@ -358,6 +359,7 @@
 ../toast/other/lists/lists.spec
 ../toast/other/live/live.spec
 ../toast/other/nits/nits.spec
+../toast/other/nosnippet/nosnippet.spec
 ../toast/other/parsing/parsing.spec
 ../toast/other/pattern/pattern.spec
 ../toast/other/permissions/permissions.spec
@@ -424,6 +426,8 @@
 ../toast/signing/sign-pw/sign-pw.spec
 ../toast/signing/verify-pw/verify-pw.spec
 ../toast/smil/1.0/smil.spec
+../toast/smil/2.0/smil.spec
+../toast/snippet/accept/snippet.spec
 ../toast/snippet/conf/snippet.spec
 ../toast/snippet/kiwi/snippet.spec
 ../toast/spell/case/spell.spec

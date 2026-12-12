@@ -1,0 +1,48 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <animate attributeName="top" from="0" to="10" dur="2.5s"
+  repeatCount="2" />
+  <animate attributeName="top" from="0" to="10" dur="3s"
+  repeatCount="2.5" />
+  <animate attributeName="top" from="0" to="10" dur="2.5s"
+  repeatDur="7s" />
+  <animate attributeName="top" from="10" to="20"
+  dur="10s" repeatDur="5s" />
+
+  <animate attributeName="fill" from="red" to="blue" repeatCount="2" />
+  <animate attributeName="fill" from="red" to="blue" repeatDur="10s" />
+  <animate attributeName="top" from="10" to="20"
+  dur="10s" repeatDur="7s" />
+
+  <img ...="">
+    <animateMotion path="m 0 0 c 30 50 70 50 100 0 z" dur="5s"
+    accumulate="sum" repeatCount="4" />
+  </img>
+
+  <rect width="20px"...="">
+    <animate attributeName="width" dur="5s"
+    values="0; 15; 10" additive="sum"
+    accumulate="sum" repeatCount="10" />
+  </rect>
+
+  <img top="3" ...="">
+    <animate begin="5s" dur="10s" attributeName="top" by="100"/>
+  </img>
+
+  <img top="3" ...="">
+    <animate begin= "5s" dur="10s" attributeName="top" by="100"
+    fill="freeze" />
+  </img>
+
+  <img top="3" ...="">
+    <animate begin= "5s" dur="10s" attributeName="top" by="100"
+    repeatCount="2.5" fill="freeze" />
+  </img>
+
+  <animate from="10" to="20" end="10s" fill="freeze" ...=""/>
+
+</body>
+</smil>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -24,6 +24,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "css/value.h"
 #include "css/value_types.h"
 
-int test_value_fns_b_2 (arguments& args, int& start, const int to, nitpick& nits, const e_type t, const e_css_val_fn fn, const e_css_property id)
+int check_typed_identifier_b_2 (arguments& args, const int start, const int to, nitpick& nits, const e_type t){   return property_by_type < SSC_TYPES_B_2, t_unknown > :: check (args, start, to, nits, t); }int test_value_fns_b_2 (arguments& args, int& start, const int to, nitpick& nits, const e_type t, const e_css_val_fn fn, const e_css_property id)
 {   return value_types < SSC_TYPES_B_2, t_unknown > :: check (args, start, to, nits, t, fn, id); }
 #endif // LIMITED_META_COMPLEXITY

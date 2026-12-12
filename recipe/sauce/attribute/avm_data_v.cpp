@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -182,6 +182,7 @@ hav_t havt_video [] =
     { { HTML_JAN08 }, { HTML_UNDEF }, elem_video, a_poster },
     { { HTML_JUL10 }, { HTML_UNDEF }, elem_video, a_preload },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, a_preserveaspectratio },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_video, a_repeat },
     { { HTML_JUL07 }, { HTML_UNDEF }, elem_video, a_src },
     { { HTML_JUL07 }, { HTML_DEC08 }, elem_video, a_start },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, a_transformbehaviour },
@@ -190,7 +191,13 @@ hav_t havt_video [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, a_type },
     { { HTML_JAN08 }, { HTML_UNDEF }, elem_video, a_width },
     { { HTML_SEP12 }, { HTML_UNDEF }, elem_video, a_x_webkit_airplay },
-    SMIL_MEDOBJ (elem_video),
+    SMIL_1_MEDOBJ (elem_video),
+    SMIL_1_TIMING (elem_video),
+    SMIL_20_CONTROL (elem_video),
+    SMIL_20_MED (elem_video),
+    SMIL_20_MEDXTRA (elem_video),
+    SMIL_20_SUBREGION (elem_video),
+    SMIL_20_TIMING (elem_video),
     SVG_ANIMATION_TIMING_ATTRIBUTES (elem_video),
     SVG_BOX_ATTRIBUTES (elem_video),
     SVG_CONDITIONAL_ATTRIBUTES (elem_video),

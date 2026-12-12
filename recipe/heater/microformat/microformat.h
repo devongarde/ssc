@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -47,7 +47,7 @@ CONSTEXPR int c_draft = 0x40000000;
 
 #ifdef _MSC_VER
 #pragma warning (push, 3)
-#pragma warning (disable : 26440 26433) // For VS2019, at least, the linter and compiler disagree over signatures of noexcept on virtual --- CHECK AGAINST 2022
+#pragma warning (disable : 26440 26433) // For VS2019, at least, the linter and compiler disagree over signatures of noexcept on virtual
 #endif // _MSC_VER
 
 class microformat_base

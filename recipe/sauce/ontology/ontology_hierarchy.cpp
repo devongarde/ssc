@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -267,12 +267,18 @@ microdata_hierachy ontology_hierarchy [] =
     { { s_croissant, 1, 100 }, { 0, 0 }, cr_contentextractionenumeration, cr_linenumbers },
     { { s_croissant, 1, 100 }, { 0, 0 }, cr_contentextractionenumeration, cr_lines },
 
+     { { s_croissant, 1, 103 }, { 0, 0 }, cr_executioninfo, cr_executionspec },
+
     { { s_croissant, 1, 1 }, { 0, 0 }, cr_filepropertyenumeration, cr_filename },
     { { s_croissant, 1, 1 }, { 0, 0 }, cr_filepropertyenumeration, cr_fullpath },
 
     { { s_croissant, 1, 6 }, { 0, 0 }, cr_split, cr_testsplit },
     { { s_croissant, 1, 6 }, { 0, 0 }, cr_split, cr_trainsplit },
     { { s_croissant, 1, 6 }, { 0, 0 }, cr_split, cr_validationsplit },
+
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cr_evaluationtask },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cr_taskproblem },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cr_tasksolution },
 
     // data catalogue
     { { s_adms, 1, 0 }, { s_adms, 1, 0 }, dca_catalogue, adms_asset_repository },
@@ -16716,6 +16722,7 @@ microdata_hierachy ontology_hierarchy [] =
     { { 2, 0 }, { 0, 0 }, sch_creativework, sch_softwaresourcecode },
     { { 7, 0 }, { 0, 0 }, sch_creativework, sch_specialannouncement },
     { { 13, 0 }, { 0, 0 }, sch_creativework, sch_statement },
+    { { s_croissant, 1, 102 }, { 0, 0 }, sch_creativework, cr_task },
     { { 0, 10 }, { 1, 2 }, sch_creativework, sch_tvepisode},
     { { 0, 10 }, { 1, 93 }, sch_creativework, sch_tvseason },
     { { 0, 10 }, { 0, 0 }, sch_creativework, sch_tvseries },
@@ -16744,6 +16751,8 @@ microdata_hierachy ontology_hierarchy [] =
     { { 3, 5 }, { 0, 0 }, sch_criticreview, sch_reviewnewsarticle },
     { { 3, 5 }, { 0, 0 }, sch_datafeed, sch_completedatafeed },
     { { 2, 2 }, { 0, 0 }, sch_dataset, sch_datafeed },
+    { { s_croissant, 1, 102 }, { 0, 0 }, sch_dataset, cr_inputspec },
+    { { s_croissant, 1, 102 }, { 0, 0 }, sch_dataset, cr_outputspec },
     { { 0, 10 }, { 0, 0 }, sch_datatype, sch_boolean },
     { { 0, 10 }, { 0, 0 }, sch_datatype, sch_date },
     { { 0, 95 }, { 0, 0 }, sch_datatype, sch_datetime },
@@ -17784,6 +17793,7 @@ microdata_hierachy ontology_hierarchy [] =
     { { 3, 5 }, { 0, 0 }, sch_restricteddiet, sch_glutenfreediet },
     { { 3, 5 }, { 0, 0 }, sch_restricteddiet, sch_halaldiet },
     { { 3, 5 }, { 0, 0 }, sch_restricteddiet, sch_hindudiet },
+    { { 30, 2 }, { 0, 0 }, sch_restricteddiet, sch_jaindiet },
     { { 3, 5 }, { 0, 0 }, sch_restricteddiet, sch_kosherdiet },
     { { 3, 5 }, { 0, 0 }, sch_restricteddiet, sch_lowcaloriediet },
     { { 3, 5 }, { 0, 0 }, sch_restricteddiet, sch_lowfatdiet },
@@ -17844,6 +17854,7 @@ microdata_hierachy ontology_hierarchy [] =
     { { 29, 4 }, { 0, 0 }, sch_softwareapplication, sch_runtimeplatform },
     { { 2, 0 }, { 0, 0 }, sch_softwareapplication, sch_videogame },
     { { 0, 95 }, { 0, 0 }, sch_softwareapplication, sch_webapplication },
+    { { s_croissant, 1, 102 }, { 0, 0 }, sch_softwareapplication, cr_implementationspec },
     { { 0, 95, 0, SV_NOT_3034 }, { 0, 0 }, sch_speciality, sch_medicalspeciality },
     { { 0, 10 }, { 0, 0 }, sch_sportsactivitylocation, sch_bowlingalley },
     { { 0, 10 }, { 0, 0 }, sch_sportsactivitylocation, sch_exercisegym },
@@ -18649,7 +18660,7 @@ void hierarchy_init (nitpick& nits)
 {   PRESUME (hierarchy.empty (), __FILE__, __LINE__);
     for (::std::size_t x = 0; ontology_hierarchy [x].general_ != ont_illegal; ++x)
     {   if ((ontology_hierarchy [x].general_ == ontology_hierarchy [x].specific_) && ((ontology_hierarchy [x].flags_ & MH_CIRCULAR) != MH_CIRCULAR))
-        {   nits.pick (nit_ontology_hierarchy, es_catastrophic, ec_schema, sch::name (ontology_hierarchy [x].specific_), " is its own mother");
+        {   nits.pick (nit_ontology_hierarchy, es_catastrophic, ec_ontology, sch::name (ontology_hierarchy [x].specific_), " is its own mother");
             continue; }
         hierarchy.insert (vmap_t::value_type (ontology_hierarchy [x].general_, &ontology_hierarchy [x]));
         if (generalisations.find (ontology_hierarchy [x].specific_) != generalisations.cend ())
@@ -18658,8 +18669,8 @@ void hierarchy_init (nitpick& nits)
                 if (vi -> second != nullptr)
                     if ((vi -> second -> specific_ == ontology_hierarchy [x].specific_) && (vi -> second -> general_ != ontology_hierarchy [x].general_))
                         if (overlap (ontology_hierarchy [x].from_, ontology_hierarchy [x].to_, vi -> second -> from_, vi -> second -> to_))
-                            nits.pick (nit_ontology_hierarchy, es_catastrophic, ec_schema, "multiple generalisations for ", sch::name (ontology_hierarchy [x].specific_), " (", ontology_hierarchy [x].specific_, ")"); }
-        if (context.tell (es_all)) nits.pick (nit_all, es_all, ec_schema, sch::name (ontology_hierarchy [x].general_), " : ", sch::name (ontology_hierarchy [x].specific_)); 
+                            nits.pick (nit_ontology_hierarchy, es_catastrophic, ec_ontology, "multiple generalisations for ", sch::name (ontology_hierarchy [x].specific_), " (", ontology_hierarchy [x].specific_, ")"); }
+        if (context.tell (es_all)) nits.pick (nit_all, es_all, ec_ontology, sch::name (ontology_hierarchy [x].general_), " : ", sch::name (ontology_hierarchy [x].specific_)); 
         generalisations.emplace (vss_t::value_type (ontology_hierarchy [x].specific_, ontology_hierarchy [x].general_)); }
     PRESUME (sizeof (aot_non) == sizeof (aot_nonable), __FILE__, __LINE__);
     for (int i = 0; aot_nonable [i] != ont_context; ++i)

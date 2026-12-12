@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -40,6 +40,10 @@ hav_t havt_ul [] =
     HTMLPLUS_ATTRIBUTES (elem_ul),
     HTML23_CLID_ATTRIBUTES (elem_ul),
     STANDARD_HTMLS_4_5_ATTRIBUTES (elem_ul),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_undefined [] =
+{   { { HTML_TAGS }, { HTML_UNDEF }, elem_undefined, a_data_nosnippet },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_union [] =

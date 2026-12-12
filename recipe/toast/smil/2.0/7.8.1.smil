@@ -1,0 +1,20 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par>
+    <video id="carvideo" src="car.rm" region="videoregion" title="Car video"
+    alt="Illustration of relativistic time dilation and length contraction."
+    longdesc="carvideodesc.html" readIndex="3"/>
+    <audio id="caraudio" src="caraudio.rm" region="videoregion"
+    title="Car presentation voiceover" begin="bar.begin"/>
+    <animation id="cardiagram" src="car.svg" region="animregion"
+    title="Diagram of the car" readIndex="2"/>
+    <img id="scvad" src="scv.png" region="videoregion"
+    title="Advertisement for Sugar Coated Vegetables"
+    readIndex="1"/>
+  </par>
+
+</body>
+</smil>

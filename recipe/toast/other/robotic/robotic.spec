@@ -1,4 +1,4 @@
--Y 1 -f ../toast/other/robotic/robotic.conf
+-Y 1 -7 dec25 -f ../toast/other/robotic/robotic.conf
 
 PASS ../toast/other/robotic/foo/baa.html
 2 naughty_lang

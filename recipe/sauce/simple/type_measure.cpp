@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -56,7 +56,7 @@ bool set_css_measure_value (nitpick& nits, const html_version& v, const ::std::s
             {   nits.pick (nit_missing_value, ed_css_1, "7.1 Forward-compatible parsing", es_error, ec_type, quote (units), ": got the units but not how many");
                 return false; } }
         else if (context.html_ver ().is_css_compatible (v.ext2 (), v.ext3 (), v.ext4 (), v.ext5 ())) return true;
-        else
+        else if (! v.smil ())
         {   nits.pick (nit_missing_units, ed_css_1, "7.1 Forward-compatible parsing", es_error, ec_type, quote (ss), ": units must be specified for lengths");
             return false; }
         if (test_value < t_fixedpoint > (nits, v, s))

@@ -1,6 +1,6 @@
    /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -51,6 +51,23 @@ bool attributes :: parse (nitpick& nits, const html_version& v, const attributes
                 if (aar_.at (a.id ()).get () != nullptr)
                 {   res = true;
                     continue; } }
+            else if (is_attribute_everywhere (a.id ()))
+            {   if (has_google_defect (a.id ()))
+                    switch (tag ())
+                    {   case elem_div :
+                        case elem_span :
+                        case elem_section :
+                            break;
+                        case elem_footer :
+                        case elem_nav :
+                            nits.pick (nit_google_defect, es_warning, ec_attribute, "Google ignores data-nosnippet on <FOOTER> and <NAV>, even though this pretty much defeats the purpose of the attribute. Bing works corectly.");
+                            break;
+                        default :
+                            nits.pick (nit_google_defect, es_warning, ec_attribute, "Google only notices data-nosnippet on <DIV>, <SPAN>, and, bizarrely, <SECTION>. Bing works correctly.");
+                            break; }
+                aar_.at (a.id ()) = make_attribute_v_ptr (nits, v, &box_, a);
+                if (aar_.at (a.id ()).get () != nullptr) res = true;
+                continue; }
             else if (elem (tag ()).wild_attributes (v))
             {   nits.pick (nit_wild_attribute, es_info, ec_attribute, "apologies, but ", PROG, " cannot validate ", ::boost::to_upper_copy (a.get_key ()));
                 continue; }

@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/attribute/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/attribute/mdn.conf
 
 PASS ../toast/mdn/attribute/accept.html
 2 naughty_lang

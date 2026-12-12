@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -86,7 +86,7 @@ int cycle_start (nitpick& nits)
     return VALID_RESULT; }
 
 void init (nitpick& nits)
-{   vstr_t v (split_by_charset (VERSION_STRING, "."));
+{   vstr_t v (split_by_spot (VERSION_STRING));
     PRESUME (v.size () == 3, __FILE__, __LINE__);
     PRESUME (lexical < int > :: cast (v.at (0)) == VERSION_MAJOR, __FILE__, __LINE__);
     PRESUME (lexical < int > :: cast (v.at (1)) == VERSION_MINOR, __FILE__, __LINE__);

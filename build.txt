@@ -1,7 +1,7 @@
 BUILD NOTES
 static site checker
 https://dylanharris.org/ssc/
-(c) 2020-2026 Dylan Harris
+(c) 2020-2027 Dylan Harris
 
 
 Introduction
@@ -157,6 +157,9 @@ Certain versions of MacOS clang produce buggy code, whether or not
 optimisations are applied. Use an alternative compiler if you want
 a stable executable. The bugs are probably in ssc code, but I've not
 found them.
+
+Note that a bug in clang 21 (as released with Macos Golden Gate) on
+Apple kit breaks versions of ssc prior to 1.37.
 
 
 Testing

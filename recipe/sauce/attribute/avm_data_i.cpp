@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -140,6 +140,7 @@ hav_t havt_img [] =
     { { HTML_3_0 }, { HTML_3_0 }, elem_img, a_md },
     { { HTML_4_01 }, { XHTML_2_0 }, elem_img, a_name },
     { { HTML_JUL16, HV_NOT50 | HV_NOT51 }, { HTML_UNDEF }, elem_img, a_referrerpolicy },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_img, a_repeat },
     { { HTML_PLUS }, { HTML_PLUS }, elem_img, a_seethru },
     { { HTML_JUL14, HV_NOT50 }, { HTML_UNDEF }, elem_img, a_sizes },
     { { HTML_1_0 }, { HTML_UNDEF }, elem_img, a_src, EP_WX },
@@ -149,7 +150,12 @@ hav_t havt_img [] =
     { { HTML_2_0, HV_RFC_1942 }, { HTML_2_0 }, elem_img, a_valign },
     { { HTML_3_2, HV_DEPRECATED4 }, { XHTML_2_0 }, elem_img, a_vspace },
     { { HTML_3_0 }, { HTML_UNDEF }, elem_img, a_width, EP_WX },
-    SMIL_MEDOBJ (elem_img),
+    SMIL_1_MEDOBJ (elem_img),
+    SMIL_1_TIMING (elem_img),
+    SMIL_20_TIMING (elem_img),
+    SMIL_20_CONTROL (elem_img),
+    SMIL_20_MEDXTRA (elem_img),
+    SMIL_20_SUBREGION (elem_img),
     HTMLPLUS_ATTRIBUTES (elem_img),
     HTML23_CLID_ATTRIBUTES (elem_img),
     STANDARD_HTMLS_4_5_ATTRIBUTES (elem_img),
@@ -195,6 +201,7 @@ hav_t havt_input [] =
     { { HTML_JUL09 }, { HTML_UNDEF }, elem_input, a_formnovalidate },
     { { HTML_JUL09 }, { HTML_UNDEF }, elem_input, a_formtarget },
     { { HTML_JAN09 }, { HTML_UNDEF }, elem_input, a_height },
+    { { HTML_NOV26, HV_DINOSAUR }, { HTML_UNDEF }, elem_input, a_hspace },
     { { HTML_JAN09, 0, HE_SAFARI | HE_OPERA | HE_CHROME }, { HTML_AUG25 }, elem_input, a_incremental },
     { { HTML_JAN13, HV_NOT52 | HV_NOT53 }, { HTML_DEC17 }, elem_input, a_inputmode },
     { { HTML_4_01 }, { XHTML_2_0 }, elem_input, a_ismap },
@@ -224,10 +231,12 @@ hav_t havt_input [] =
     { { HTML_PLUS }, { HTML_UNDEF }, elem_input, a_size },
     { { HTML_PLUS }, { HTML_UNDEF }, elem_input, a_src },
     { { HTML_JAN09 }, { HTML_UNDEF }, elem_input, a_step },
+    { { HTML_DEC26 }, { HTML_UNDEF }, elem_input, a_switch },
     { { HTML_JAN09 }, { HTML_JUN09 }, elem_input, a_target },
     { { HTML_PLUS }, { HTML_UNDEF }, elem_input, a_type },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_input, a_usemap },
     { { HTML_PLUS }, { HTML_UNDEF }, elem_input, a_value },
+    { { HTML_NOV26, HV_DINOSAUR }, { HTML_UNDEF }, elem_input, a_vspace },
     { { HTML_JAN09, 0, HE_BESPOKE }, { HTML_AUG25 }, elem_input, a_webkitdirectory },
     { { HTML_JAN09 }, { HTML_UNDEF }, elem_input, a_width },
     HTMLPLUS_ATTRIBUTES (elem_input),

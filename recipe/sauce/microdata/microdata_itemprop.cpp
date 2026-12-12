@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -72,7 +72,7 @@ itemprop_index find_itemprop_index (nitpick& nits, const html_version& v, const 
 {   nitpick knots;
     const e_ontology_property mp = identify_ontology_property (name);
     if (mp != op_illegal) return make_itemprop_index (mp);
-    knots.pick (nit_not_ontology_property, es_error, ec_schema, quote (name), " is not a recognised property (1)");
+    knots.pick (nit_not_ontology_property, es_error, ec_ontology, quote (name), " is not a recognised property (1)");
     const prop p (knots, v, name);
     if (! p.unknown () && ! p.invalid ()) return make_itemprop_index (p.get ());
     if (example) return null_itemprop;
@@ -96,7 +96,7 @@ itemprop_indices find_itemprop_indices (nitpick& nits, const html_version& v, co
     itemprop_indices res;
     vsp_t vsp = identify_ontology_properties (name);
     if (! vsp.empty ()) return make_itemprop_indices (vsp);
-    knots.pick (nit_not_ontology_property, es_error, ec_schema, quote (name), " is not a recognised property (2)");
+    knots.pick (nit_not_ontology_property, es_error, ec_ontology, quote (name), " is not a recognised property (2)");
     const prop p (knots, v, name);
     if (! p.unknown () && ! p.invalid ()) return make_itemprop_indices (p.get ());
     if (example) return res;

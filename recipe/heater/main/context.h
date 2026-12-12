@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -30,10 +30,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "webpage/required.h"
 
 CONSTEXPR e_severity default_output = es_warning;
-CONSTEXPR bool def_absolute_path = true, def_ads = true, def_aria = true, def_article = false, def_atom_verify = true,
-    def_body = true, def_case = false, def_cgi = false,
-    def_chrome = false, def_classic = false, def_clear = false, def_comms = true, def_crosslinks = true, def_expand = false, def_example = true,
-    def_excl = true, def_external = false, def_ext_css = false, def_extra = false, def_force_version = false, def_forwarded = true,
+CONSTEXPR bool def_absolute_path = true, def_ads = true, def_aria = true, def_article = false, def_atom_verify = true, def_body = true, def_case = false,
+    def_cgi = false, def_chrome = false, def_classic = false, def_clear = false, def_comms = true, def_crosslinks = true, def_env_proc = false, def_expand = false,
+    def_example = true, def_excl = true, def_external = false, def_ext_css = false, def_extra = false, def_force_version = false, def_forwarded = true,
     def_gui = false, def_icu = true, def_ie = false, def_info = false, def_iterate = false, def_jsonld = false, def_konqueror = true, def_local = true,
     def_links = true, def_load_css = true, def_load_vtt = true, def_main = false, def_md_export = false, def_md_pretty = true, def_meta_all = true,
     def_meta_sign = true, def_mf_export = false, def_mf_pretty = true, def_mf_verify = true, def_microdata = true, def_mozilla = false,
@@ -61,6 +60,12 @@ CONSTEXPR const char* const def_rsl_ext = RSL_EXT;
 CONSTEXPR const char* const def_rss_ext = RSS_EXT;
 CONSTEXPR const char* const def_rss_ver = "2.0";
 CONSTEXPR const char* const def_stylesheet = "stylesheet.css";
+CONSTEXPR unsigned long def_acceptable_environment = ULONG_MAX;
+#ifdef ROOTCERTS
+CONSTEXPR const char* const def_root_certs = ROOTCERTS;
+#else // ROOTCERTS
+CONSTEXPR const char* const def_root_certs = "";
+#endif // ROOTCERTS
 
 class ads;
 class robotic;
@@ -73,7 +78,7 @@ class context_t
 {   friend class options;
     bool            absolute_path_ = def_absolute_path, adstxt_ = def_ads, aria_ = def_aria, article_ = def_article, atom_verify_ = def_atom_verify,
                     body_ = def_body, case_ = def_case, cgi_ = def_cgi, chrome_ = def_chrome, classic_ = def_classic, clear_ = def_clear, comms_ = def_comms,
-                    crosslinks_ = def_crosslinks, example_ = def_example, excl_ = def_excl, expand_ = def_expand, external_ = def_external,
+                    crosslinks_ = def_crosslinks, env_proc_ = def_env_proc, example_ = def_example, excl_ = def_excl, expand_ = def_expand, external_ = def_external,
                     ext_css_ = def_ext_css, extra_ = def_extra, force_version_ = def_force_version, forwarded_ = def_forwarded, gui_ = def_gui,
                     icu_ = def_icu, ie_ = def_ie, info_ = def_info, iterate_ = def_iterate, jsonld_ = def_jsonld, local_ = def_local, load_css_ = def_load_css,
                     konqueror_ = def_konqueror, load_vtt_ = def_load_vtt,links_ = def_links, main_ = def_main, md_export_ = def_md_export,
@@ -100,12 +105,12 @@ class context_t
                     persisted_, port_ = def_port, root_, shadow_, shadow_persist_, snippet_, ssi_doc_args_, ssi_echomsg_, ssi_errmsg_,
                     ssi_exec_text_, ssi_query_string_, ssi_timefmt_, ssi_user_name_, started_, stats_, svg_, username_, wx_snippet_, x_;
     ::boost::filesystem::path   back_, config_, corpus_, def_conf_path_, def_conf_file_, home_, output_password_, output_private_, output_public_,
-                                proot_, output_signature_, spell_path_, stylesheet_ = def_stylesheet;
+                                proot_, output_signature_, root_certs_ = def_root_certs, spell_path_, stylesheet_ = def_stylesheet;
     static ::boost::filesystem::path cwd_;
-    sstr_t          atomic_ext_ = { ATOMIC_EXT }, css_ext_ = { CSS_EXT }, custom_elements_, extensions_ = { HTML_EXT }, jsonld_ext_ = { JSONLD_EXT },
+    sstr_t          atomic_ext_ = { ATOMIC_EXT }, css_ext_ = { CSS_EXT }, custom_elements_, extensions_ = { HTML_EXT }, extra_cert_, jsonld_ext_ = { JSONLD_EXT },
                     no_ex_check_, rsl_ext_ = { RSL_EXT }, rss_ext_ = { RSS_EXT }, site_, smil_ext_ = { SMIL_EXT }, vtt_ext_ = { VTT_EXT };
-    vstr_t          abhorrent_, attrib_, catastrophe_, cmd_, comment_, debug_, dict_, dlang_, elem_, elem_attrib_, environment_, error_, exclude_,
-                    exports_, inform_, ignore_, jsonld_key_, jsonld_ont_, jsonld_val_, output_description_, naughty_, nice_, note_,
+    vstr_t          abhorrent_, attrib_, catastrophe_, cmd_, comment_, debug_, dict_, dlang_, elem_, elem_attrib_, env_acc_, environment_, error_,
+                    exclude_, exports_, inform_, ignore_, jsonld_key_, jsonld_ont_, jsonld_val_, output_description_, naughty_, nice_, note_,
                     pretend_, replace_, report_, shadow_ignore_, shadows_, silent_, spell_list_, spellings_, url_var_, virtuals_, vont_, warning_;
     ustr_t          uvar_;
     vvstr_t         vvext_;
@@ -120,12 +125,13 @@ class context_t
     wblist          tim_;
     vreg_t          silence_;
     e_rss_version   rss_version_ = rv_2011;
-    e_smil_version  smil_version_ = smv_3_0;
+    e_smil_version  smil_version_ = smv_none;
     mutable ads_ptr         ads_;
     mutable robotic_ptr     robbie_;
     mutable sec_ptr         security_;
     static ::std::string update_info_;
     req_vt          required_;
+    unsigned long   acceptable_environment_ = def_acceptable_environment;
 #ifdef LEAK_SEEK
 public:
     static _CrtMemState ls_old_;
@@ -208,6 +214,8 @@ public:
     context_t& elem (const vstr_t& s) { elem_ = s; return *this; }
     context_t& elem_attrib (const vstr_t& s) { elem_attrib_ = s; return *this; }
     context_t& environment (const e_environment e, const ::std::string& s);
+    context_t& environment_accept (nitpick& nits, const vstr_t& vs);
+    context_t& environment_process (const bool b) { env_proc_ = b; mac (nm_context_env_proc, b); return *this; }
     context_t& error (const ::std::string& s) { error_.push_back (s); return *this; }
     context_t& example (const bool b) { example_ = b; mac (nm_context_example, b); return *this; }
     context_t& excl_def_excl (const bool b) { excl_ = b; mac (nm_context_excl_def_excl, b); return *this; }
@@ -220,6 +228,7 @@ public:
     context_t& external (const bool b);
     context_t& ext_css (const bool b) { ext_css_ = b; mac (nm_context_ext_css, b); return *this; }
     context_t& extra (const bool b) { extra_ = b; mac (nm_context_extra, b); return *this; }
+    context_t& extra_ca (const vstr_t& s) { extra_cert_ = vtos (s); mac (nm_context_extra_certs, s); return *this; }
     context_t& force_version (const bool b) { force_version_ = b; mac (nm_context_force_version, b); return *this; }
     context_t& forwarded (const bool b);
     context_t& fred (const ::std::size_t i);
@@ -437,6 +446,8 @@ public:
     const vstr_t& elem () const { return elem_; }
     const vstr_t& elem_attrib () const { return elem_attrib_; }
     const ::std::string& environment (const e_environment e) const { return environment_.at (e); }
+    const vstr_t& environment_accept () const { return env_acc_; }
+    bool environment_process () const noexcept { return env_proc_; }
     const vstr_t& error () const { return error_; }
     bool example () const noexcept { return example_; }
     bool excl_def_excl () const noexcept { return excl_; }
@@ -450,6 +461,7 @@ public:
     bool external () const noexcept { return external_; }
     bool ext_css () const noexcept { return ext_css_; }
     bool extra () const noexcept { return extra_; }
+    const sstr_t& extra_ca () const noexcept { return extra_cert_; }
     bool force_version () const noexcept { return force_version_; }
     bool forwarded () const noexcept{ return forwarded_; }
     ::std::size_t fred () const noexcept{ return fred_; }
@@ -559,6 +571,7 @@ public:
     robotic& robbie ();
     bool robtxt () const noexcept { return robots_; }
     const ::std::string& root () const { return root_; }
+    const ::boost::filesystem::path& root_certs () const { return root_certs_; }
     bool rpt_opens () const noexcept { return rpt_opens_; }
     const sstr_t& rsl_ext () const { return rsl_ext_; }
     bool rsl_verify () const noexcept { return rsl_verify_; }

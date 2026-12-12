@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -315,6 +315,11 @@ struct symbol_entry < ontology_version, e_ontology_type, e_ontology, s_schema > 
     { { s_croissant, 0, 2 }, { s_croissant, 0, 2 }, "DataExtraction", cr_dataextraction, s_croissant },
     { { s_croissant, 0, 2 }, { 0, 0 }, "DataSource", cr_datasource, s_croissant },
     { { s_croissant, 1, 100 }, { 0, 0 }, "DataType", cr_datatype, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "EvaluationResult", cr_evaluationresult, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "EvaluationSpec", cr_evaluationspec, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "EvaluationTask", cr_evaluationtask, s_croissant },
+    { { s_croissant, 1, 103 }, { 0, 0 }, "ExecutionInfo", cr_executioninfo, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "ExecutionSpec", cr_executionspec, s_croissant },
     { { s_croissant, 0, 3 }, { 0, 0 }, "Extract", cr_extract, s_croissant },
     { { s_croissant, 0, 2 }, { 0, 0 }, "Field", cr_field, s_croissant },
     { { s_croissant, 1, 1 }, { 0, 0 }, "fileName", cr_filename, s_croissant },
@@ -323,13 +328,20 @@ struct symbol_entry < ontology_version, e_ontology_type, e_ontology, s_schema > 
     { { s_croissant, 0, 2 }, { 0, 0 }, "FileSet", cr_fileset, s_croissant },
     { { s_croissant, 1, 100 }, { 0, 0 }, "Format", cr_format, s_croissant },
     { { s_croissant, 1, 1 }, { 0, 0 }, "fullPath", cr_fullpath, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "ImplementationSpec", cr_implementationspec, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "InputSpec", cr_inputspec, s_croissant },
     { { s_croissant, 1, 6 }, { 0, 0 }, "Label", cr_label, s_croissant },
     { { s_croissant, 1, 100 }, { 0, 0 }, "lineNumbers", cr_linenumbers, s_croissant },
     { { s_croissant, 1, 100 }, { 0, 0 }, "lines", cr_lines, s_croissant },
+    { { s_croissant, 1, 103 }, { 0, 0 }, "MetricSpec", cr_metricspec, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "OutputSpec", cr_outputspec, s_croissant },
     { { s_croissant, 0, 2 }, { 0, 0 }, "RecordSet", cr_recordset, s_croissant },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 21 }, "Reference", cr_reference, s_croissant },
     { { s_croissant, 1, 6 }, { 0, 0 }, "SegmentationMask", cr_segmentationmask, s_croissant },
     { { s_croissant, 1, 6 }, { 0, 0 }, "Split", cr_split, s_croissant, SF_ENUMERATION },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "Task", cr_task, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "TaskProblem", cr_taskproblem, s_croissant },
+    { { s_croissant, 1, 102 }, { 0, 0 }, "TaskSolution", cr_tasksolution, s_croissant },
     { { s_croissant, 1, 6 }, { 0, 0 }, "TestSplit", cr_testsplit, s_croissant },
     { { s_croissant, 1, 6 }, { 0, 0 }, "TrainSplit", cr_trainsplit, s_croissant },
     { { s_croissant, 1, 3 }, { 0, 0 }, "Transform", cr_transform, s_croissant },
@@ -15083,6 +15095,7 @@ struct symbol_entry < ontology_version, e_ontology_type, e_ontology, s_schema > 
     { { 30, 0 }, { 0, 0 }, "ITSocialPromotionCharity", sch_itsocialpromotioncharity },
     { { 30, 0 }, { 0, 0 }, "ITSportCompanyCharity", sch_itsportcompanycharity },
     { { 30, 0 }, { 0, 0 }, "ITVolunteerAssociationCharity", sch_itvolunteerassociationcharity },
+    { { 30, 2 }, { 0, 0 }, "JainDiet", sch_jaindiet },
     { { 0, 10 }, { 0, 0 }, "JewelryStore", sch_jewellers },
     { { 0, 60 }, { 0, 0 }, "JobPosting", sch_jobposting },
     { { 1, 2 }, { 0, 0 }, "JoinAction", sch_joinaction },
@@ -16346,15 +16359,15 @@ e_ontology_type sch::parse (nitpick& nits, const html_version& v, const ::std::s
             nits.pick (nit_unrecognised_ontology, es_error, ec_microdata, "Unrecognised ontology ", quote (x)); }
     else
     {   if (s.first ().deprecated ())
-            nits.pick (nit_deprecated_ontology, es_warning, ec_schema, quote (x), " is deprecated");
+            nits.pick (nit_deprecated_ontology, es_warning, ec_ontology, quote (x), " is deprecated");
         const ontology_version sv = corresponding_ontology_version (s.ns (), v);
         if (is_faux_schema (s.ns ()))
-            nits.pick (nit_unrecognised_ontology, es_error, ec_schema, quote (x), " requires an ontology");
+            nits.pick (nit_unrecognised_ontology, es_error, ec_ontology, quote (x), " requires an ontology");
         else if (may_apply (sv, s.first (), s.last ()))
         {   if ((s.ns () == s_v) && (v >= html_jan12))
-                nits.pick (nit_data_vocabulary, es_warning, ec_schema, "data-vocabulary is deprecated in ", v.report (), " in favour of " SCHEMA_ORG);
+                nits.pick (nit_data_vocabulary, es_warning, ec_ontology, "data-vocabulary is deprecated in ", v.report (), " in favour of " SCHEMA_ORG);
             return s.get (); }
-        else nits.pick (nit_unrecognised_ontology, es_error, ec_schema, quote (x), " is invalid in ", sv.report ()); }
+        else nits.pick (nit_unrecognised_ontology, es_error, ec_ontology, quote (x), " is invalid in ", sv.report (), " (6)"); }
     return ont_illegal; }
 
 e_ontology sch::root () const noexcept

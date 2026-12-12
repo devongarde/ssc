@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/transform/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/transform/mdn.conf
 
 PASS ../toast/mdn/transform/index.html
 2 naughty_lang

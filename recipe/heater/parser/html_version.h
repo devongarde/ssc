@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -955,11 +955,27 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define H5_CSS_GRID           H5_CSS_GRID_345  
 #define H5_CSS_GRID_MASK      H5_CSS_GRID
 
+#define H5_GOOGLE_DEFECT      0x0100000000000000
+#define H5_EVERYWHERE         0x0200000000000000
+
+#define H5_SMIL_ONLY          0x0800000000000000
 #define H5_SMIL_1_0           0x1000000000000000
 #define H5_SMIL_2_0           0x2000000000000000
 #define H5_SMIL_2_1           0x4000000000000000
 #define H5_SMIL_3_0           0x8000000000000000
-#define H5_SMIL            (  H5_SMIL_1_0 | H5_SMIL_2_0 | H5_SMIL_2_1 | H5_SMIL_3_0 )
+#define H5_SMIL_2          (  H5_SMIL_2_0 | H5_SMIL_2_1 )
+#define H5_SMIL_12         (  H5_SMIL_1_0 | H5_SMIL_2 )
+#define H5_SMIL_23         (  H5_SMIL_2 )
+#define H5_SMIL            (  H5_SMIL_1_0 | H5_SMIL_23 )
+#define SMIL_MASK             H5_SMIL
+#define H5_OSMIL_1_0       ( H5_SMIL_1_0 | H5_SMIL_ONLY )
+#define H5_OSMIL_2_0       ( H5_SMIL_2_0 | H5_SMIL_ONLY )
+#define H5_OSMIL_2_1       ( H5_SMIL_2_1 | H5_SMIL_ONLY )
+#define H5_OSMIL_3_0       ( H5_SMIL_3_0 | H5_SMIL_ONLY )
+#define H5_OSMIL_2         ( H5_SMIL_2 | H5_SMIL_ONLY )
+#define H5_OSMIL_12        ( H5_SMIL_12 | H5_SMIL_ONLY )
+#define H5_OSMIL_23        ( H5_SMIL_23 | H5_SMIL_ONLY )
+#define H5_OSMIL           ( H5_SMIL | H5_SMIL_ONLY )
 
 #define H5_CSS_3          ( H5_CSS_ANCHOR_POS_3 | H5_CSS_BACKGROUND_3 | H5_CSS_DISPLAY_3 | H5_CSS_EASE_3 | H5_CSS_FILTER_3 | H5_CSS_GRID_3 | H5_CSS_MULTCOL_3 | \
                             H5_CSS_OVERFLOW_3 | H5_CSS_PSEUDO_3 | H5_CSS_PTR_EV_3 | H5_CSS_VALUE_3 | H5_CSS_VIEWTRAN_3 )
@@ -1101,7 +1117,8 @@ public:
     void reset_ext5 (const flags_t u) noexcept { ext5_ &= ~u; css_ = css_unknown; }
     bool all_ext5 (const flags_t u) const noexcept
     {   return ((ext5_ & u) == u); }
-    bool any_ext5 (const flags_t u) const noexcept { return ((ext5_ & u) != 0); }
+    bool any_ext5 (const flags_t u) const noexcept
+    { return ((ext5_ & u) != 0); }
     bool no_ext5 (const flags_t u) const noexcept { return ((ext5_ & u) == 0); }
     flags_t ext5 () const noexcept { return ext5_; }
     flags_t ext5 (const flags_t m, int r) const noexcept { return (ext5 () & m) >> r; }
@@ -1151,6 +1168,7 @@ public:
     bool has_aria_graph () const { return any_ext4 (H4_ARIA_GRAPH); }
     bool has_aria_html () const { return any_ext4 (H4_ARIA_HTML); }
     bool has_css () const noexcept { return any_ext2 (H2_CSS_ALL) || any_ext3 (H3_CSS_ALL) || any_ext4 (H4_CSS_ALL); }
+    bool has_google_defect () const noexcept { return any_ext5 (H5_GOOGLE_DEFECT); }
     bool has_jsonld () const noexcept { return any_ext2 (JSONLD_MASK); }
     bool has_math () const noexcept { return any_ext2 (MATH_MASK); }
     bool has_math_core () const noexcept { return any_ext2 (H2_MATH_C); }
@@ -1179,6 +1197,7 @@ public:
                                              || any_ext3 (H3_CSS_3 | H3_CSS_4 | H3_CSS_5 | H3_CSS_6)
                                              || any_ext4 (H4_CSS_3 | H4_CSS_4 | H4_CSS_5 | H4_CSS_6)
                                              || any_ext5 (H5_CSS_3 | H5_CSS_4 | H5_CSS_5 | H5_CSS_6)); }
+    bool is_everywhere () const noexcept { return all_ext5 (H5_EVERYWHERE); }
     bool is_jsonld_10 () const noexcept { return (ext2 () & H2_JSONLD_1_0) == H2_JSONLD_1_0; }
     bool is_jsonld_11 () const noexcept { return (ext2 () & H2_JSONLD_1_1) == H2_JSONLD_1_1; }
     bool is_rdf () const noexcept { return (ext () & HE_RDF) != 0; }
@@ -1215,13 +1234,16 @@ public:
     void math_version (const e_math_version v) noexcept;
     e_rdf_version rdf_version () const noexcept;
     void rdf_version (const e_rdf_version v) noexcept;
+    e_smil_version smil_version () const noexcept;
+    void smil_version (const e_smil_version v) noexcept;
+    ::std::string smil_version_name () const;
     e_svg_version svg_version () const noexcept;
     ::std::string svg_version_name () const;
     void svg_version (const e_svg_version v) noexcept;
     bool requires_extension () const noexcept;
     bool is_plain_html () const noexcept;
     int xlink () const noexcept { return GSL_NARROW_CAST < int > ((ext () & XLINK_MASK) >> XLINK_SHIFT); }
-    bool check_math_svg (nitpick& nits, const html_version& a, const ::std::string& x) const;
+    bool check_math_svg_etc (nitpick& nits, const html_version& a, const ::std::string& x) const;
     bool atom () const noexcept { return all_ext4 (H4_ATOM); }
     bool konqueror () const noexcept { return any_ext (HE_KONQUEROR); }
     bool microdata () const noexcept { return any_ext (HE_MICRODATA); }
@@ -1257,11 +1279,7 @@ public:
     bool rfc_2070 () const noexcept { return all_flags (HV_RFC_2070); }
     bool safari () const noexcept { return any_ext (HE_SAFARI); }
     bool strict () const noexcept { return all_flags (HV_STRICT); }
-    e_smil_version smil_version () const noexcept
-    {   if (any_ext5 (H5_SMIL_3_0)) return smv_3_0; 
-        if (any_ext5 (H5_SMIL_2_1)) return smv_2_1; 
-        if (any_ext5 (H5_SMIL_2_0)) return smv_2_0; 
-        return smv_1_0; }
+    bool only_smil () const noexcept { return any_ext5 (H5_SMIL_ONLY); }
     bool smil () const noexcept { return any_ext5 (H5_SMIL); }
     bool transitional () const noexcept { return all_flags (HV_TRANSITIONAL); }
     bool w3 () const noexcept { return all_flags (HV_W3); }
@@ -1409,10 +1427,10 @@ const html_version html_rsl (aox_rsl, HTML_RSL, HV_XHTML, 0, 0, 0, H4_RSL);
 
 const html_version html_rss (aox_rss, HTML_RSS, HV_XHTML, 0, 0, 0, H4_RSS);
 
-const html_version html_smil_1_0 (HTML_SMIL_1_0, css_1, 0, 0, 0, 0, 0, H5_SMIL);
-const html_version html_smil_2_0 (HTML_SMIL_2_0, css_2_0, 0, 0, 0, 0, 0, H5_SMIL);
-const html_version html_smil_2_1 (HTML_SMIL_2_1, css_2_0, 0, 0, 0, 0, 0, H5_SMIL);
-const html_version html_smil_3_0 (HTML_SMIL_3_0, css_2_0, 0, 0, 0, 0, 0, H5_SMIL);
+const html_version html_smil_1_0 (HTML_SMIL_1_0, css_1, 0, 0, 0, 0, 0, H5_SMIL_1_0);
+const html_version html_smil_2_0 (HTML_SMIL_2_0, css_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0);
+const html_version html_smil_2_1 (HTML_SMIL_2_1, css_2_1, 0, 0, 0, 0, 0, H5_SMIL_2_1);
+const html_version html_smil_3_0 (HTML_SMIL_3_0, css_2_1, 0, 0, 0, 0, 0, H5_SMIL_3_0);
 
 const html_version xhtml_svg_1_0 (HTML_SVG10, css_2_0, HV_XHTML, HE_SVG_10);
 const html_version xhtml_svg_1_1 (HTML_SVG11, css_2_0, HV_XHTML, HE_SVG_11);
@@ -1435,6 +1453,8 @@ const html_version html_adms_2_0 (aoo_adms, HTML_ADMS_2_0);
 const html_version html_as_1_0 (aoo_as, HTML_AS_1_0);
 const html_version html_as_2_0 (aoo_as, HTML_AS_2_0);
 const html_version html_cc (aoo_cc, HTML_CC);
+const html_version html_croissant_1_103 (aoo_croissant, HTML_CROISSANT_1_103);
+const html_version html_croissant_1_102 (aoo_croissant, HTML_CROISSANT_1_102);
 const html_version html_croissant_1_101 (aoo_croissant, HTML_CROISSANT_1_101);
 const html_version html_croissant_1_100 (aoo_croissant, HTML_CROISSANT_1_100);
 const html_version html_croissant_1_22 (aoo_croissant, HTML_CROISSANT_1_22);
@@ -1732,6 +1752,7 @@ const html_version html_oct20 (HTML_OCT20, css_2018, HV_WHATWG, HE_MICRODATA | H
 const html_version html_jan21 (HTML_JAN21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_20, H2_MATH_3, 0, H4_ARIA_FEW);
 const html_version html_feb21 (HTML_FEB21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_3, 0, H4_ARIA_FEW);
 const html_version html_apr21 (HTML_APR21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_3, 0, H4_ARIA_FEW);
+const html_version html_jun21 (HTML_JUN21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_3, 0, H4_ARIA_FEW);
 const html_version html_jul21 (HTML_JUL21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_3, 0, H4_ARIA_FEW);
 const html_version html_oct21 (HTML_OCT21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_3, 0, H4_ARIA_FEW);
 const html_version html_nov21 (HTML_NOV21, css_2020, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_3, 0, H4_ARIA_FEW);
@@ -1770,6 +1791,9 @@ const html_version html_jan26 (HTML_JAN26, css_ls_2025, HV_WHATWG, HE_MICRODATA 
 const html_version html_apr26 (HTML_APR26, css_ls_2026, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_C | H2_CSS_LS_2026, H3_CSS_LS_2026, H4_RUBY | H4_ARIA_FULL | H4_CSS_LS_2026, H5_CSS_LS_2026);
 const html_version html_jul26 (HTML_JUL26, css_ls_2026, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_C | H2_CSS_LS_2026, H3_CSS_LS_2026, H4_RUBY | H4_ARIA_FULL | H4_CSS_LS_2026, H5_CSS_LS_2026);
 const html_version html_oct26 (HTML_OCT26, css_ls_2026, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_C | H2_CSS_LS_2026, H3_CSS_LS_2026, H4_RUBY | H4_ARIA_FULL | H4_CSS_LS_2026, H5_CSS_LS_2026);
+const html_version html_nov26 (HTML_NOV26, css_ls_2026, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_C | H2_CSS_LS_2026, H3_CSS_LS_2026, H4_RUBY | H4_ARIA_FULL | H4_CSS_LS_2026, H5_CSS_LS_2026);
+const html_version html_dec26 (HTML_DEC26, css_ls_2026, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_C | H2_CSS_LS_2026, H3_CSS_LS_2026, H4_RUBY | H4_ARIA_FULL | H4_CSS_LS_2026, H5_CSS_LS_2026);
+const html_version html_jan27 (HTML_JAN27, css_ls_2026, HV_WHATWG, HE_MICRODATA | HE_SVG_21, H2_MATH_C | H2_CSS_LS_2026, H3_CSS_LS_2026, H4_RUBY | H4_ARIA_FULL | H4_CSS_LS_2026, H5_CSS_LS_2026);
 const html_version html_5_0 (HTML_5_0, css_2010, HV_W3, HE_SVG_11, H2_MATH_2);
 const html_version html_5_1 (HTML_5_1, css_2015, HV_W3, HE_SVG_11, H2_MATH_2);
 const html_version html_5_2 (HTML_5_2, css_2017, HV_W3, HE_SVG_11, H2_MATH_3);
@@ -1787,6 +1811,7 @@ const char *default_charset (const html_version& v) noexcept;
 const char *alternative_charset (const html_version& v) noexcept;
 html_version get_min_version (const e_svg_version e) noexcept;
 html_version get_min_version (const e_math_version e) noexcept;
+html_version get_min_version (const e_smil_version e) noexcept;
 html_version get_min_version (const e_jsonld_version e) noexcept;
 bool overlap (const html_version& lhs_from, const html_version& lhs_to, const html_version& rhs_from, const html_version& rhs_to);
 bool is_css_identical (const html_version& lhs, const html_version& rhs);

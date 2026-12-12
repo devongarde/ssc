@@ -1,4 +1,4 @@
--Y 1 -f ../toast/type/atom/atom.conf
+-Y 1 -7 dec25 -f ../toast/type/atom/atom.conf
 
 PASS ../toast/type/atom/brief.atom
 1 xhtml_1_0

@@ -1,0 +1,13 @@
+<smil>
+<head>
+</head>
+<body>
+  <rect ...="">
+    <animate attributeName="width" from="10px" to="100px"
+    begin="0s" dur="10s" />
+    <animate attributeName="height" from="100px" to="10px"
+    begin="0s" dur="10s" />
+  </rect>
+  <animate attributeName="top" to="10" dur="2.5s" />
+</body>
+</smil>

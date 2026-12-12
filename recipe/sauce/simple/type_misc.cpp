@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -114,7 +114,7 @@ e_status set_cookie_value (nitpick& nits, const html_version& v, const ::std::st
     return s_invalid; }
 
 bool set_coords_value (nitpick& nits, const html_version& v, const ::std::string& s, vint_t& val)
-{   vstr_t coords (split_by_charset (s, ","));
+{   vstr_t coords (split_by_comma (s));
     const ::std::size_t csz = coords.size ();
     if (csz < 3)
         nits.pick (nit_bad_coords, es_error, ec_attribute, "COORDS is too short");
@@ -189,7 +189,7 @@ bool set_exportpart_value (nitpick& nits, const html_version& , const vstr_t& s,
 bool set_imgsizes_value (nitpick& nits, const html_version& v, const ::std::string& s)
 {   bool good = true;
     if (compare_complain (nits, v, "any", s)) return true;
-    vstr_t vs (split_by_charset (s, ","));
+    vstr_t vs (split_by_comma (s));
     for (auto sss : vs)
     {   vstr_t srcsz (split_by_space (sss));
         ::std::string& ssz (srcsz.at (srcsz.size () - 1));
@@ -215,7 +215,7 @@ bool set_keychar_value (nitpick& nits, const html_version& v, const ::std::strin
             return false; }
         return true; }
     bool good = true;
-    const vstr_t codes = split_by_charset (val, " ");
+    const vstr_t codes = split_by_space (val);
     for (auto cc : codes)
     {   const vstr_t kcs = split_by_charset (cc, "+");
         const ::std::size_t sz = kcs.size ();
@@ -254,21 +254,22 @@ e_status check_fediverse_account (nitpick& nits, const html_version& , const ::s
         return s_invalid; }
     return s_good; }
 
-bool set_smilclip_value (nitpick& , const html_version& , const ::std::string& )
-{
-    return true; }
-
 bool set_smilendsync_value (nitpick& nits, const html_version& v, const ::std::string& s, ::std::string& ref)
 {   PRESUME (! s.empty (), __FILE__, __LINE__);
     nitpick nuts;
-    if (test_value < t_first_last > (nuts, v, s)) { nits.merge (nuts); return true; }
-    if (s.length () > 4)
-        if (compare_no_case (s.substr (0, 3), "id("))
-        {   const ::std::string::size_type open1 = s.find_first_of ('(');
-            const ::std::string::size_type close1 = s.find_first_of (')');
+    if ((s.length () > 4) && (compare_no_case (s.substr (0, 3), "id(")))
+    {   const ::std::string::size_type open1 = s.find_first_of ('(');
+        const ::std::string::size_type close1 = s.find_first_of (')');
+        if (close1 != ::std::string::npos)
             if (close1 > open1 + 1)
             {   ref = trim_the_lot_off (s.substr (open1+1, close1-open1-1));
                 if (! ref.empty ()) return true; } }
+    if (v.smil_version () > smv_1_0)
+    {   if (test_value < t_aflm > (nuts, v, s)) nits.merge (nuts);
+        else ref = s;
+        return true; }    
+    if (test_value < t_first_last > (nuts, v, s))
+    {   nits.merge (nuts); return true; }
     return false; }
 
 bool set_smilmoment_value (nitpick& nits, const html_version& v, const ::std::string& s, ::std::string& ref)
@@ -319,3 +320,25 @@ e_status set_smilscreensize_value (nitpick& nits, const html_version& , const ::
                     return s_good; }
                 nits.pick (nit_smil, ed_smil_1, "4.4 Test Attributes", es_error, ec_smil, "SMIL screen size must be expressed as two positive integers separated by an 'x' (3)."); } } }
     return s_invalid; }
+
+bool verify_smil_clip_value (nitpick& nits, const html_version& v, const ::std::string& str)
+{   const ::std::string s (trim_the_lot_off (str));
+    if (s.empty ())
+        nits.pick (nit_empty, es_error, ec_type, "an smil clip value should not be empty");
+    else
+    {   const ::std::string::size_type eq = s.find_first_of ('=');
+        if (eq == ::std::string::npos) return verify_smil_1_clock (nits, v, s);
+        const e_smilclipmetric scm = examine_value < t_smilclipmetric > (nits, v, s.substr (0, eq));
+        switch (scm)
+        {   case scm_bad :
+                break;
+            case scm_marker :
+                return test_value < t_url > (nits, v, s.substr (eq+1));
+            default :
+                return verify_smil_1_clock (nits, v, s.substr (eq+1)); } }
+    return false; }
+
+bool check_timeaction_class (nitpick& nits, const ::std::string& c, element* box)
+{   if (box -> get_page ().css ().has_class (c)) return true;
+    nits.pick (nit_unrecognised_class, es_warning, ec_smil, quote (c), " is an unrecognised class");
+    return false; }

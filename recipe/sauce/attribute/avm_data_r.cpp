@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -79,9 +79,16 @@ hav_t havt_rect [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_ref [] =
-{   SMIL_MEDOBJ (elem_ref),
-    SMIL_MEDTOO (elem_ref),
-    SMIL_ATTRIBUTES (elem_ref),
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_ref, a_repeat },
+    SMIL_1_MEDOBJ (elem_ref),
+    SMIL_1_TIMING (elem_ref),
+    SMIL_20_CONTROL (elem_ref),
+    SMIL_20_MEDXTRA (elem_ref),
+    SMIL_1_MEDTOO (elem_ref),
+    SMIL_20_MED (elem_ref),
+    SMIL_20_SUBREGION (elem_ref),
+    SMIL_20_TIMING (elem_ref),
+    SMIL_20_COMMON (elem_ref),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_refcontent [] =
@@ -92,16 +99,32 @@ hav_t havt_refcontent [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_region [] =
-{   { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_background_colour, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_fit, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_height, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_left, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_skip_content, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_title, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_top, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_width, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_z_index, EP_SMIL },
-    SMIL_ATTRIBUTES (elem_region),
+{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_background_colour, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_region, a_backgroundcolour, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_region, a_bottom, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_fit, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_height, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_left, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_region, a_regionname, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_region, a_right, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_region, a_showbackground, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_skip_content, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_region, a_soundlevel, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, elem_region, a_title, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_top, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_width, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_region, a_z_index, EP_SMIL },
+    SMIL_20_COMMON (elem_region),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_regpoint [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_regpoint, a_bottom, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_regpoint, a_left, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_regpoint, a_regalign, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_regpoint, a_regpoint, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_regpoint, a_right, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_regpoint, a_top, EP_SMIL },
+    SMIL_20_COMMON (elem_regpoint),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_reln [] =
@@ -132,12 +155,13 @@ hav_t havt_root [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_root_layout [] =
-{   { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_background_colour, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_height, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_skip_content, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_title, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_width, EP_SMIL },
-    SMIL_ATTRIBUTES (elem_root_layout),
+{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_root_layout, a_background_colour, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_root_layout, a_backgroundcolour, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_root_layout, a_height, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_skip_content, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, elem_root_layout, a_title, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_root_layout, a_width, EP_SMIL },
+    SMIL_20_COMMON (elem_root_layout),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_rp [] =

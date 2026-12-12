@@ -1,0 +1,11 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <ref id="x" end="30s" src="15s.mpg" />
+  <ref id="y" end="10s" src="20s.mpg" />
+  <ref id="z" repeatCount="4" src="5s.mpg" />
+
+</body>
+</smil>

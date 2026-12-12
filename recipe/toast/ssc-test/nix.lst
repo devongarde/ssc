@@ -7,13 +7,6 @@
 ../toast/aria/html/aria.spec
 ../toast/conf/html/conf.spec
 ../toast/conf/xhtml/conf.spec
-../toast/coop/corrupt/corrupt.spec
-../toast/coop/corrupt/corrupt1.spec
-../toast/coop/corrupt/corrupt2.spec
-../toast/coop/corrupt/corrupt512.spec
-../toast/coop/css/css.spec
-../toast/coop/schema-abc/abc.spec
-../toast/coop/oct21/living.spec
 ../toast/csp/1/csp.spec
 ../toast/csp/2/csp.spec
 ../toast/csp/3/csp.spec
@@ -237,6 +230,7 @@
 ../toast/living/apr26/living.spec
 ../toast/living/jul26/living.spec
 ../toast/living/oct26/living.spec
+../toast/living/jan27/living.spec
 ../toast/math/1/math.spec
 ../toast/math/2/math.spec
 ../toast/math/3/math.spec
@@ -351,6 +345,7 @@
 ../toast/other/lists/lists.spec
 ../toast/other/live/live.spec
 ../toast/other/nits/nits.spec
+../toast/other/nosnippet/nosnippet.spec
 ../toast/other/parsing/parsing.spec
 ../toast/other/pattern/pattern.spec
 ../toast/other/permissions/permissions.spec
@@ -412,7 +407,11 @@
 ../toast/shadow/softover/softover.spec
 ../toast/shadow/ssi/ssi.spec
 ../toast/shadow/update/update.spec
+../toast/signing/sign/sign.spec
+../toast/signing/verify/verify.spec
 ../toast/smil/1.0/smil.spec
+../toast/smil/2.0/smil.spec
+../toast/snippet/accept/snippet.spec
 ../toast/snippet/conf/snippet.spec
 ../toast/snippet/kiwi/snippet.spec
 ../toast/stats/CSS/stats.spec
@@ -505,6 +504,14 @@
 ../toast/XHTML/1.1/xhtml11.spec
 ../toast/XHTML/2.0/xhtml2.spec
 ../toast/XHTML/5.0/xhtml5.spec
+../toast/coop/corrupt/corrupt.spec
+../toast/coop/corrupt/corrupt1.spec
+../toast/coop/corrupt/corrupt2.spec
+../toast/coop/corrupt/corrupt512.spec
+../toast/coop/corrupt/corruptaria.spec
+../toast/coop/css/css.spec
+../toast/coop/schema-abc/abc.spec
+../toast/coop/oct21/living.spec
 ../toast/output/bespoke/output.spec
 ../toast/output/html/output.spec
 ../toast/output/out/output.spec

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -364,7 +364,25 @@ html_version context_t::html_ver (const int major, const int minor) noexcept
     return version_; }
 
 context_t& context_t::environment (const e_environment e, const ::std::string& s)
-{   environment_.at (e) = s.substr (0, ARGLEN_MAX);
+{   if ((acceptable_environment_ & (1 << e)) != 0)
+        environment_.at (e) = s.substr (0, ARGLEN_MAX);
+    return *this; }
+
+context_t& context_t::environment_accept (nitpick& nits, const vstr_t& vs)
+{   acceptable_environment_ = 0;
+    env_acc_ = vs;
+    for (auto ss : vs)
+        for (auto s : split_by_comma (ss))
+            if (! s.empty ())
+                if (s == "*") acceptable_environment_ = def_acceptable_environment;
+                else
+                {   nitpick gnats;
+                    const e_environment en = examine_value < t_environment > (gnats, html_default, s);
+                    nits.merge (gnats);
+                    if (gnats.worst () > es_error)
+                        acceptable_environment_ |= 1 << en; }
+    if ((acceptable_environment_ & (1 << env_query_string)) == 0)
+        nits.pick (nit_bad_parameter, es_error, ec_init, "environment.accept excludes QUERY_STRING, which is a bit silly given it contains the snippet to check. Am not going to presume it for fear of additional bizarritudes.");
     return *this; }
 
 bool context_t::rdfa () const noexcept
@@ -766,9 +784,9 @@ void context_t::check_for_update (nitpick& nits) // should be run in a separate 
         url u2 (nuts, html_current, UPDATE_URL_2);
 #endif // UPDATE_URL_2
         update_info_.clear ();
-        if (! fetch_page (nuts, u, true, content))
+        if (! fetch_page (nuts, u, content))
 #ifdef UPDATE_URL_2
-            if (! fetch_page (nuts, u2, true, content))
+            if (! fetch_page (nuts, u2, content))
 #endif // UPDATE_URL_2
             {   mac (nm_update_info, "");
                 return; }

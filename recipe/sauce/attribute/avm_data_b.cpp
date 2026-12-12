@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -140,6 +140,7 @@ hav_t havt_body [] =
     { { HTML_3_2, HV_DEPRECATED4 }, { XHTML_2_0 }, elem_body, a_vlink },
     HTML23_CLID_ATTRIBUTES (elem_body),
     STANDARD_HTMLS_4_5_ATTRIBUTES (elem_body),
+    SMIL_20_COMMON (elem_body),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_box [] =
@@ -164,6 +165,18 @@ hav_t havt_br [] =
     HTML4_STANDARD_SCRIPT_ATTRIBUTES (elem_br, HTML_2005, 0),
     HTML4_STANDARD_LANG_ATTRIBUTES (elem_br, HTML_2005, 0),
     EXTRA_HTML5_ATTRIBUTES (elem_br),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_brush [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_brush, a_colour },
+    SMIL_1_MEDOBJ (elem_brush),
+    SMIL_1_TIMING (elem_brush),
+    SMIL_20_CONTROL (elem_brush),
+    SMIL_20_MEDXTRA (elem_brush),
+    SMIL_1_MEDTOO (elem_brush),
+    SMIL_20_MED (elem_brush),
+    SMIL_20_SUBREGION (elem_brush),
+    SMIL_20_COMMON (elem_brush),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_bt [] =

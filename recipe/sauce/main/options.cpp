@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -35,9 +35,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "spell/spell.h"
 #include "webpage/required.h"
 
-#define GOTCHA  "WARNING: The examination of RDFa and ontologies (but for schema.org &\n" \
-                "the living standard) is experimental, and even less trustworthy than\n" \
-                PROG " per se."
+#define GOTCHA  "WARNING: " PROG " was written by a chap without a hound: be wary."
 #define ARGSEP ","
 
 ::boost::program_options::options_description
@@ -67,25 +65,25 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 
     static sstr_t o;
     if (o.empty ())
-    {   o.insert (ENV_CONFIG);
+    {   o.insert (AUTH_TYPE);
+        o.insert (CONTENT_LENGTH);
+        o.insert (CONTENT_TYPE);
+        o.insert (ENV_CONFIG);
         o.insert (ENV_ARGS);
-        o.insert (SERVER_SOFTWARE);
-        o.insert (SERVER_NAME);
         o.insert (GATEWAY_INTERFACE);
-        o.insert (SERVER_PROTOCOL);
-        o.insert (SERVER_PORT);
-        o.insert (REQUEST_METHOD);
         o.insert (HTTP_ACCEPT);
         o.insert (PATH_INFO);
         o.insert (PATH_TRANSLATED);
-        o.insert (SCRIPT_NAME);
         o.insert (QUERY_STRING);
-        o.insert (REMOTE_HOST);
+        o.insert (REQUEST_METHOD);
         o.insert (REMOTE_ADDR);
+        o.insert (REMOTE_HOST);
         o.insert (REMOTE_USER);
-        o.insert (AUTH_TYPE);
-        o.insert (CONTENT_TYPE);
-        o.insert (CONTENT_LENGTH); }
+        o.insert (SCRIPT_NAME);
+        o.insert (SERVER_NAME);
+        o.insert (SERVER_PORT);
+        o.insert (SERVER_PROTOCOL);
+        o.insert (SERVER_SOFTWARE); }
     if (o.find (env) != o.cend ()) return env;
     return ::std::string (); }
 
@@ -148,6 +146,9 @@ options::options (const context_t& c)
 #define INSERT_UNSIGNED(SECT,VAR,FN) \
     if (def.FN () != c.FN ()) insert < unsigned > (SECT VAR, c.FN ());
 
+    INSERT_BOOL (ENVIRONMENT, PROCESS, environment_process);
+    INSERT_VSTR (ENVIRONMENT, ACCEPT, environment_accept);
+
     if (! c.environment (env_query_string).empty ())
     {   insert < ::std::string > (ENVIRONMENT QUERY_STRING, c.environment (env_query_string));
         INSERT_ENV (AUTH_TYPE, env_auth_type);
@@ -192,6 +193,7 @@ options::options (const context_t& c)
             insert < int > (css + type_master < t_css_module > :: name (m), c.css_module (m)); }
 
     INSERT_BOOL (GENERAL, ADS, adstxt);
+    INSERT_SSTR (GENERAL, CERT_AUTH, extra_ca);
     INSERT_BOOL (GENERAL, CGI, cgi);
     INSERT_BOOL (GENERAL, CLASS, unknown_class);
     INSERT_BOOL (GENERAL, CLASSIC, classic);
@@ -461,6 +463,7 @@ options::options (const context_t& c)
     INSERT_VALID (COLOR, t_fixedcolour, e_fixedcolour);
     INSERT_VALID (COLOUR, t_fixedcolour, e_fixedcolour);
     INSERT_VALID (COUNTRY, t_country, e_country);
+    INSERT_VALID (CPU, t_cpu, e_cpu);
     INSERT_VALID (CURRENCY, t_currency, e_currency);
     INSERT_VALID (DINGBATARG, t_dingbat, e_dingbat);
     INSERT_VALID (EXTENSION, t_format, e_format);
@@ -468,9 +471,10 @@ options::options (const context_t& c)
     INSERT_VALID (FV, t_css_font_variation, e_css_font_variation);
     INSERT_VALID (HTTPEQUIV, t_httpequiv, e_httpequiv);
     INSERT_VALID (LANG, t_lang, e_lang);
-    INSERT_VALID (REL, t_rel, e_rel);
     INSERT_VALID (METANAME, t_metaname, e_metaname);
     INSERT_VALID (MIMETYPE, t_mime, e_mimetype);
+    INSERT_VALID (OPTOS, t_operatingsystem, e_operatingsystem);
+    INSERT_VALID (REL, t_rel, e_rel);
     INSERT_VALID (SGML, t_sgml, e_sgml); 
 
     INSERT_VALID2 (accrual_method, t_accrual_method, e_accrual_method);
@@ -720,8 +724,9 @@ bool options::is_be (const char* yo)
 void options::yea_nay (context_t& con, context_t& (context_t::*fn) (const bool ), nitpick& nits, const char* yea, const char* nay)
 {   VERIFY_NOT_NULL (fn, __FILE__, __LINE__);
     try
-    {   const bool on = var_ [yea].as <bool> ();
-        const bool off = var_ [nay].as <bool> ();
+    {   
+        const bool on = (var_.count (yea) != 0) ? var_ [yea].as <bool> () : false;
+        const bool off = (var_.count (nay) != 0) ? var_ [nay].as <bool> () : false;
         if (off)
         {   if (on) nits.pick (nit_yea_nay, es_info, ec_init, "when both ", nay, " and ", yea, " are used, ", nay, " applies");
             (con.*fn) (false); }
@@ -767,44 +772,47 @@ void options::init (context_t& c)
         (VERSION ARGSEP VERSION_SW_, ::boost::program_options::bool_switch (), "Display version and copyright gen, then exit.")
         ;
     cgi_.add_options ()
-        (ENVIRONMENT SERVER_SOFTWARE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_SOFTWARE ".")
-        (ENVIRONMENT SERVER_NAME, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_NAME ".")
-        (ENVIRONMENT GATEWAY_INTERFACE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " GATEWAY_INTERFACE ".")
-        (ENVIRONMENT SERVER_PROTOCOL, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_PROTOCOL ".")
-        (ENVIRONMENT SERVER_PORT, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_PORT ".")
-        (ENVIRONMENT REQUEST_METHOD, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REQUEST_METHOD ".")
-        (ENVIRONMENT HTTP_ACCEPT, ::boost::program_options::value < ::std::string > (), "CGI environment variable " HTTP_ACCEPT ".")
-        (ENVIRONMENT PATH_INFO, ::boost::program_options::value < ::std::string > (), "CGI environment variable " PATH_INFO ".")
-        (ENVIRONMENT PATH_TRANSLATED, ::boost::program_options::value < ::std::string > (), "CGI environment variable " PATH_TRANSLATED ".")
-        (ENVIRONMENT SCRIPT_NAME, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SCRIPT_NAME ".")
-        (ENVIRONMENT QUERY_STRING, ::boost::program_options::value < ::std::string > (), "CGI environment variable " QUERY_STRING ".")
-        (ENVIRONMENT REMOTE_HOST, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_HOST ".")
-        (ENVIRONMENT REMOTE_ADDR, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_ADDR ".")
-        (ENVIRONMENT REMOTE_USER, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_USER ".")
-        (ENVIRONMENT AUTH_TYPE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " AUTH_TYPE ".")
-        (ENVIRONMENT CONTENT_TYPE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " CONTENT_TYPE ".")
-        (ENVIRONMENT CONTENT_LENGTH, ::boost::program_options::value < ::std::string > (), "CGI environment variable " CONTENT_LENGTH ".")
+        (ENVIRONMENT ACCEPT, ::boost::program_options::value < vstr_t > () -> composing (), "Process these known (comma separated) environment variables, or * for all (default: *). May be repeated.")
+        (ENVIRONMENT AUTH_TYPE, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " AUTH_TYPE ".")
+        (ENVIRONMENT CONTENT_TYPE, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " CONTENT_TYPE ".")
+        (ENVIRONMENT CONTENT_LENGTH, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " CONTENT_LENGTH ".")
+        (ENVIRONMENT GATEWAY_INTERFACE, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " GATEWAY_INTERFACE ".")
+        (ENVIRONMENT HTTP_ACCEPT, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " HTTP_ACCEPT ".")
+        (ENVIRONMENT PATH_INFO, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " PATH_INFO ".")
+        (ENVIRONMENT PATH_TRANSLATED, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " PATH_TRANSLATED ".")
+        (ENVIRONMENT PROCESS ARGSEP ENVIR_SW_, ::boost::program_options::bool_switch (), "Process environment variables.")
+        (ENVIRONMENT DONT PROCESS, ::boost::program_options::bool_switch (), "Do not process environment variables (default).")
+        (ENVIRONMENT REMOTE_ADDR, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " REMOTE_ADDR ".")
+        (ENVIRONMENT REMOTE_HOST, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " REMOTE_HOST ".")
+        (ENVIRONMENT REMOTE_USER, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " REMOTE_USER ".")
+        (ENVIRONMENT REQUEST_METHOD, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " REQUEST_METHOD ".")
+        (ENVIRONMENT QUERY_STRING, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " QUERY_STRING ".")
+        (ENVIRONMENT SCRIPT_NAME, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " SCRIPT_NAME ".")
+        (ENVIRONMENT SERVER_SOFTWARE, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " SERVER_SOFTWARE ".")
+        (ENVIRONMENT SERVER_NAME, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " SERVER_NAME ".")
+        (ENVIRONMENT SERVER_PROTOCOL, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " SERVER_PROTOCOL ".")
+        (ENVIRONMENT SERVER_PORT, ::boost::program_options::value < ::std::string > (), "Set CGI environment variable " SERVER_PORT ".")
         ;
     environ_.add_options ()
-        (SERVER_SOFTWARE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_SOFTWARE ".")
-        (SERVER_NAME, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_NAME ".")
+        (AUTH_TYPE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " AUTH_TYPE ".")
+        (CONTENT_LENGTH, ::boost::program_options::value < ::std::string > (), "CGI environment variable " CONTENT_LENGTH ".")
+        (CONTENT_TYPE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " CONTENT_TYPE ".")
+        (ENV_ARGS, ::boost::program_options::value < ::std::string > (), "alternative command line parameters.")
+        (ENV_CONFIG, ::boost::program_options::value < ::std::string > (), "load configuration from this file.")
         (GATEWAY_INTERFACE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " GATEWAY_INTERFACE ".")
-        (SERVER_PROTOCOL, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_PROTOCOL ".")
-        (SERVER_PORT, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_PORT ".")
-        (REQUEST_METHOD, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REQUEST_METHOD ".")
         (HTTP_ACCEPT, ::boost::program_options::value < ::std::string > (), "CGI environment variable " HTTP_ACCEPT ".")
         (PATH_INFO, ::boost::program_options::value < ::std::string > (), "CGI environment variable " PATH_INFO ".")
         (PATH_TRANSLATED, ::boost::program_options::value < ::std::string > (), "CGI environment variable " PATH_TRANSLATED ".")
-        (SCRIPT_NAME, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SCRIPT_NAME ".")
         (QUERY_STRING, ::boost::program_options::value < ::std::string > (), "CGI environment variable " QUERY_STRING ".")
-        (REMOTE_HOST, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_HOST ".")
         (REMOTE_ADDR, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_ADDR ".")
+        (REMOTE_HOST, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_HOST ".")
         (REMOTE_USER, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REMOTE_USER ".")
-        (AUTH_TYPE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " AUTH_TYPE ".")
-        (CONTENT_TYPE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " CONTENT_TYPE ".")
-        (CONTENT_LENGTH, ::boost::program_options::value < ::std::string > (), "CGI environment variable " CONTENT_LENGTH ".")
-        (ENV_CONFIG, ::boost::program_options::value < ::std::string > (), "load configuration from this file.")
-        (ENV_ARGS, ::boost::program_options::value < ::std::string > (), "alternative command line parameters.")
+        (REQUEST_METHOD, ::boost::program_options::value < ::std::string > (), "CGI environment variable " REQUEST_METHOD ".")
+        (SCRIPT_NAME, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SCRIPT_NAME ".")
+        (SERVER_NAME, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_NAME ".")
+        (SERVER_PORT, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_PORT ".")
+        (SERVER_PROTOCOL, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_PROTOCOL ".")
+        (SERVER_SOFTWARE, ::boost::program_options::value < ::std::string > (), "CGI environment variable " SERVER_SOFTWARE ".")
         ;
     hidden_.add_options ()
         (DONT ASK ARGSEP DONTASK_SW_, ::boost::program_options::bool_switch (), "Stop asking for parameters")
@@ -822,7 +830,7 @@ void options::init (context_t& c)
         (GENERAL VERBOSE, ::boost::program_options::value < ::std::string > (), "Use --" NITS VERBOSE)
         (GENERAL YGGDRISIL, ::boost::program_options::bool_switch (), "Sniff yggdrisil.")
 
-        (HTML ANALYSIS ARGSEP ANAL_SW_, ::boost::program_options::value < ::std::string > (), "Style of nitpick analysis: one of default, original, aug25, or dec25 (intended for testing).")
+        (HTML ANALYSIS ARGSEP ANAL_SW_, ::boost::program_options::value < ::std::string > (), "Style of nitpick analysis: one of default, original, aug25, dec25, or nov26 (intended for testing).")
         (HTML SLOVEN, ::boost::program_options::bool_switch (), "Do not nitpick slovenly HTML such as missing closures, slovenly typography, etc..")
         (HTML DONT SLOVEN, ::boost::program_options::bool_switch (), "Nitpick slovenly HTML such as missing closures, slovenly typography, etc..")
         (HTML WX_SNIPPET, ::boost::program_options::value < ::std::string > (), "Snippet seen in wx intro dialogue.")
@@ -881,6 +889,7 @@ void options::init (context_t& c)
     primary_.add_options ()
         (GENERAL ADS, ::boost::program_options::bool_switch (), "Verify .well-known/ads.txt.")
         (GENERAL DONT ADS, ::boost::program_options::bool_switch (), "Do not verify ads.txt.")
+        (GENERAL CERT_AUTH, ::boost::program_options::value < vstr_t > () -> composing (), "This is a root certificate, in .crt or .pem format, for TLS verification; may be repeated.")
         (GENERAL CGI ARGSEP CGI_SW_, ::boost::program_options::bool_switch (), "Process HTML snippets (for OpenBSD's httpd <FORM METHOD=GET ...>; disables most features).")
         (GENERAL DONT CGI, ::boost::program_options::bool_switch (), "Process a local static website.")
         (GENERAL CLASS, ::boost::program_options::bool_switch (), "Report unrecognised classes (requires CSS).")
@@ -889,13 +898,14 @@ void options::init (context_t& c)
         (GENERAL DONT CLASSIC, ::boost::program_options::bool_switch (), "Do not report all classes used.")
         (GENERAL COMMS, ::boost::program_options::bool_switch (), "Do not block network communications.")
         (GENERAL DONT COMMS, ::boost::program_options::bool_switch (), "Block network communications.")
-        (GENERAL DATAPATH ARGSEP DTPTH_SW_, ::boost::program_options::value < ::std::string > () -> default_value (def_path), "Root directory for most " PROG " files.")
+        (GENERAL DATAPATH ARGSEP DTPTH_SW_, ::boost::program_options::value < ::std::string > () -> default_value (def_path), 
+            "Root directory for most " PROG " files.")
 #ifndef NO_FRED
         (GENERAL DEFTHRD ARGSEP DFTHRD_SW_, ::boost::program_options::value < int > (), "If no setting specifies the thread count, set it to this.")
 #endif // NO_FRED
         (GENERAL EDE, ::boost::program_options::bool_switch (), "Ignore certain platform specific files.")
         (GENERAL DONT EDE, ::boost::program_options::bool_switch (), "Do not ignore certain platform specific files.")
-        (GENERAL EXCLUDE, ::boost::program_options::value < vstr_t > () -> composing (), "Ignore files that end with this string; may be repeated.")
+        (GENERAL EXCLUDE, ::boost::program_options::value < vstr_t > () -> composing (), "Ignore files containing this string; may be repeated.")
         (GENERAL FICHIER ARGSEP PERSIST_SW_, ::boost::program_options::value < ::std::string > () -> default_value (def_persisted), "File for persistent data (note --" GENERAL DATAPATH ").")
         (GENERAL INFO, ::boost::program_options::bool_switch (), "Report " PROG " launch context at startup.")
         (GENERAL LINE_LENGTH, ::boost::program_options::value < long > () -> default_value (DEFAULT_LINE_LENGTH), "Maximum line length for output (default 72).")
@@ -903,7 +913,7 @@ void options::init (context_t& c)
         (GENERAL MACROEND, ::boost::program_options::value < ::std::string > () -> default_value (def_macroend), "End of template macro (by default, the '}}' in '{{macro}}').")
         (GENERAL MAXFILESIZE, ::boost::program_options::value < int > (), "Maximum file size to read, in megabytes (zero for no limit).")
         (GENERAL OUTPUT_ ARGSEP OUTPUT_SW_, ::boost::program_options::value < ::std::string > (), "Output file (default to the console).")
-        (GENERAL PROGRESS ARGSEP PRGRSS_SW_, ::boost::program_options::bool_switch (), "Report progress")
+        (GENERAL PROGRESS ARGSEP PRGRSS_SW_, ::boost::program_options::bool_switch (), "Report progress steps. This may interleave with formatted output.")
         (GENERAL DONT PROGRESS, ::boost::program_options::bool_switch (), "Don't be quite so noisy.")
         (GENERAL RDFA, ::boost::program_options::bool_switch (), "Check RDFa attributes.")
         (GENERAL DONT RDFA, ::boost::program_options::bool_switch (), "Do not check RDFa attributes.")
@@ -939,10 +949,10 @@ void options::init (context_t& c)
         (CSS ADJUST, ::boost::program_options::value < int > (), "CSS Colour Adjust level (0 or 3).")
         (CSS ADVLAY, ::boost::program_options::value < int > (), "CSS Advanced Layout level (0 or 3).")
         (CSS ANCHOR, ::boost::program_options::value < int > (), "CSS Scroll Anchoring level (0 or 3).")
-        (CSS ANCHOR_POS, ::boost::program_options::value < int > (), "CSS Anchoring Positioning level (0 or 3).")
-        (CSS ANIMATION, ::boost::program_options::value < int > (), "CSS Animation level (0 or 3).")
+        (CSS ANCHOR_POS, ::boost::program_options::value < int > (), "CSS Anchoring Positioning level (0, 3 or 4).")
+        (CSS ANIMATION, ::boost::program_options::value < int > (), "CSS Animation level (0, 3 or 4).")
         (CSS BACKGROUND, ::boost::program_options::value < int > (), "CSS Background (and Borders) level (0, 3 or 4).")
-        (CSS BORDER, ::boost::program_options::value < int > (), "CSS Borders and Boxes level (0 or 4).")
+        (CSS BORDER, ::boost::program_options::value < int > (), "CSS Borders and Boxes level (0, 3 or 4).")
         (CSS BOX_ALIGN, ::boost::program_options::value < int > (), "CSS Box Alignment level (0 or 3).")
         (CSS BOX_MODEL, ::boost::program_options::value < int > (), "CSS Box Model level (0, 3 or 4).")
         (CSS BOX_SIZING, ::boost::program_options::value < int > (), "CSS Box Sizing level (0, 3 or 4).")
@@ -1014,10 +1024,10 @@ void options::init (context_t& c)
         (CSS SDA, ::boost::program_options::value < int > (), "CSS Scroll Driven Animations level (0 or 3).")
         (CSS SELECTOR, ::boost::program_options::value < int > (), "CSS Selector level (0, 3, 4, or 5).")
         (CSS SHADER, ::boost::program_options::value < int > (), "CSS Shader level (0 or 3).")
+        (CSS SP, ::boost::program_options::value < int > (), "CSS Shadow Parts level (0, 3, or 4).")
         (CSS SHAPE, ::boost::program_options::value < int > (), "CSS Shapes level (0, 3, or 4).")
         (CSS SNAP, ::boost::program_options::value < int > (), "CSS Scroll Snap level (0 or 3).")
         (CSS SNAP_POINTS, ::boost::program_options::value < int > (), "CSS Scroll Snap Points level (0 or 3).")
-        (CSS SP, ::boost::program_options::value < int > (), "CSS Shadow Parts level (0, 3, or 4).")
         (CSS SPATIAL, ::boost::program_options::value < int > (), "CSS Spatial Navigation level (0 or 3).")
         (CSS SPEECH, ::boost::program_options::value < int > (), "CSS Speech level (0 or 3).")
         (CSS STYLE, ::boost::program_options::value < int > (), "CSS Style level (0 or 3).")
@@ -1040,9 +1050,10 @@ void options::init (context_t& c)
             "solid snapshot modules by year (07, 10, 15, 17, 18, 20 to 26); "
             "solid and + snapshot modules by year (15+, 17+, 18+, 20+ to 26+); "
             "all snapshot modules by year (15++, 17++, 18++, 20++ to 26++,); "
-            "hairy snapshot modules by year (24+++ to 26+++); "
-            "HTML5 Living Standard requirements (HTML5): "
-            "default appropriate for HTML version.")
+            "hairy snapshot modules by year (24+++, 25+++, 26+++); "
+            "HTML5 Living Standard requirements: "
+            "default appropriate for HTML version; "
+            "HTML5 with year (HTML5/24, HTML5/25, HTML5/26).")
         (CSS VIEW, ::boost::program_options::value < int > (), "CSS View Transitions level (0 or 3).")
         (CSS VIEWPORT, ::boost::program_options::value < int > (), "CSS Viewport level (0 or 3).")
         (CSS WC, ::boost::program_options::value < int > (), "CSS Will Change level (0 or 3).")
@@ -1050,8 +1061,8 @@ void options::init (context_t& c)
 
         (HTML ARIA, ::boost::program_options::bool_switch (), "Report ARIA issues.")
         (HTML DONT ARIA, ::boost::program_options::bool_switch (), "Ignore ARIA issues.")
-        (HTML CHROME, ::boost::program_options::bool_switch (), "Ignore certain naughtitudes accepted by versions of Chrome.")
-        (HTML DONT CHROME, ::boost::program_options::bool_switch (), "Mention certain naughtitudes accepted by versions of Chrome.")
+        (HTML CHROME, ::boost::program_options::bool_switch (), "Ignore certain naughtitudes accepted by versions of Chrome and its derivatives.")
+        (HTML DONT CHROME, ::boost::program_options::bool_switch (), "Mention certain naughtitudes accepted by versions of Chrome and its derivatives.")
         (HTML CUSTOM, ::boost::program_options::value < vstr_t > () -> composing (), "Define a custom element for checking the 'is' attribute; may be repeated.")
         (HTML EFFICIENT, ::boost::program_options::bool_switch (), "Warn about valid but inefficient HTML.")
         (HTML DONT EFFICIENT, ::boost::program_options::bool_switch (), "Do not warn about inefficient HTML")
@@ -1087,9 +1098,9 @@ void options::init (context_t& c)
         (HTML DONT TAGS, ::boost::program_options::bool_switch (), "Presume HTML with no DOCTYPE is HTML 1.0.")
         (HTML TITLE ARGSEP TITLE_SW_, ::boost::program_options::value < int > () -> default_value (def_htmltitle), "Maximum advisable length of <TITLE> text.")
         (HTML VERSION ARGSEP HTMLVER_SW_, ::boost::program_options::value < ::std::string > (),
-            "Set the specific version of HTML with DOCTYPE (default '2022/7/1'). "
+            "Set the specific version of HTML with DOCTYPE (default '" HTML_DEFAULT "'). "
             "For a W3 standard, give its version (e.g. '5.2'). "
-            "For a WhatWG living standard, give its date (e.g. '2015/7/1'). "
+            "For a WhatWG living standard, give its date (e.g. '" HTML_DEFAULT "'). "
             "For XHTML, use XHTML plus version, e.g. 'XHTML 1.0'. "
             "For HTML+, use '+'. For HTML tags, use 'tags'.")
         (HTML WXARG, ::boost::program_options::bool_switch (), "Warn about HTML tags and attributes unsupported by wxWidgets' HTML engine.")
@@ -1114,9 +1125,9 @@ void options::init (context_t& c)
         (LINKS IGNORED, ::boost::program_options::value < vstr_t > () -> composing (), "When checking external links, ignore this domain; may be repeated.")
         (LINKS LOCAL, ::boost::program_options::bool_switch (), "Issue warning if link to local domain, such as ???.internal or ???.lan, found.")
         (LINKS DONT LOCAL, ::boost::program_options::bool_switch (), "Don't mention links to local domains.")
-        (LINKS PRETEND, ::boost::program_options::value < vstr_t > () -> composing (), "Pretend files that end with this string exist; may be repeated.")
         (LINKS ONCE ARGSEP ONCE_SW_, ::boost::program_options::bool_switch (), "Report each broken external link once (sets --" LINKS EXTERNAL ").")
         (LINKS DONT ONCE, ::boost::program_options::bool_switch (), "Report broken links whenever they are found.")
+        (LINKS PRETEND, ::boost::program_options::value < vstr_t > () -> composing (), "Pretend files that end with this string exist; may be repeated.")
         (LINKS REPORT, ::boost::program_options::value < vstr_t > () -> composing (), "Report links to this domain and its descendants; may be repeated.")
         (LINKS REQUIRED, ::boost::program_options::value < vstr_t > () -> composing (), "Set required link to URL,lang,page-type,element,from,to,desc (see docs for details). May be repeated.")
         (LINKS REVOKE ARGSEP REVOKE_SW_, ::boost::program_options::bool_switch (), "Do not check whether https certificates have been revoked (sets --" LINKS EXTERNAL ").")
@@ -1141,8 +1152,8 @@ void options::init (context_t& c)
         (NITS COMMENT, ::boost::program_options::value < vstr_t > () -> composing (), "Redefine nit as a comment; may be repeated.")
         (NITS DBG, ::boost::program_options::value < vstr_t > () -> composing (), "Redefine nit as a debug message; may be repeated.")
         (NITS WHOOPS, ::boost::program_options::value < vstr_t > () -> composing (), "Redefine nit as an error; may be repeated.")
-        (NITS ERROREXIT ARGSEP ERREXT_SW_, ::boost::program_options::value < ::std::string > () -> composing (), "Exit with an error if nits of this severity or worse are generated. Values: '"
-            CATASTROPHE "', '" WHOOPS "' (default), '" WARNING "', '" INFO  "', or '" COMMENT  "'.")
+        (NITS ERROREXIT ARGSEP ERREXT_SW_, ::boost::program_options::value < ::std::string > () -> composing (), "Exit with an error code if a nit of this severity or worse is generated. Values: '"
+            CATASTROPHE "', '" ABHORRENT "', '" WHOOPS "' (default), '" WARNING "', '" INFO  "', or '" COMMENT  "'.")
         (NITS EXPAND, ::boost::program_options::bool_switch (), "Expand content of some nits.")
         (NITS DONT EXPAND, ::boost::program_options::bool_switch (), "Keep nit text curt.")
         (NITS EXTRA, ::boost::program_options::bool_switch (), "Report additional nits.")
@@ -1157,7 +1168,7 @@ void options::init (context_t& c)
         (NITS UNIQUE ARGSEP UNIQUE_SW_, ::boost::program_options::bool_switch (), "Do not report repeated nits, even if they give more information.")
         (NITS DONT UNIQUE, ::boost::program_options::bool_switch (), "Report repeated nits.")
         (NITS VERBOSE ARGSEP VERBOSE_SW_, ::boost::program_options::value < ::std::string > (), "Output these nits and worse. Values: '"
-            CATASTROPHE "', '" WHOOPS "', '" WARNING "' (default), '" INFO  "', '" COMMENT  "', or 0 for silence.")
+            CATASTROPHE "', '" ABHORRENT "', '" WHOOPS "', '" WARNING "' (default), '" INFO  "', '" COMMENT  "', or 0 for silence.")
         (NITS WARNING, ::boost::program_options::value < vstr_t > () -> composing (), "Redefine specified nit as a warning; may be repeated.")
         (NITS WATCH, ::boost::program_options::bool_switch (), "Output debug nits (for automation).")
         (NITS DONT WATCH, ::boost::program_options::bool_switch (), "Do not output debug nits.")
@@ -1173,7 +1184,7 @@ void options::init (context_t& c)
 
         (OUTPUT APATH, ::boost::program_options::bool_switch (), "Output local filesystem path of files scanned.")
         (OUTPUT ACCOUNT, ::boost::program_options::value < ::std::string > (), "the account name using " PROG " (by default, obtained from the OS)")
-        (OUTPUT BACK, ::boost::program_options::value < ::std::string > (), "Add this link as back when reporting on snippet result.")
+        (OUTPUT BACK, ::boost::program_options::value < ::std::string > (), "Add this link as the back link when reporting on snippet result.")
         (OUTPUT DESCRIPTION, ::boost::program_options::value < vstr_t > () -> composing (), "Output this contextual description (may be repeated)")
         (OUTPUT FORMAT, ::boost::program_options::value < ::std::string > (), "Produce output in this format: \"html\", \"stylesheet\", \"text\" (default), \"xhtml\", or a filename (see docs for layout).")
         (OUTPUT HOME, ::boost::program_options::value < ::std::string > (), "Add this link as home when reporting on snippet result.")
@@ -1191,8 +1202,10 @@ void options::init (context_t& c)
 #endif // SIGNING
         (OUTPUT STYLESHEET, ::boost::program_options::value < ::std::string > (), "when reporting snippets using stylesheet format, use this stylesheet")
         (OUTPUT USERNAME, ::boost::program_options::value < ::std::string > (), "the operator of " PROG " (by default, obtained from the OS)")
+#ifdef SIGNING
         (OUTPUT VERIFY, ::boost::program_options::bool_switch (), "Verify signed output (requires --" OUTPUT PUBLIC " and --" OUTPUT SIGNATURE ")")
         (OUTPUT DONT VERIFY, ::boost::program_options::bool_switch (), "Do not verify signed output (verification cannot be blocked when signing)")
+#endif // SIGNING
 
         (RSL EXTENSION, ::boost::program_options::value < vstr_t > () -> composing (), "Extension for RSL files (default rsl); may be repeated.")
         (RSL VERIFY, ::boost::program_options::bool_switch (), "Validate RSL files")
@@ -1204,15 +1217,16 @@ void options::init (context_t& c)
         (RSS VERSION, ::boost::program_options::value < ::std::string > (), "Presume this version of RSS (default 2.0).")
 
         (SHADOW CHANGED, ::boost::program_options::bool_switch (),
+                            "Only "
 #ifndef NOLYNX
                             "link/"
 #endif // NOLYNX
-                            "Only copy shadow files when the target doesn't exist, or is older than the original.")
+                            "copy shadow files when the target doesn't exist, or is older than the source.")
         (SHADOW DONT CHANGED, ::boost::program_options::bool_switch (), "Overwrite "
 #ifndef NOLYNX
-                            "link/"
+                            "linked/"
 #endif // NOLYNX
-                            "Copy shadow files whether or not the target is younger than the original.")
+                            "copied shadow files whether or not the target is younger than the source.")
         (SHADOW COMMENT, ::boost::program_options::bool_switch (), "Do NOT remove comments from shadow pages.")
         (SHADOW DONT COMMENT, ::boost::program_options::bool_switch (), "Remove comments from shadow pages.")
         (SHADOW COPY, ::boost::program_options::value < ::std::string > (),  "Copy site: 'no' (default), "
@@ -1240,10 +1254,10 @@ void options::init (context_t& c)
         (SHADOW DONT UPDATE, ::boost::program_options::bool_switch (), "Examine all pages.")
         (SHADOW VIRTUAL, ::boost::program_options::value < vstr_t > () -> composing (), "Shadow virtual directory, syntax virtual=shadow; must correspond to --" WEBSITE VIRTUAL "; may be repeated.")
 
+        (WEBSITE SITE ARGSEP SITE_SW_, ::boost::program_options::value < vstr_t > () -> composing (), "Domain name(s) for local site (default none); may be repeated.")
         (WEBSITE EXTENSION ARGSEP EXT_SW_, ::boost::program_options::value < vstr_t > () -> composing (), "Check files with this extension (default html); may be repeated.")
         (WEBSITE INDEX ARGSEP INDEX_SW_, ::boost::program_options::value < ::std::string > (), "Index file in directories (default: none).")
         (WEBSITE ROOT ARGSEP ROOT_SW_, ::boost::program_options::value < ::std::string > (), "Website root directory (default: current directory).")
-        (WEBSITE SITE ARGSEP SITE_SW_, ::boost::program_options::value < vstr_t > () -> composing (), "Domain name(s) for local site (default none); may be repeated.")
         (WEBSITE VIRTUAL ARGSEP VIRTUAL_SW_, ::boost::program_options::value < vstr_t > () -> composing (), "Define virtual directory, arg syntax virtual=physical; may be repeated.")
 
         (SMIL EXTENSION, ::boost::program_options::value < vstr_t > () -> composing (), "Extension for SMIL files (default smil); may be repeated.")
@@ -1268,7 +1282,7 @@ void options::init (context_t& c)
         (SSI DOCARGS, ::boost::program_options::value < ::std::string > () -> composing (), "Set the SSI DOCUMENT_ARGS variable to this value.")
         (SSI ECHOMSG, ::boost::program_options::value < ::std::string > () -> composing (), "Set the initial SSI default echo message (by default, " DEFAULT_ECHOMSG ").")
         (SSI ERRMSG, ::boost::program_options::value < ::std::string > () -> composing (), "Set the initial SSI default error message (by default, " DEFAULT_ERRMSG ").")
-        (SSI EXECRUN, ::boost::program_options::bool_switch (), "Obey SSI <!--#exec ..> elements. Warning: this is dangerous when processing untrusted sources.")
+        (SSI EXECRUN, ::boost::program_options::bool_switch (), "Obey SSI <!--#exec ..> elements. Do not use unless you're mad; this is especially dangerous when processing untrusted sources.")
         (SSI DONT EXECRUN, ::boost::program_options::bool_switch (), "Ignore SSI <!--#exec ..> elements. This is the default behaviour.")
         (SSI EXECTEXT, ::boost::program_options::value < ::std::string > () -> composing (), "When SSI <!--#exec ..> elements are being ignored, and one is found, return this string.")
         (SSI LASTMOD, ::boost::program_options::value < ::std::string > () -> composing (), "The SSI last modification time environment variable should return this value.")
@@ -1306,8 +1320,6 @@ void options::init (context_t& c)
         (STATS DONT CUSTSEL, ::boost::program_options::bool_switch (), "Do not output custom selector report.")
         (STATS DFN, ::boost::program_options::bool_switch (), "Output dfn report.")
         (STATS DONT DFN, ::boost::program_options::bool_switch (), "Do not output dfn report.")
-        (STATS DTDD, ::boost::program_options::bool_switch (), "Output dtdd report.")
-        (STATS DONT DTDD, ::boost::program_options::bool_switch (), "Do not output dtdd report.")
         (STATS ELEMENT, ::boost::program_options::bool_switch (), "Output element report.")
         (STATS DONT ELEMENT, ::boost::program_options::bool_switch (), "Do not output element report.")
         (STATS WHOOPS, ::boost::program_options::bool_switch (), "Output counts of errors, warnings, etc..")
@@ -1335,6 +1347,8 @@ void options::init (context_t& c)
         (STATS DONT LAYER, ::boost::program_options::bool_switch (), "Do not output layer report.")
         (STATS META, ::boost::program_options::bool_switch (), "Output meta report.")
         (STATS DONT META, ::boost::program_options::bool_switch (), "Do not output meta report.")
+        (STATS DTDD, ::boost::program_options::bool_switch (), "Output dtdd report.")
+        (STATS DONT DTDD, ::boost::program_options::bool_switch (), "Do not output dtdd report.")
         (STATS ONT, ::boost::program_options::bool_switch (), "Output ontology report.")
         (STATS DONT ONT, ::boost::program_options::bool_switch (), "Do not output ontology report.")
         (STATS ORNAMENT, ::boost::program_options::bool_switch (), "Output ornament report.")
@@ -1410,6 +1424,7 @@ void options::init (context_t& c)
         (VALIDATION COLOR, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid colour.")
         (VALIDATION COLOUR, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid colour.")
         (VALIDATION COUNTRY, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid two-letter country code.")
+        (VALIDATION CPU, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid CPU.")
         (VALIDATION CURRENCY, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid currency.")
         (VALIDATION ELEMENT, ::boost::program_options::value < vstr_t > () -> composing (), "Add a custom element (name namespace flags ext).")
         (VALIDATION ELEMATTR, ::boost::program_options::value < vstr_t > () -> composing (), "Add an attribute to an element (element attribute).")
@@ -1419,7 +1434,8 @@ void options::init (context_t& c)
         (VALIDATION HTTPEQUIV, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid meta httpequiv.")
         (VALIDATION LANG, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid language code (such as 'ma' for Marain).")
         (VALIDATION METANAME, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid meta name.")
-        (VALIDATION MIMETYPE, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid mimetype.")
+        (VALIDATION MIMETYPE, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid operating system.")
+        (VALIDATION OPTOS, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid operating system.")
         (VALIDATION REL, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid rel.")
         (VALIDATION SGML, ::boost::program_options::value < vstr_t > () -> composing (), "Add a valid SGML schema identification.")
         ;
@@ -1459,78 +1475,6 @@ bool options::parse (context_t& c, nitpick& nits, const ::boost::filesystem::pat
 void options::parse (context_t& c, nitpick& nits, const vstr_t& vs)
 {   ::std::string loaded;
     init (c);
-    if (! context.gui () && ! context.serve ())
-        try
-        {   ::boost::program_options::store (::boost::program_options::parse_environment (environ_, ::boost::function1 < ::std::string, ::std::string> (env_mapper)), env_var_);
-            if (env_var_.count (ENV_ARGS))
-            {   ::std::string e (env_var_ [ENV_ARGS].as < ::std::string > ());
-                vstr_t env_args (split_by_space (e));
-                if (! env_args.empty ())
-                {   VERIFY_NOT_NULL (macro.get (), __FILE__, __LINE__);
-                    macro -> set (nm_run_environment, e);
-                    ::boost::program_options::store (::boost::program_options::command_line_parser (env_args).options (cmd_).positional (pos_).run (), var_); } } }
-        catch (const ::boost::program_options::error& err)
-        {   nits.pick (nit_configuration, es_error, ec_init, "Environment error: ", err.what ());
-            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-            return; }
-        catch (...)
-        {   nits.pick (nit_configuration, es_error, ec_init, "Environment error");
-            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-            return; }
-
-    ::boost::program_options::notify (env_var_);
-
-    if (env_var_.count (ENV_CONFIG)) c.environment (env_config, env_var_ [ENV_CONFIG].as < ::std::string > ());
-    if (env_var_.count (ENV_ARGS)) c.environment (env_args, env_var_ [ENV_ARGS].as < ::std::string > ());
-
-    if (env_var_.count (QUERY_STRING))
-    {   ::std::string qu (env_var_ [QUERY_STRING].as < ::std::string > ());
-        c.environment (env_query_string, qu);
-        if (! c.environment (env_query_string).empty ()) try
-        {   c.cgi (true).article (false).body (false).cased (false).classic (false).crosslinks (false).example (false).ext_css (false).external (false)
-                .forwarded (false).ie (false).icu (true).info (true).jsonld (false).links (false).load_css (false).load_vtt (false).main (false)
-                .md_export (false).mf_verify (true).microdata (true).not_root (false).once (true).ontology (true).presume_tags (false).progress (false)
-                .rdfa (false).rel (true).revoke (false).rfc_1867 (true).rfc_1942 (true).rfc_1980 (true).rfc_2070 (true).rpt_opens (false).shadow_changed (false)
-                .shadow_comment (false).shadow_enable (false).shadow_space (false).shadow_ssi (false).sign (false).spell (false).ssi (false).stats (rcb_page, false)
-                .stats (rcb_summary, false).unknown_class (false).update (false).verify (false);
-            VERIFY_NOT_NULL (macro.get (), __FILE__, __LINE__);
-            macro -> set (nm_query, qu);
-            if (env_var_.count (SERVER_SOFTWARE)) c.environment (env_server_software, env_var_ [SERVER_SOFTWARE].as < ::std::string > ());
-            if (env_var_.count (SERVER_NAME)) c.environment (env_server_name, env_var_ [SERVER_NAME].as < ::std::string > ());
-            if (env_var_.count (GATEWAY_INTERFACE)) c.environment (env_gateway_interface, env_var_ [GATEWAY_INTERFACE].as < ::std::string > ());
-            if (env_var_.count (SERVER_PROTOCOL)) c.environment (env_server_protocol, env_var_ [SERVER_PROTOCOL].as < ::std::string > ());
-            if (env_var_.count (SERVER_PORT)) c.environment (env_server_port, env_var_ [SERVER_PORT].as < ::std::string > ());
-            if (env_var_.count (REQUEST_METHOD)) c.environment (env_request_method, env_var_ [REQUEST_METHOD].as < ::std::string > ());
-            if (env_var_.count (HTTP_ACCEPT)) c.environment (env_http_accept, env_var_ [HTTP_ACCEPT].as < ::std::string > ());
-            if (env_var_.count (PATH_INFO)) c.environment (env_path_info, env_var_ [PATH_INFO].as < ::std::string > ());
-            if (env_var_.count (PATH_TRANSLATED)) c.environment (env_path_translated, env_var_ [PATH_TRANSLATED].as < ::std::string > ());
-            if (env_var_.count (SCRIPT_NAME)) c.environment (env_script_name, env_var_ [SCRIPT_NAME].as < ::std::string > ());
-            if (env_var_.count (REMOTE_HOST)) c.environment (env_remote_host, env_var_ [REMOTE_HOST].as < ::std::string > ());
-            if (env_var_.count (REMOTE_ADDR)) c.environment (env_remote_addr, env_var_ [REMOTE_ADDR].as < ::std::string > ());
-            if (env_var_.count (REMOTE_USER)) c.environment (env_remote_user, env_var_ [REMOTE_USER].as < ::std::string > ());
-            if (env_var_.count (AUTH_TYPE)) c.environment (env_auth_type, env_var_ [AUTH_TYPE].as < ::std::string > ());
-            if (env_var_.count (CONTENT_TYPE)) c.environment (env_content_type, env_var_ [CONTENT_TYPE].as < ::std::string > ());
-            if (env_var_.count (CONTENT_LENGTH)) c.environment (env_content_length, env_var_ [CONTENT_LENGTH].as < ::std::string > ());
-            ::std::string q (query_to_switches (c.environment (env_query_string)));
-#ifdef XTRA_DEBUG
-            context.os () -> console ("Environment: ", q, "\n");
-#endif // XTRA_DEBUG
-            vstr_t query (split_quoted_by_space (q));
-            ::boost::program_options::store (::boost::program_options::command_line_parser (query).options (cmd_).positional (pos_).run (), var_);
-            if (! var_.count (HTML SNIPPET))
-            {   nits.pick (nit_configuration, es_error, ec_init, "An environment " QUERY_STRING " must include html.snippet.");
-                nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-                return; } }
-#ifdef DEBUG
-        catch (const ::boost::program_options::error& err)
-        {   nits.pick (nit_configuration, es_error, ec_init, "Query error: ", err.what ());
-            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-            return; }
-#endif // DEBUG
-        catch (...)
-        {   nits.pick (nit_configuration, es_error, ec_init, "Environment query exception.");
-            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-            return; } }
 
     nits.set_context (0, "Command Line");
     try
@@ -1544,29 +1488,7 @@ void options::parse (context_t& c, nitpick& nits, const vstr_t& vs)
         nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
         return; }
 
-    yea_nay (c, &context_t::iterate, nits, ASK, DONT ASK);
-
-    if (var_.count (CONFIG) || var_ [DEFCONF].as <bool > () || env_var_.count (ENV_CONFIG))
-    {   ::boost::filesystem::path file (context.default_config_file ());
-        if (var_.count (CONFIG)) file = var_ [CONFIG].as < ::std::string > ();
-        else if ((! var_ [DEFCONF].as <bool > ()) && env_var_.count (ENV_CONFIG)) file = env_var_ [ENV_CONFIG].as < ::std::string > ();
-        nits.set_context (0, file.string ());
-        VERIFY_NOT_NULL (macro.get (), __FILE__, __LINE__);
-        macro -> set (nm_config, file.string ());
-        if (file_exists (file))
-        {   nits.pick (nit_configuration, es_debug, ec_init, ::std::string ("Loading configuration ") + file.string () + " " ELLIPSES);
-            try
-            {   c.config (canonical_name (absolute_name (file))); }
-            catch (...)
-            {   nits.pick (nit_configuration, es_error, ec_init, ::std::string ("Cannot canonise ") + file.string ());
-                c.todo (do_simple);
-                return; } }
-        else
-        {   nits.pick (nit_configuration, es_error, ec_init, ::std::string ("Cannot find ") + file.string ());
-            c.todo (do_simple);
-            return; }
-        if (! parse (nits, file)) return; }
-    if (var_ [GENERAL INFO].as <bool > ())
+    if (var_ [GENERAL INFO].as < bool > ())
         c.os () -> console (c.general_info (), "\n");
     if (var_ [VERSION].as < bool > ())
     {   c.todo (do_simple);
@@ -1624,51 +1546,159 @@ void options::parse (context_t& c, nitpick& nits, const vstr_t& vs)
         c.todo (do_simple);
         return; }
 
-    if (var_ [SHELL].as < bool > ())
-        context.serve (true);
+    yea_nay (c, &context_t::cgi, nits, GENERAL CGI, GENERAL DONT CGI);
+    yea_nay (c, &context_t::environment_process, nits, ENVIRONMENT PROCESS, ENVIRONMENT DONT PROCESS);
+    if (var_.count (ENVIRONMENT ACCEPT)) c.environment_accept (nits, var_ [ENVIRONMENT ACCEPT].as < vstr_t > ());
+
+    if (c.environment_process () || c.cgi ())
+    {   try
+        {   ::boost::program_options::store (::boost::program_options::parse_environment (environ_, ::boost::function1 < ::std::string, ::std::string> (env_mapper)), env_var_);
+            if (env_var_.count (ENV_ARGS))
+            {   ::std::string e (env_var_ [ENV_ARGS].as < ::std::string > ());
+                vstr_t env_args (split_by_space (e));
+                if (! env_args.empty ())
+                {   VERIFY_NOT_NULL (macro.get (), __FILE__, __LINE__);
+                    macro -> set (nm_run_environment, e);
+                    ::boost::program_options::store (::boost::program_options::command_line_parser (env_args).options (cmd_).positional (pos_).run (), var_); } } }
+        catch (const ::boost::program_options::error& err)
+        {   nits.pick (nit_configuration, es_error, ec_init, "Environment error: ", err.what ());
+            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+            return; }
+        catch (...)
+        {   nits.pick (nit_configuration, es_error, ec_init, "Environment error");
+            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+            return; }
+
+        if (! var_.count (ENVIRONMENT ACCEPT))
+            if (env_var_.count (ENVIRONMENT ACCEPT))
+                c.environment_accept (nits, env_var_ [ENVIRONMENT ACCEPT].as < vstr_t > ());
+
+        if (c.cgi ())
+            if (env_var_.count (QUERY_STRING))
+            {   ::std::string qu (env_var_ [QUERY_STRING].as < ::std::string > ());
+                c.environment (env_query_string, qu);
+                if (! c.environment (env_query_string).empty ()) try
+                {   c.cgi (true).article (false).body (false).cased (false).classic (false).crosslinks (false).example (false).ext_css (false).external (false)
+                        .forwarded (false).ie (false).icu (true).info (true).jsonld (false).links (false).load_css (false).load_vtt (false).main (false)
+                        .md_export (false).mf_verify (true).microdata (true).not_root (false).once (true).ontology (true).presume_tags (false).progress (false)
+                        .rdfa (false).rel (true).revoke (false).rfc_1867 (true).rfc_1942 (true).rfc_1980 (true).rfc_2070 (true).rpt_opens (false).shadow_changed (false)
+                        .shadow_comment (false).shadow_enable (false).shadow_space (false).shadow_ssi (false).sign (false).spell (false).ssi (false).stats (rcb_page, false)
+                        .stats (rcb_summary, false).unknown_class (false).update (false).verify (false);
+                    VERIFY_NOT_NULL (macro.get (), __FILE__, __LINE__);
+                    macro -> set (nm_query, qu);
+                    if (env_var_.count (AUTH_TYPE)) c.environment (env_auth_type, env_var_ [AUTH_TYPE].as < ::std::string > ());
+                    if (env_var_.count (CONTENT_LENGTH)) c.environment (env_content_length, env_var_ [CONTENT_LENGTH].as < ::std::string > ());
+                    if (env_var_.count (CONTENT_TYPE)) c.environment (env_content_type, env_var_ [CONTENT_TYPE].as < ::std::string > ());
+                    if (env_var_.count (GATEWAY_INTERFACE)) c.environment (env_gateway_interface, env_var_ [GATEWAY_INTERFACE].as < ::std::string > ());
+                    if (env_var_.count (HTTP_ACCEPT)) c.environment (env_http_accept, env_var_ [HTTP_ACCEPT].as < ::std::string > ());
+                    if (env_var_.count (PATH_INFO)) c.environment (env_path_info, env_var_ [PATH_INFO].as < ::std::string > ());
+                    if (env_var_.count (PATH_TRANSLATED)) c.environment (env_path_translated, env_var_ [PATH_TRANSLATED].as < ::std::string > ());
+                    if (env_var_.count (REQUEST_METHOD)) c.environment (env_request_method, env_var_ [REQUEST_METHOD].as < ::std::string > ());
+                    if (env_var_.count (REMOTE_ADDR)) c.environment (env_remote_addr, env_var_ [REMOTE_ADDR].as < ::std::string > ());
+                    if (env_var_.count (REMOTE_HOST)) c.environment (env_remote_host, env_var_ [REMOTE_HOST].as < ::std::string > ());
+                    if (env_var_.count (REMOTE_USER)) c.environment (env_remote_user, env_var_ [REMOTE_USER].as < ::std::string > ());
+                    if (env_var_.count (SCRIPT_NAME)) c.environment (env_script_name, env_var_ [SCRIPT_NAME].as < ::std::string > ());
+                    if (env_var_.count (SERVER_NAME)) c.environment (env_server_name, env_var_ [SERVER_NAME].as < ::std::string > ());
+                    if (env_var_.count (SERVER_PORT)) c.environment (env_server_port, env_var_ [SERVER_PORT].as < ::std::string > ());
+                    if (env_var_.count (SERVER_PROTOCOL)) c.environment (env_server_protocol, env_var_ [SERVER_PROTOCOL].as < ::std::string > ());
+                    if (env_var_.count (SERVER_SOFTWARE)) c.environment (env_server_software, env_var_ [SERVER_SOFTWARE].as < ::std::string > ());
+                    ::std::string q (query_to_switches (c.environment (env_query_string)));
+    #ifdef XTRA_DEBUG
+                    context.os () -> console ("Environment: ", q, "\n");
+    #endif // XTRA_DEBUG
+                    vstr_t query (split_quoted_by_space (q));
+                    ::boost::program_options::store (::boost::program_options::command_line_parser (query).options (cmd_).positional (pos_).run (), var_);
+                    if (! var_.count (HTML SNIPPET))
+                    {   nits.pick (nit_configuration, es_error, ec_init, "An environment " QUERY_STRING " must include html.snippet.");
+                        nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+                        return; } }
+    #ifdef DEBUG
+                catch (const ::boost::program_options::error& err)
+                {   nits.pick (nit_configuration, es_error, ec_init, "Query error: ", err.what ());
+                    nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+                    return; }
+    #endif // DEBUG
+                catch (...)
+                {   nits.pick (nit_configuration, es_error, ec_init, "Environment query exception.");
+                    nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+                    return; } } 
     
+        if (c.environment_process ())
+        {   if (env_var_.count (ENV_CONFIG)) c.environment (env_config, env_var_ [ENV_CONFIG].as < ::std::string > ());
+            if (env_var_.count (ENV_ARGS)) c.environment (env_args, env_var_ [ENV_ARGS].as < ::std::string > ());
+            if (! c.environment (env_args).empty ())
+            try
+            {   vstr_t query (split_quoted_by_space (c.environment (env_args)));
+                ::boost::program_options::store (::boost::program_options::command_line_parser (query).options (cmd_).positional (pos_).run (), var_); }
+#ifdef DEBUG
+            catch (const ::boost::program_options::error& err)
+            {   nits.pick (nit_configuration, es_error, ec_init, "Environment args error: ", err.what ());
+                nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+                return; }
+#endif // DEBUG
+            catch (...)
+            {   nits.pick (nit_configuration, es_error, ec_init, "Environment args exception.");
+                nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
+                return; } } }
+
+//    if (var_.count (ENVIRONMENT ACCEPT)) c.environment_accept (nits, var_ [ENVIRONMENT ACCEPT].as < vstr_t > ());
+    yea_nay (c, &context_t::iterate, nits, ASK, DONT ASK);
+    if (var_ [SHELL].as < bool > ()) context.serve (true);
+
+    ::boost::filesystem::path file;
+    if (var_.count (CONFIG)) file = var_ [CONFIG].as < ::std::string > ();
+    else if (! c.environment (env_config).empty ()) file = c.environment (env_config);
+    else if ((var_.count (DEFCONF)) && var_ [DEFCONF].as <bool> ()) file = context.default_config_file ();
+
+    if (! file.empty ())
+    {   nits.set_context (0, file.string ());
+        VERIFY_NOT_NULL (macro.get (), __FILE__, __LINE__);
+        macro -> set (nm_config, file.string ());
+        if (file_exists (file))
+        {   nits.pick (nit_configuration, es_debug, ec_init, ::std::string ("Loading configuration ") + file.string () + " " ELLIPSES);
+            try
+            {   c.config (canonical_name (absolute_name (file))); }
+            catch (...)
+            {   nits.pick (nit_configuration, es_error, ec_init, ::std::string ("Cannot canonise ") + file.string ());
+                c.todo (do_simple);
+                return; } }
+        else
+        {   nits.pick (nit_configuration, es_error, ec_init, ::std::string ("Cannot find ") + file.string ());
+            c.todo (do_simple);
+            return; }
+        if (! parse (nits, file)) return; }
+
     if (! c.cgi () && var_.count (ENVIRONMENT QUERY_STRING))
-    {   nits.set_context (0, "Environment");
-        c.environment (env_query_string, var_ [ENVIRONMENT QUERY_STRING].as < ::std::string > ());
-        if (! c.environment (env_query_string).empty ()) try
+    {   c.environment (env_query_string, var_ [ENVIRONMENT QUERY_STRING].as < ::std::string > ());
+        if (! c.environment (env_query_string).empty ())
         {   c.cgi (true);
-            if (var_.count (ENVIRONMENT SERVER_SOFTWARE)) c.environment (env_server_software, var_ [ENVIRONMENT SERVER_SOFTWARE].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT SERVER_NAME)) c.environment (env_server_name, var_ [ENVIRONMENT SERVER_NAME].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT AUTH_TYPE)) c.environment (env_auth_type, var_ [ENVIRONMENT AUTH_TYPE].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT CONTENT_LENGTH)) c.environment (env_content_length, var_ [ENVIRONMENT CONTENT_LENGTH].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT CONTENT_TYPE)) c.environment (env_content_type, var_ [ENVIRONMENT CONTENT_TYPE].as < ::std::string > ());
             if (var_.count (ENVIRONMENT GATEWAY_INTERFACE)) c.environment (env_gateway_interface, var_ [ENVIRONMENT GATEWAY_INTERFACE].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT SERVER_PROTOCOL)) c.environment (env_server_protocol, var_ [ENVIRONMENT SERVER_PROTOCOL].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT SERVER_PORT)) c.environment (env_server_port, var_ [ENVIRONMENT SERVER_PORT].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT REQUEST_METHOD)) c.environment (env_request_method, var_ [ENVIRONMENT REQUEST_METHOD].as < ::std::string > ());
             if (var_.count (ENVIRONMENT HTTP_ACCEPT)) c.environment (env_http_accept, var_ [ENVIRONMENT HTTP_ACCEPT].as < ::std::string > ());
             if (var_.count (ENVIRONMENT PATH_INFO)) c.environment (env_path_info, var_ [ENVIRONMENT PATH_INFO].as < ::std::string > ());
             if (var_.count (ENVIRONMENT PATH_TRANSLATED)) c.environment (env_path_translated, var_ [ENVIRONMENT PATH_TRANSLATED].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT SCRIPT_NAME)) c.environment (env_script_name, var_ [ENVIRONMENT SCRIPT_NAME].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT REMOTE_HOST)) c.environment (env_remote_host, var_ [ENVIRONMENT REMOTE_HOST].as < ::std::string > ());
             if (var_.count (ENVIRONMENT REMOTE_ADDR)) c.environment (env_remote_addr, var_ [ENVIRONMENT REMOTE_ADDR].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT REMOTE_HOST)) c.environment (env_remote_host, var_ [ENVIRONMENT REMOTE_HOST].as < ::std::string > ());
             if (var_.count (ENVIRONMENT REMOTE_USER)) c.environment (env_remote_user, var_ [ENVIRONMENT REMOTE_USER].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT AUTH_TYPE)) c.environment (env_auth_type, var_ [ENVIRONMENT AUTH_TYPE].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT CONTENT_TYPE)) c.environment (env_content_type, var_ [ENVIRONMENT CONTENT_TYPE].as < ::std::string > ());
-            if (var_.count (ENVIRONMENT CONTENT_LENGTH)) c.environment (env_content_length, var_ [ENVIRONMENT CONTENT_LENGTH].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT REQUEST_METHOD)) c.environment (env_request_method, var_ [ENVIRONMENT REQUEST_METHOD].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT SCRIPT_NAME)) c.environment (env_script_name, var_ [ENVIRONMENT SCRIPT_NAME].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT SERVER_NAME)) c.environment (env_server_name, var_ [ENVIRONMENT SERVER_NAME].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT SERVER_PROTOCOL)) c.environment (env_server_protocol, var_ [ENVIRONMENT SERVER_PROTOCOL].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT SERVER_PORT)) c.environment (env_server_port, var_ [ENVIRONMENT SERVER_PORT].as < ::std::string > ());
+            if (var_.count (ENVIRONMENT SERVER_SOFTWARE)) c.environment (env_server_software, var_ [ENVIRONMENT SERVER_SOFTWARE].as < ::std::string > ()); 
             ::std::string q (query_to_switches (c.environment (env_query_string)));
 #ifdef XTRA_DEBUG
-            c.os () -> console ("Config: ", q, "\n");
+            context.os () -> console ("Environment: ", q, "\n");
 #endif // XTRA_DEBUG
             vstr_t query (split_quoted_by_space (q));
             ::boost::program_options::store (::boost::program_options::command_line_parser (query).options (cmd_).positional (pos_).run (), var_);
             if (! var_.count (HTML SNIPPET))
             {   nits.pick (nit_configuration, es_error, ec_init, ENVIRONMENT QUERY_STRING " must include html.snippet.");
                 nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-                return; }
-            ::boost::program_options::notify (var_); }
-        catch (const ::boost::program_options::error& err)
-        {   nits.pick (nit_configuration, es_error, ec_init, "Configuration " ENVIRONMENT_ " error: ", err.what ());
-            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-            return; }
-        catch (...)
-        {   nits.pick (nit_configuration, es_error, ec_init, "Configuration " ENVIRONMENT_ " query exception.");
-            nits.pick (nit_help, es_info, ec_init, TYPE_HELP);
-            return; } }
+                return; } } }
 
-    if (! c.cgi ()) yea_nay (c, &context_t::cgi, nits, GENERAL CGI, GENERAL DONT CGI);
     nits.set_context (0, "Configuration");
 
     if (c.cgi ()) c.todo (do_cgi);
@@ -1705,7 +1735,6 @@ void options::contextualise (context_t& c, nitpick& nits)
     if (var_.count (HTML SNIPPET)) c.snippet (var_ [HTML SNIPPET].as < ::std::string > ());
     yea_nay (c, &context_t::mf_verify, nits, MF VERIFY, MF DONT VERIFY);
 
-    if (c.test () || ! c.cgi ())
     {   ::std::string gen_out, gen_copy, outpout;
         if (var_.count (GENERAL OUTPUT_))
         {   gen_out = nix_path_to_local (var_ [GENERAL OUTPUT_].as < ::std::string > ());
@@ -1818,6 +1847,7 @@ void options::contextualise (context_t& c, nitpick& nits)
             if (max < 0 || (max > (LONG_MAX / meg))) max = DMFS_BYTES;
             c.max_file_size (max * meg); }
 
+        if (var_.count (GENERAL CERT_AUTH)) c.extra_ca (var_ [GENERAL CERT_AUTH].as < vstr_t > ());
         if (var_.count (GENERAL EXCLUDE)) c.exclude (nits, var_ [GENERAL EXCLUDE].as < vstr_t > ());
         if (var_.count (GENERAL HELPSITE)) c.help (var_ [GENERAL HELPSITE].as < ::std::string > ());
         if (var_.count (GENERAL LINE_LENGTH)) c.line_length (var_ [GENERAL LINE_LENGTH].as < long > ());
@@ -2316,6 +2346,7 @@ void options::contextualise (context_t& c, nitpick& nits)
         if (var_.count (VALIDATION COLOR) || var_.count (VALIDATION COLOUR)) vvextend < t_fixedcolour > (c, VALIDATION COLOR, VALIDATION COLOUR);
         if (var_.count (VALIDATION COUNTRY))  vvextend < t_country > (c, VALIDATION COUNTRY);
         if (var_.count (VALIDATION CURRENCY)) vvextend < t_currency > (c, VALIDATION CURRENCY);
+        if (var_.count (VALIDATION CPU)) vvextend < t_cpu > (c, VALIDATION CPU);
         if (var_.count (VALIDATION DINGBATARG)) vvextend < t_dingbat > (c, VALIDATION DINGBATARG);
         if (var_.count (VALIDATION ELEMENT))
           { const vstr_t& v = var_ [VALIDATION ELEMENT].as < vstr_t > (); add_elements (nits, v); c.elem (v); }
@@ -2326,9 +2357,10 @@ void options::contextualise (context_t& c, nitpick& nits)
         if (var_.count (VALIDATION FV)) vvextend < t_css_font_variation > (c, VALIDATION FV);
         if (var_.count (VALIDATION HTTPEQUIV)) vvextend < t_httpequiv > (c, VALIDATION HTTPEQUIV);
         if (var_.count (VALIDATION LANG)) vvextend < t_lang > (c, VALIDATION LANG);
-        if (var_.count (VALIDATION REL)) vvextend < t_rel > (c, VALIDATION REL);
         if (var_.count (VALIDATION METANAME)) vvextend < t_metaname > (c, VALIDATION METANAME);
         if (var_.count (VALIDATION MIMETYPE)) vvextend < t_mime > (c, VALIDATION MIMETYPE);
+        if (var_.count (VALIDATION OPTOS)) vvextend < t_operatingsystem > (c, VALIDATION OPTOS);
+        if (var_.count (VALIDATION REL)) vvextend < t_rel > (c, VALIDATION REL);
         if (var_.count (VALIDATION SGML)) vvextend < t_sgml > (c, VALIDATION SGML);
 
         if (var_.count (VTT EXTENSION)) c.vtt_extension (var_ [VTT EXTENSION].as < vstr_t > ());
@@ -2658,22 +2690,22 @@ void options::report_bool (const e_gui_report gr, ::std::ostringstream& res, con
         if (env_var_.count (ENV_ARGS)) e << ENV_ARGS ": " << env_var_ [ENV_ARGS].as < ::std::string > () << "\n";
 
         if (env_var_.count (QUERY_STRING))
-        {   if (env_var_.count (SERVER_SOFTWARE)) e << SERVER_SOFTWARE ": " << env_var_ [SERVER_SOFTWARE].as < ::std::string > () << "\n";
-            if (env_var_.count (SERVER_NAME)) e << SERVER_NAME ": " << env_var_ [SERVER_NAME].as < ::std::string > () << "\n";
+        {   if (env_var_.count (AUTH_TYPE)) e << AUTH_TYPE ": " << env_var_ [AUTH_TYPE].as < ::std::string > () << "\n";
+            if (env_var_.count (CONTENT_LENGTH)) e << CONTENT_LENGTH ": " << env_var_ [CONTENT_LENGTH].as < ::std::string > () << "\n";
+            if (env_var_.count (CONTENT_TYPE)) e << CONTENT_TYPE ": " << env_var_ [CONTENT_TYPE].as < ::std::string > () << "\n";
             if (env_var_.count (GATEWAY_INTERFACE)) e << GATEWAY_INTERFACE ": " << env_var_ [GATEWAY_INTERFACE].as < ::std::string > () << "\n";
-            if (env_var_.count (SERVER_PROTOCOL)) e << SERVER_PROTOCOL ": " << env_var_ [SERVER_PROTOCOL].as < ::std::string > () << "\n";
-            if (env_var_.count (SERVER_PORT)) e << SERVER_PORT ": " << env_var_ [SERVER_PORT].as < ::std::string > () << "\n";
-            if (env_var_.count (REQUEST_METHOD)) e << REQUEST_METHOD ": " << env_var_ [REQUEST_METHOD].as < ::std::string > () << "\n";
             if (env_var_.count (HTTP_ACCEPT)) e << HTTP_ACCEPT ": " << env_var_ [HTTP_ACCEPT].as < ::std::string > () << "\n";
             if (env_var_.count (PATH_INFO)) e << PATH_INFO ": " << env_var_ [PATH_INFO].as < ::std::string > () << "\n";
             if (env_var_.count (PATH_TRANSLATED)) e << PATH_TRANSLATED ": " << env_var_ [PATH_TRANSLATED].as < ::std::string > () << "\n";
-            if (env_var_.count (SCRIPT_NAME)) e << SCRIPT_NAME ": " << env_var_ [SCRIPT_NAME].as < ::std::string > () << "\n";
-            if (env_var_.count (REMOTE_HOST)) e << REMOTE_HOST ": " << env_var_ [REMOTE_HOST].as < ::std::string > () << "\n";
+            if (env_var_.count (REQUEST_METHOD)) e << REQUEST_METHOD ": " << env_var_ [REQUEST_METHOD].as < ::std::string > () << "\n";
             if (env_var_.count (REMOTE_ADDR)) e << REMOTE_ADDR ": " << env_var_ [REMOTE_ADDR].as < ::std::string > () << "\n";
+            if (env_var_.count (REMOTE_HOST)) e << REMOTE_HOST ": " << env_var_ [REMOTE_HOST].as < ::std::string > () << "\n";
             if (env_var_.count (REMOTE_USER)) e << REMOTE_USER ": " << env_var_ [REMOTE_USER].as < ::std::string > () << "\n";
-            if (env_var_.count (AUTH_TYPE)) e << AUTH_TYPE ": " << env_var_ [AUTH_TYPE].as < ::std::string > () << "\n";
-            if (env_var_.count (CONTENT_TYPE)) e << CONTENT_TYPE ": " << env_var_ [CONTENT_TYPE].as < ::std::string > () << "\n";
-            if (env_var_.count (CONTENT_LENGTH)) e << CONTENT_LENGTH ": " << env_var_ [CONTENT_LENGTH].as < ::std::string > () << "\n";
+            if (env_var_.count (SCRIPT_NAME)) e << SCRIPT_NAME ": " << env_var_ [SCRIPT_NAME].as < ::std::string > () << "\n";
+            if (env_var_.count (SERVER_NAME)) e << SERVER_NAME ": " << env_var_ [SERVER_NAME].as < ::std::string > () << "\n";
+            if (env_var_.count (SERVER_PORT)) e << SERVER_PORT ": " << env_var_ [SERVER_PORT].as < ::std::string > () << "\n";
+            if (env_var_.count (SERVER_PROTOCOL)) e << SERVER_PROTOCOL ": " << env_var_ [SERVER_PROTOCOL].as < ::std::string > () << "\n";
+            if (env_var_.count (SERVER_SOFTWARE)) e << SERVER_SOFTWARE ": " << env_var_ [SERVER_SOFTWARE].as < ::std::string > () << "\n";
 
             ::std::string qs (env_var_ [QUERY_STRING].as < ::std::string > ());
             e << QUERY_STRING ": " << qs << "\n            : " << query_to_switches (qs) << "\n"; }
@@ -2797,6 +2829,8 @@ void options::report_bool (const e_gui_report gr, ::std::ostringstream& res, con
     RG (gr, res, int, CSS, WC, css);
     REOS (css, res);
 
+    RB (gr, res, ENVIRONMENT, PROCESS, env);
+    RG (gr, res, vstr_t, ENVIRONMENT, ACCEPT, env);
     if (var_.count (ENVIRONMENT QUERY_STRING))
     {   RG (gr, res, ::std::string, ENVIRONMENT, AUTH_TYPE, env);
         RG (gr, res, ::std::string, ENVIRONMENT, CONTENT_TYPE, env);
@@ -2817,10 +2851,11 @@ void options::report_bool (const e_gui_report gr, ::std::ostringstream& res, con
         RG (gr, res, ::std::string, ENVIRONMENT, SERVER_SOFTWARE, env);
         if (! file)
         {  ::std::string qs (var_ [ENVIRONMENT QUERY_STRING].as < ::std::string > ());
-            res << ENVIRONMENT QUERY_STRING ": " << qs << "\n            : " << query_to_switches (qs) << "\n"; }
-        REOS (env, res); }
+            res << ENVIRONMENT QUERY_STRING ": " << qs << "\n            : " << query_to_switches (qs) << "\n"; } }
+    REOS (env, res);
 
     RB (gr, res, GENERAL, ADS, general);
+    RG (gr, res, vstr_t, GENERAL, CERT_AUTH, general);
     RB (gr, res, GENERAL, CGI, general);
     RB (gr, res, GENERAL, CLASS, general);
     RB (gr, res, GENERAL, CLASSIC, general);
@@ -3095,6 +3130,7 @@ void options::report_bool (const e_gui_report gr, ::std::ostringstream& res, con
     RG (gr, res, vstr_t, VALIDATION, COLOR, validate);
     RG (gr, res, vstr_t, VALIDATION, COLOUR, validate);
     RG (gr, res, vstr_t, VALIDATION, COUNTRY, validate);
+    RG (gr, res, vstr_t, VALIDATION, CPU, validate);
     RG (gr, res, vstr_t, VALIDATION, CURRENCY, validate);
     RG (gr, res, vstr_t, VALIDATION, DINGBATARG, validate);
     RG (gr, res, vstr_t, VALIDATION, ELEMENT, validate);
@@ -3108,6 +3144,7 @@ void options::report_bool (const e_gui_report gr, ::std::ostringstream& res, con
     RG (gr, res, vstr_t, VALIDATION, METANAME, validate);
     RB (gr, res, VALIDATION, MICRODATAARG, validate);
     RG (gr, res, vstr_t, VALIDATION, MIMETYPE, validate);
+    RG (gr, res, vstr_t, VALIDATION, OPTOS, validate);
     RG (gr, res, vstr_t, VALIDATION, REL, validate);
     RG (gr, res, vstr_t, VALIDATION, SGML, validate);
 

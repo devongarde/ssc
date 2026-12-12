@@ -1,0 +1,41 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <transitionFilter targetElement="foo" ...=""/>
+
+  <foo xmlns:xlink="http://www.w3.org/1999/xlink">
+    <transitionFilter xlink:href="#foo" ...=""/>
+  </foo>
+
+  <seq>
+    <img id="butterfly" src="butterfly.jpg" dur="5s" fill="transition" />
+    <img id="eagle" src="eagle.jpg" dur="5s" fill="transition" >
+      <transitionFilter type="barWipe" subtype="leftToRight" dur="1s" />
+    </img>
+    <img id="wolf" src="wolf.jpg" dur="5s" fill="transition" >
+      <transitionFilter type="barWipe" subtype="leftToRight" dur="1s" />
+    </img>
+    <img id="seal" src="seal.jpg" dur="5s" >
+      <transitionFilter type="barWipe" subtype="leftToRight" dur="1s" />
+    </img>
+  </seq>
+
+  <video id="video1" src="car.avi">
+    <transitionfilter id="trans1"
+    type="ellipseWipe" subtype="circle"
+    begin="2" dur="12" calcMode="discrete"
+    values="0.083; 0.166; 0.250; 0.333; 0.416; 0.500; 0.583; 0.666; 0.750; 0.833; 0.916; 1.000;" />
+  </video>
+
+  <par>
+    <img src="racing.jpg" begin="0s" dur="5s" />
+    <video id="car" src="car.avi" begin="0s" dur="3s"
+      <transitionfilter type="clockWipe" subtype="clockwiseTwelve"
+      begin="1s" dur="2s" from="0.0" to="0.5" />
+    </video>
+  </par>
+
+</body>
+</smil>

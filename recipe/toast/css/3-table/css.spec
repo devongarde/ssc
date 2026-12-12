@@ -33,18 +33,13 @@ PASS ../toast/css/3-table/css-10.css
 111 css_syntax
 112 css_attribute
 113 property
-117 dialect css_attribute
+117 css_attribute
 118 property
-120 dialect
 120 unrecognised_value pseud
-121 dialect
 121 unrecognised_value pseud
-122 dialect
 122 unrecognised_value pseud
 122 unrecognised_value pseud
-123 dialect
 123 unrecognised_value pseud
-124 dialect
 128 css_attribute
 129 property
 143 unrecognised_value pseud

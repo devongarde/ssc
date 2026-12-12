@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ e_ontology_property json_ld::get_ontology_property (nitpick& nits, const ::std::
     const ontology_version sv (v_);
     const e_ontology_property sp = identify_ontology_property (s.substr (after));
     if (sp == op_illegal)
-        nits.pick (nit_not_ontology_property, es_error, ec_schema, quote (s.substr (after)), " is not a recognised ", sv.report (), " property");
+        nits.pick (nit_not_ontology_property, es_error, ec_ontology, quote (s.substr (after)), " is not a recognised ", sv.report (), " property");
     const sch sc (nits, v_, s.substr (after), es);
     if (sc.unknown ()) return op_illegal;
     SRPT ("-get_ontology_property");
@@ -125,7 +125,7 @@ e_ontology_property json_ld::wot_prop (nitpick& nits, const ::std::string& s) co
         if (sp != op_illegal) return sp; }
     for (auto id : scope_.id_)
         if (id == s) return op_context;
-    nits.pick (nit_not_ontology_property, es_error, ec_schema, quote (s), " is not a recognised property (3)");
+    nits.pick (nit_not_ontology_property, es_error, ec_ontology, quote (s), " is not a recognised property (3)");
     SRPT ("-wot_prop");
     return op_illegal; }
 

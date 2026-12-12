@@ -1,0 +1,22 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <rect ...="">
+    <animate attributeName="width" values="40;100;40" dur="10s"/>
+  </rect>
+
+  <animate dur="30s" values="0; 6; 5; 11; 10; 16" calcMode="[as specified]" />
+
+  <animate attributeName="foo" dur="8s"
+  values="bar; fun; far; boo" />
+
+  <animate attributeName="x" dur="10s" values="0; 10; 100"
+  calcMode="linear"/>
+
+  <animate attributeName="x" dur="10s" values="0; 10; 100"
+  calcMode="paced" />
+
+</body>
+</smil>

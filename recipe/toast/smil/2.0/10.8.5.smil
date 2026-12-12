@@ -1,0 +1,13 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <seq repeatCount="10" end="stopBtn.click">
+    <img src="img1.jpg" dur="2s" />
+    <img src="img2.jpg" dur="2s" />
+    <img src="img3.jpg" dur="2s" />
+  </seq>
+
+</body>
+</smil>

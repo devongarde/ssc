@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -46,23 +46,23 @@ vavm_t avm;
 void avm_init (nitpick& )
 {   extern hav_t    
         havt_a [], havt_abbr [], havt_abbrev [], havt_above [], havt_abs [], havt_abstract [], havt_acronym [], havt_access [], havt_action [], havt_added [], havt_addeventlistener [],
-            havt_address [], havt_altglyph [], havt_altglyphdef [], havt_altglyphitem [], havt_anchor [], havt_and [], havt_animate [], havt_animatecolour [], havt_animatemotion [], havt_animatetransform [],
-            havt_animation [], havt_annotation [], havt_annotation_xml [], havt_applet [], havt_apply [], havt_approx [], havt_arccos [], havt_arccosh [], havt_arccot [], havt_arccoth [],
-            havt_arccsc [], havt_arccsch [], havt_arcsec [], havt_arcsech [], havt_arcsin [], havt_arcsinh [], havt_arctan [], havt_arctanh [], havt_area [], havt_arg [], havt_array [],
-            havt_article [], havt_aside [], havt_atom_author [], havt_atom_category [], havt_atom_content [], havt_atom_contributor [], havt_atom_email [], havt_atom_entry [],
-            havt_atom_feed [], havt_atom_generator [], havt_atom_icon [], havt_atom_id [], havt_atom_link [], havt_atom_logo [], havt_atom_name [], havt_atom_published [], havt_atom_rights [],
-            havt_atom_source [], havt_atom_subtitle [], havt_atom_summary [], havt_atom_title [], havt_atom_updated [], havt_atom_uri [], havt_audio [], havt_au [],
+            havt_address [], havt_altglyph [], havt_altglyphdef [], havt_altglyphitem [], havt_anchor [], havt_and [], havt_animate [], havt_animatecolour [], havt_animatemotion [],
+            havt_animatetransform [], havt_animation [], havt_annotation [], havt_annotation_xml [], havt_applet [], havt_apply [], havt_approx [], havt_arccos [], havt_arccosh [],
+            havt_arccot [], havt_arccoth [], havt_arccsc [], havt_arccsch [], havt_arcsec [], havt_arcsech [], havt_arcsin [], havt_arcsinh [], havt_arctan [], havt_arctanh [], havt_area [],
+            havt_arg [], havt_array [], havt_article [], havt_aside [], havt_atom_author [], havt_atom_category [], havt_atom_content [], havt_atom_contributor [], havt_atom_email [],
+            havt_atom_entry [], havt_atom_feed [], havt_atom_generator [], havt_atom_icon [], havt_atom_id [], havt_atom_link [], havt_atom_logo [], havt_atom_name [], havt_atom_published [],
+            havt_atom_rights [], havt_atom_source [], havt_atom_subtitle [], havt_atom_summary [], havt_atom_title [], havt_atom_updated [], havt_atom_uri [], havt_audio [], havt_au [],
         havt_b [], havt_bb [], havt_banner [], havt_bar [], havt_base [], havt_basefont [], havt_bdi [], havt_bdo [], havt_below [], havt_bgsound [], havt_big [], havt_bind [],
-            havt_blockquote [], havt_blockcode [], havt_body [], havt_box [], havt_bq [], havt_br [], havt_bt [], havt_button [], havt_bvar [], havt_byline [],
+            havt_blockquote [], havt_blockcode [], havt_body [], havt_box [], havt_bq [], havt_br [], havt_brush [], havt_bt [], havt_button [], havt_bvar [], havt_byline [],
         havt_calendar [], havt_canvas [], havt_caption [], havt_card [], havt_cartesianproduct [], havt_cbytes [], havt_ceiling [], havt_cerror [], havt_changed [], havt_ci [],
             havt_circle [], havt_cite [], havt_clippath [], havt_cmd [], havt_cn [], havt_code [], havt_col [], havt_colgroup [], havt_colour_profile [], havt_command [], havt_commandset [],
             havt_complexes [], havt_compose [], havt_condition [], havt_comment [], havt_conjugate [], havt_content [], havt_cos [], havt_cosh [], havt_cot [], havt_coth [], havt_credit [],
-            havt_cs [], havt_csc [], havt_csch [], havt_csymbol [], havt_curl [], havt_cursor [], havt_custom [],
+            havt_cs [], havt_csc [], havt_csch [], havt_csymbol [], havt_curl [], havt_cursor [], havt_custom [], havt_customattributes [], havt_customtest [], 
         havt_data [], havt_datagrid [], havt_datalist [], havt_datatemplate [], havt_dd [], havt_ddot [], havt_declare [], havt_definition_src [], havt_defs [], havt_degree [], havt_del [],
             havt_desc [], havt_details [], havt_determinant [], havt_device [], havt_devicecolour [], havt_dfn [], havt_di [], havt_dialogue [], havt_diff [], havt_dir [], havt_discard [],
             havt_dispatchevent [], havt_div [], havt_divergence [], havt_divide [], havt_dl [], havt_domain [], havt_domainofapplication [], havt_dot [], havt_dt [],
         havt_element [], havt_elementdef [], havt_ellipse [], havt_em [], havt_embed [], havt_emptyset [], havt_eq [], havt_equivalent [], havt_eulergamma [], havt_event_source [],
-            havt_eventsource [], havt_exists [], havt_exp [], havt_exponentiale [], havt_extensiondefs [],
+            havt_eventsource [], havt_excl [], havt_exists [], havt_exp [], havt_exponentiale [], havt_extensiondefs [],
         havt_factorial [], havt_factorof [], havt_false [], havt_feblend [], havt_fecolourmatrix [], havt_fecomponenttransfer [], havt_fecomposite [], havt_feconvolvematrix [], havt_fecustom [],
             havt_fediffuselighting [], havt_fedisplacementmap [], havt_fedistantlight [], havt_fedropshadow [], havt_feflood [], havt_fefunca [], havt_fefuncb [], havt_fefuncg [],
             havt_fefuncr [], havt_fegaussianblur [], havt_feimage [], havt_femerge [], havt_femergenode [], havt_femorphology [], havt_fencedframe [], havt_feoffset [], havt_fepointlight [],
@@ -77,13 +77,13 @@ void avm_init (nitpick& )
         havt_i [], havt_ident [], havt_iframe [], havt_ilayer [], havt_image [], havt_imaginary [], havt_imaginaryi [], havt_img [], havt_implies [], havt_in [], havt_infinity [],
             havt_input [], havt_ins [], havt_int [], havt_integers [], havt_intersect [], havt_interval [], havt_inverse [], havt_isindex [], havt_item [],
         havt_kbd [], havt_keygen [],
-        havt_l [], havt_label [], havt_lambda [], havt_lang [], havt_laplacian [], havt_layout [], havt_layer [], havt_lcm [], havt_legend [], havt_leq [], havt_lh [], havt_li [], havt_limit [], havt_line [],
-            havt_lineargradient [], havt_link [], havt_list [], havt_listener [], havt_listing [], havt_lit [], havt_ln [], havt_loc [], havt_log [], havt_logbase [], havt_lowlimit [],
+        havt_l [], havt_label [], havt_lambda [], havt_lang [], havt_laplacian [], havt_layout [], havt_layer [], havt_lcm [], havt_legend [], havt_leq [], havt_lh [], havt_li [], havt_limit [],
+            havt_line [], havt_lineargradient [], havt_link [], havt_list [], havt_listener [], havt_listing [], havt_lit [], havt_ln [], havt_loc [], havt_log [], havt_logbase [], havt_lowlimit [],
             havt_lt [],
         havt_m [], havt_maction [], havt_maligngroup [], havt_malignmark [], havt_main [], havt_map [], havt_margin [], havt_mark [], havt_marker [], havt_marquee [], havt_mask [],
             havt_math [], havt_matrix [], havt_matrixrow [], havt_max [], havt_mean [], havt_median [], havt_menclose [], havt_menu [], havt_menubar [], havt_menuitem [], havt_menulabel [],
-            havt_merror [], havt_meta [], havt_metadata [], havt_meter [], havt_mfenced [], havt_mfrac [], havt_mglyph [], havt_mh [], havt_mi [], havt_min [], havt_minus [],
-            havt_missingglyph [], havt_mlabeledtr [], havt_mlongdiv [], havt_mmultiscripts [], havt_mn [], havt_mo [], havt_mode [], havt_moment [], havt_momentabout [], havt_mover [], havt_multicol [],
+            havt_merror [], havt_meta [], havt_metadata [], havt_meter [], havt_mfenced [], havt_mfrac [], havt_mglyph [], havt_mh [], havt_mi [], havt_min [], havt_minus [], havt_missingglyph [],
+            havt_mlabeledtr [], havt_mlongdiv [], havt_mmultiscripts [], havt_mn [], havt_mo [], havt_mode [], havt_moment [], havt_momentabout [], havt_mover [], havt_multicol [],
             havt_mpadded [], havt_mpath [], havt_mphantom [], havt_mprescripts [], havt_mroot [], havt_mrow [], havt_mrss_adult [], havt_mrss_backlink [], havt_mrss_backlinks [],
             havt_mrss_category [], havt_mrss_comment [], havt_mrss_comments [], havt_mrss_community [], havt_mrss_content [], havt_mrss_copyright [], havt_mrss_credit [],
             havt_mrss_description [], havt_mrss_embed [], havt_mrss_group [], havt_mrss_hash [], havt_mrss_keywords [], havt_mrss_licence [], havt_mrss_location [], havt_mrss_param [],
@@ -97,31 +97,32 @@ void avm_init (nitpick& )
             havt_note [], havt_notanumber [], havt_notin [], havt_notprsubset [], havt_notsubset [],
         havt_object [], havt_ol [], havt_optgroup [], havt_option [], havt_or [], havt_otherwise [], havt_outerproduct [], havt_output [], havt_overlay [],
         havt_p [], havt_page [], havt_pageset [], havt_par [], havt_param [], havt_partialdiff [], havt_path [], havt_pattern [], havt_person [], havt_pi [], havt_picture [], havt_piece [],
-            havt_piecewise [], havt_plaintext [], havt_plus [], havt_polygon [], havt_polyline [], havt_power [], havt_pre [], havt_prefetch [], havt_preventdefault [], havt_primes [], havt_product [],
-            havt_progress [], havt_prototype [], havt_prsubset [],
+            havt_piecewise [], havt_plaintext [], havt_plus [], havt_polygon [], havt_polyline [], havt_power [], havt_pre [], havt_prefetch [], havt_preventdefault [], havt_primes [],
+            havt_priorityclass [], havt_product [], havt_progress [], havt_prototype [], havt_prsubset [],
         havt_q [], havt_quote [], havt_quotient [],
         havt_radialgradient [], havt_range [], havt_rationals [], havt_rb [], havt_rbc [], havt_rdf_1 [], havt_rdf_2 [], havt_rdf_3 [], havt_rdf_4 [], havt_rdf_5 [], havt_rdf_6 [], havt_rdf_7 [],
             havt_rdf_8 [], havt_rdf_9 [], havt_rdf_about [], havt_rdf_abouteach [], havt_rdf_abouteachprefix [], havt_rdf_alt [], havt_rdf_bag [], havt_rdf_bagid [], havt_rdf_datatype [],
             havt_rdf_description [], havt_rdf_id [], havt_rdf_li [], havt_rdf_nodeid [], havt_rdf_parsetype [], havt_rdf_rdf [], havt_rdf_resource [], havt_rdf_seq [], havt_real [],
-            havt_reals [], havt_rect [], havt_ref [], havt_refcontent [], havt_region [], havt_reln [], havt_rem [], havt_removed [], havt_removeeventlistener [], havt_render [], havt_root [],
-            havt_root_layout [], havt_rp [], havt_rsl [], havt_rsl_amount [], havt_rsl_content [], havt_rsl_copyright [], havt_rsl_custom [], havt_rsl_legal [], havt_rsl_licence [],
+            havt_reals [], havt_rect [], havt_ref [], havt_refcontent [], havt_region [], havt_regpoint [], havt_reln [], havt_rem [], havt_removed [], havt_removeeventlistener [], havt_render [],
+            havt_root [], havt_root_layout [], havt_rp [], havt_rsl [], havt_rsl_amount [], havt_rsl_content [], havt_rsl_copyright [], havt_rsl_custom [], havt_rsl_legal [], havt_rsl_licence [],
             havt_rsl_payment [], havt_rsl_permits [], havt_rsl_prohibits [], havt_rsl_schema [], havt_rsl_standard [], havt_rsl_terms [], havt_rss [], havt_rss_author [],
             havt_rss_category [], havt_rss_channel [], havt_rss_cloud [], havt_rss_comments [], havt_rss_copyright [], havt_rss_day [], havt_rss_description [], havt_rss_docs [],
             havt_rss_enclosure [], havt_rss_generator [], havt_rss_guid [], havt_rss_height [], havt_rss_hour [], havt_rss_image [], havt_rss_item [], havt_rss_language [],
             havt_rss_lastbuilddate [], havt_rss_link [], havt_rss_managingeditor [], havt_rss_pubdate [], havt_rss_rating [], havt_rss_skipdays [], havt_rss_skiphours [],
             havt_rss_source [], havt_rss_textinput [], havt_rss_title [], havt_rss_ttl [], havt_rss_webmaster [], havt_rss_width [], havt_rt [], havt_rtc [], havt_ruby [], havt_rule [],
         havt_s [], havt_samp [], havt_scalarproduct [], havt_script [], havt_search [], havt_sdev [], havt_sec [], havt_sech [], havt_section [], havt_select [], havt_selectedcontent [],
-            havt_selector [], havt_semantics [], havt_sep [], havt_separator [], havt_seq [], havt_set [], havt_setdiff [], havt_shadow [], havt_share [], havt_sidebar [], havt_sin [], havt_sinh [],
-            havt_slot [], havt_small [], havt_smil [], havt_solidcolour [], havt_source [], havt_span [], havt_spacer [], havt_spot [], havt_sqrt [], havt_standby [], havt_stop [], havt_stoppropagation [], havt_strike [],
-            havt_strong [], havt_style [], havt_sub [], havt_subset [], havt_sum [], havt_summary [], havt_sup [], havt_svg [], havt_switch [], havt_symbol [],
+            havt_selector [], havt_semantics [], havt_sep [], havt_separator [], havt_seq [], havt_set [], havt_setdiff [], havt_shadow [], havt_share [], havt_sidebar [], havt_sin [],
+            havt_sinh [], havt_slot [], havt_small [], havt_smil [], havt_solidcolour [], havt_source [], havt_span [], havt_spacer [], havt_spot [], havt_sqrt [], havt_standby [],
+            havt_stop [], havt_stoppropagation [], havt_strike [], havt_strong [], havt_style [], havt_sub [], havt_subset [], havt_sum [], havt_summary [], havt_sup [], havt_svg [],
+            havt_switch [], havt_symbol [],
         havt_t [], havt_tab [], havt_tabbox [], havt_table [], havt_tan [], havt_tanh [], havt_tbody [], havt_tbreak [], havt_td [], havt_template [], havt_tendsto [], havt_text [],
-            havt_textarea [], havt_textpath [], havt_textstream [], havt_tfoot [], havt_th [], havt_thead [], havt_think [], havt_tilde [], havt_time [], havt_times [], havt_title [], havt_tr [], havt_track [],
-            havt_trackback_about [], havt_trackback_ping [], havt_traitdef [], havt_transformer [], havt_transition [], havt_transpose [], havt_tref [], havt_true [], havt_tspan [],
-            havt_tt [],
-        havt_u [], havt_ul [], havt_union [], havt_uplimit [], havt_use [],
+            havt_textarea [], havt_textpath [], havt_textstream [], havt_tfoot [], havt_th [], havt_thead [], havt_think [], havt_tilde [], havt_time [], havt_times [], havt_title [],
+            havt_toplayout [], havt_tr [], havt_track [], havt_trackback_about [], havt_trackback_ping [], havt_traitdef [], havt_transformer [], havt_transition [], havt_transitionfilter [],
+            havt_transpose [], havt_tref [], havt_true [], havt_tspan [], havt_tt [],
+        havt_u [], havt_ul [], havt_undefined [], havt_union [], havt_uplimit [], havt_use [],
         havt_var [], havt_variance [], havt_veaffine [], havt_vec [], havt_vector [], havt_vectoreffect [], havt_vectorproduct [], havt_veexclude [], havt_vefill [], havt_vejoin [],
-            havt_veintersect [], havt_vemarker [], havt_vemarkerpath [], havt_vepath [], havt_vepathref [], havt_vereverse [], havt_vesetback [], havt_vestroke [], havt_vestrokepath [], havt_veunion [],
-            havt_video [], havt_view [], havt_vkern [],
+            havt_veintersect [], havt_vemarker [], havt_vemarkerpath [], havt_vepath [], havt_vepathref [], havt_vereverse [], havt_vesetback [], havt_vestroke [], havt_vestrokepath [],
+            havt_veunion [], havt_video [], havt_view [], havt_vkern [],
         havt_wbr [],
         havt_xa [], havt_xml [], havt_xmp [], havt_xor [];
 
@@ -212,6 +213,7 @@ void avm_init (nitpick& )
     AVM_INIT (box);
     AVM_INIT (bq);
     AVM_INIT (br);
+    AVM_INIT (brush);
     AVM_INIT (bt);
     AVM_INIT (button);
     AVM_INIT (bvar);
@@ -255,6 +257,8 @@ void avm_init (nitpick& )
     AVM_INIT (curl);
     AVM_INIT (cursor);
     AVM_INIT (custom);
+    AVM_INIT (customattributes);
+    AVM_INIT (customtest);
     AVM_INIT (data);
     AVM_INIT (datagrid);
     AVM_INIT (datalist);
@@ -297,6 +301,7 @@ void avm_init (nitpick& )
     AVM_INIT (eulergamma);
     AVM_INIT (event_source);
     AVM_INIT (eventsource);
+    AVM_INIT (excl);
     AVM_INIT (exists);
     AVM_INIT (exp);
     AVM_INIT (exponentiale);
@@ -599,6 +604,7 @@ void avm_init (nitpick& )
     AVM_INIT (prefetch);
     AVM_INIT (preventdefault);
     AVM_INIT (primes);
+    AVM_INIT (priorityclass);
     AVM_INIT (product);
     AVM_INIT (progress);
     AVM_INIT (prototype);
@@ -641,6 +647,7 @@ void avm_init (nitpick& )
     AVM_INIT (ref);
     AVM_INIT (refcontent);
     AVM_INIT (region);
+    AVM_INIT (regpoint);
     AVM_INIT (reln);
     AVM_INIT (rem);
     AVM_INIT (removed);
@@ -766,6 +773,7 @@ void avm_init (nitpick& )
     AVM_INIT (time);
     AVM_INIT (times);
     AVM_INIT (title);
+    AVM_INIT (toplayout);
     AVM_INIT (tr);
     AVM_INIT (track);
     AVM_INIT (trackback_about);
@@ -773,6 +781,7 @@ void avm_init (nitpick& )
     AVM_INIT (traitdef);
     AVM_INIT (transformer);
     AVM_INIT (transition);
+    AVM_INIT (transitionfilter);
     AVM_INIT (transpose);
     AVM_INIT (tref);
     AVM_INIT (true);
@@ -780,6 +789,7 @@ void avm_init (nitpick& )
     AVM_INIT (tt);
     AVM_INIT (u);
     AVM_INIT (ul);
+    AVM_INIT (undefined);
     AVM_INIT (union);
     AVM_INIT (uplimit);
     AVM_INIT (use);
@@ -818,10 +828,11 @@ void avm_init (nitpick& )
 
 bool is_invalid_attribute_version (const html_version& v, const e_element tag, const e_attribute a)
 {   if (! v.known () || is_custom_attribute (a) || is_custom_element (tag)) return false;
-    const avm_t av = avm.at (tag);
-    const auto range = av.equal_range (a);
-    for (avm_t::const_iterator i = range.first; i != range.second; ++i)
-        if (may_apply (v, i -> second -> first_, i -> second -> last_)) return false;
+    if (! is_attribute_everywhere (a))
+    {   const avm_t av = avm.at (tag);
+        const auto range = av.equal_range (a);
+        for (avm_t::const_iterator i = range.first; i != range.second; ++i)
+            if (may_apply (v, i -> second -> first_, i -> second -> last_)) return false; }
     const avm_t avu = avm.at (elem_undefined);
     const auto rover = avu.equal_range (a);
     for (avm_t::const_iterator i = rover.first; i != rover.second; ++i)
@@ -830,10 +841,11 @@ bool is_invalid_attribute_version (const html_version& v, const e_element tag, c
 
 bool is_deprecated_attribute_version (const html_version& v, const e_element tag, const e_attribute a)
 {   if (! v.known () || is_custom_attribute (a) || is_custom_element (tag)) return false;
-    const avm_t& av = avm.at (tag);
-    const auto range = av.equal_range (a);
-    for (avm_t::const_iterator i = range.first; i != range.second; ++i)
-        if (may_apply (v, i -> second -> first_, i -> second -> last_)) return i -> second -> first_.deprecated (v);
+    if (! is_attribute_everywhere (a))
+    {   const avm_t& av = avm.at (tag);
+        const auto range = av.equal_range (a);
+        for (avm_t::const_iterator i = range.first; i != range.second; ++i)
+            if (may_apply (v, i -> second -> first_, i -> second -> last_)) return i -> second -> first_.deprecated (v); }
     const avm_t& avu = avm.at (elem_undefined);
     const auto rover = avu.equal_range (a);
     for (avm_t::const_iterator i = rover.first; i != rover.second; ++i)
@@ -841,7 +853,7 @@ bool is_deprecated_attribute_version (const html_version& v, const e_element tag
     return false; }
 
 bool not_production_attribute (const html_version& v, const e_element tag, const e_attribute a)
-{   if (v.known () && v.is_5 () && (! is_custom_attribute (a)) && (! is_custom_element (tag)))
+{   if (v.known () && v.is_5 () && (! is_custom_attribute (a)) && (! is_custom_element (tag)) && (! is_attribute_everywhere (a)))
     {   const avm_t& av = avm.at (tag);   
         const auto range = av.equal_range (a);
         for (avm_t::const_iterator i = range.first; i != range.second; ++i)
@@ -849,7 +861,7 @@ bool not_production_attribute (const html_version& v, const e_element tag, const
     return false; }
 
 bool is_attribute_required (const html_version& v, const e_element tag, const e_attribute a)
-{   if (v.known () && (! is_custom_attribute (a)) && (! is_custom_element (tag)))
+{   if (v.known () && (! is_custom_attribute (a)) && (! is_custom_element (tag)) && (! is_attribute_everywhere (a)))
     {   const avm_t& av = avm.at (tag);   
         const auto range = av.equal_range (a);
         for (avm_t::const_iterator i = range.first; i != range.second; ++i)
@@ -857,7 +869,7 @@ bool is_attribute_required (const html_version& v, const e_element tag, const e_
     return false; }
 
 bool is_attribute_rejected (const html_version& v, const e_element tag, const e_attribute a, flags_t& flags)
-{   if (v.known () && (! is_custom_attribute (a)) && (! is_custom_element (tag)))
+{   if (v.known () && (! is_custom_attribute (a)) && (! is_custom_element (tag)) && (! is_attribute_everywhere (a)))
     {   const avm_t& av = avm.at (tag);   
         const auto range = av.equal_range (a);
         for (avm_t::const_iterator i = range.first; i != range.second; ++i)

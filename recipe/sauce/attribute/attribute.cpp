@@ -1,6 +1,6 @@
    /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -22,13 +22,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "attribute/attribute.h"
 
 bool verify_attribute_version (nitpick& nits, const html_version& v, const e_element tag, const e_attribute id, const ::std::string& name, bool& excluded, bool& deprecated)
-{   if (! v.check_math_svg (nits, attr :: first_version (id), name)) excluded = true;
+{   if (! v.check_math_svg_etc (nits, attr :: first_version (id), name)) excluded = true;
     if (is_invalid_attribute_version (v, tag, id))
-    {   nits.pick (nit_invalid_attribute_version, es_error, ec_attribute, quote (name), " on <", elem::name (tag), "> is invalid in ", v.report ());
+    {   nits.pick (nit_invalid_attribute_version, es_error, ec_attribute, quote (name), " on <", elem::name (tag), "> is invalid in ", v.report (), " (4)");
         return false; }
     if (! excluded)
     {   excluded = attr :: first_version (id).invalid_addendum (v);
-        if (excluded) nits.pick (nit_excluded_attribute, es_warning, ec_attribute, "the attribute ", quote (name), " on <", elem::name (tag), "> is invalid in pure ", v.report ()); }
+        if (excluded) nits.pick (nit_excluded_attribute, es_warning, ec_attribute, "the attribute ", quote (name), " on <", elem::name (tag), "> is invalid in pure ", v.report (), " (9)"); }
     deprecated = is_deprecated_attribute_version (v, tag, id);
     if (deprecated) nits.pick (nit_deprecated_attribute, es_warning, ec_attribute, name, " on <", elem::name (tag), "> is deprecated in ", v.report (), " (3)");
     else if (not_production_attribute (v, tag, id))

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -38,6 +38,7 @@ bool parse_xml (nitpick& nits, html_version& version, const ::std::string::const
     else if (version.unknown ())
     {   const html_version s_v (get_min_version (context.svg_version ()));
         const html_version m_v (get_min_version (context.math_version ()));
+        const html_version sm_v (get_min_version (context.smil_version ()));
         html_version def (context.html_ver ());
         if (def.unknown ())
             def = html_tags;
@@ -45,13 +46,20 @@ bool parse_xml (nitpick& nits, html_version& version, const ::std::string::const
             if (s_v > def) def = s_v;
         if (! m_v.unknown ())
             if (m_v > def) def = m_v;
+        if (! sm_v.unknown ())
+            if (sm_v > def) def = sm_v;
         if (def < xhtml_1_0)
             def = xhtml_1_0;
         if (! s_v.unknown ())
             def.svg_version (s_v.svg_version ());
         if (! m_v.unknown ())
             def.math_version (m_v.math_version ());
-        switch (def.mjr ())
+        if (! sm_v.unknown ())
+            def.smil_version (sm_v.smil_version ());
+        if (def.smil ())
+        {   version = def;
+            nits.pick (nit_smil_version, es_info, ec_parser, "XML found, inferring ", def.smil_version_name ()); }
+        else switch (def.mjr ())
         {   case 0 :
             case 1 :
             case 2 :

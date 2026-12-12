@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -300,7 +300,6 @@ void vv_t :: en_virt ()
     stat_folder_ -> Enable (sltd || txt);
     stat_shadow_ -> Enable (sltd || txt);
     if (virt_.able_enable ()) virt_.enable (txt && f); }
-//    if (virt_.able_enable ()) virt_.add_ -> Enable (txt && f); }
 
 bool same_dirs (::std::string& note, const ::std::string& m, const ::std::string& n, const ::boost::filesystem::path& lhs, const ::boost::filesystem::path& rhs, const char* const ln, const char* const rn)
 {   ::std::stringstream ss;
@@ -351,19 +350,6 @@ void vv_t :: reval ()
     else
     {   const bool bes = (vv >= GSL_NARROW_CAST < int > (vvfix_.at (sel).size ()));
         val_.enable (bes); } }
-//        if (val_.ren_.enabled ()) // already tested by listedit
-//            val_.ren_.enable (bes && ! txt.empty ()); } }
-
-//    const ::std::string txt (val_.text_ -> GetValue ());
-//    if (sel < 0) val_.add_ -> Enable (false);
-//    if ((sel < 0) || (vv < 0))
-//    {   val_.erase_ -> Enable (false);        
-//        val_.rename_ -> Enable (false); }       
-//    else
-//    {   const bool bes = (vv >= GSL_NARROW_CAST < int > (vvfix_.at (sel).size ()));
-//        val_.erase_ -> Enable (bes);
-//        if (val_.rename_ -> IsEnabled ()) // already tested by listedit
-//            val_.rename_ -> Enable (bes && ! txt.empty ()); } }
 
 bool vv_t :: TransferDataToWindow ()
 {	if (invalid ()) return false;

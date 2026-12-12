@@ -1,4 +1,4 @@
--Y 1 -f ../toast/RSS/0.91/rss.conf
+-Y 1 -7 dec25 -f ../toast/RSS/0.91/rss.conf
 
 PASS ../toast/RSS/0.91/ex-1.rss
 1 xhtml_1_0

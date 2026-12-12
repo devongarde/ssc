@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -35,6 +35,13 @@ void element::pre_examine_element ()
         case elem_annotation :
         case elem_annotation_xml : examine_annotation (); break;
         case elem_area : examine_area (); break;
+        case elem_audio :
+        case elem_brush :
+        case elem_img :
+        case elem_ref :
+        case elem_text :
+        case elem_textstream :
+        case elem_video : examine_smil_alt (); break;
         case elem_base : examine_base (); break;
         case elem_body :
         case elem_head :
@@ -174,6 +181,10 @@ void element::post_examine_element ()
         case elem_div : examine_div (); break;
         case elem_dl : examine_dl (); break;
         case elem_dt : examine_dt (); break;
+        case elem_excl : 
+        case elem_par : 
+        case elem_priorityclass : 
+        case elem_seq : examine_smil_title (); break;
         case elem_fediffuselighting : examine_felighting (); break;
         case elem_fespecularlighting : examine_felighting (); break;
         case elem_fieldset : examine_fieldset (); break;
@@ -207,7 +218,6 @@ void element::post_examine_element ()
         case elem_h6 : examine_h123456 (); break;
         case elem_hgroup : examine_hgroup () ; break;
         case elem_head :
-        case elem_param :
         case elem_slot :
         case elem_template : test_no_role_no_aria (); break;
         case elem_header : examine_header (); break;
@@ -250,8 +260,7 @@ void element::post_examine_element ()
         case elem_ol : examine_ol (); break;
         case elem_option : examine_option (); break;
         case elem_output : examine_output (); break;
-        case elem_par : 
-        case elem_seq : examine_smil_title (); break;
+        case elem_param : examine_param (); break;
         case elem_piecewise : examine_piecewise (); break;
         case elem_picture : examine_picture (); break;
         case elem_reln : examine_equation (); break;
@@ -307,6 +316,10 @@ void element::post_examine_element ()
         case elem_trackback_about :
         case elem_trackback_ping :
             examine_trackback (); break;
+        case elem_transition :
+            examine_transition (); break;
+        case elem_transitionfilter :
+            examine_transitionfilter (); break;
         case elem_ul : examine_ul (); break;
         case elem_video : examine_video (); break;
         default : break; } }
@@ -439,7 +452,7 @@ void element::examine_self (
             {   if ((node_.id ().ns () == ns_default) && (elem :: is_invalid_version (node_.version (), tag)))
                     pick (nit_invalid_element_version, es_error, ec_element, "<", elem :: name (tag), "> is invalid in ", node_.version ().report (), " (1)");
                 post_examine = true;
-                node_.version ().check_math_svg (node_.nits (), node_.id ().first () , node_.id ().name ());
+                node_.version ().check_math_svg_etc (node_.nits (), node_.id ().first () , node_.id ().name ());
                 const html_version hv = elem :: first_version (tag);
                 if (hv.invalid_addendum (node_.version ())) pick (nit_invalid_addendum, es_error, ec_element, "<", elem :: name (tag), "> is part of an extension that is being ignored");
                 else if (hv.netscape ()) pick (nit_netscape, es_warning, ec_browser, "<", elem :: name (tag), ">: avoid (ancient) Netscape bespoke elements");
@@ -526,6 +539,7 @@ void element::examine_self (
                         if (node_.version () >= html_aria_1_3)
                             if (a_.known (a_aria_brailleroledescription)) examine_aria_brailleroledescription (); } }
 
+                if (a_.known (a_accelerate)) examine_accelerate (); 
                 if (a_.known (a_accesskey)) examine_accesskey ();
                 if (a_.known (a_clip)) examine_clip ();
                 if (a_.known (a_content)) examine_content ();
@@ -544,7 +558,6 @@ void element::examine_self (
                     if (a_.has_url ())
                         a_.verify_url (nits (), node_.version (), *this);
 
-                if (a_.known (a_keytimes)) examine_keytimes ();
                 if (a_.known (a_keysplines)) examine_keysplines ();
                 if (a_.known (a_other)) examine_other ();
                 if (a_.known (a_ref)) examine_ref ();
@@ -584,6 +597,8 @@ void element::examine_self (
                 if (node_.text ().empty ())
                     pick (nit_et, ed_mdn, "elementtiming", es_info, ec_element, "Here, ELEMENTTIMING applies to a background image or child text, but there's no child text");
                 break; }
+
+    if (a_.known (a_keytimes)) examine_keytimes ();
 
     if (post_examine)
     {   post_examine_element ();
@@ -741,11 +756,8 @@ void element::verify_document ()
             break;
         default :
             if (page_ -> count (elem_title) == 0)
-            {   bool naughty = true;
-                if ((page_ -> count (elem_rsl) > 0) || (page_ -> count (elem_rss) > 0) || (page_ -> count (elem_atom_feed) > 0))
-                    naughty = false;
-                if (naughty)
-                    pick (nit_title_required, ed_2, "5.2.1. Title", es_warning, ec_element, "the document header has no <TITLE>"); }
+                if ((page_ -> count (elem_rsl) == 0) && (page_ -> count (elem_rss) == 0) && (page_ -> count (elem_atom_feed) == 0) && (page_ -> count (elem_smil) == 0))
+                    pick (nit_title_required, ed_2, "5.2.1. Title", es_warning, ec_element, "the document header has no <TITLE>");
             if (! page_ -> charset_defined ())
                 pick (nit_charset_redefined, ed_50, "4.2.5.5 Specifying the document's character encoding", es_comment, ec_element, "Consider specifying a charset in the document header");
             break; }

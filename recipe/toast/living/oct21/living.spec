@@ -126,7 +126,7 @@ PASS ../toast/living/oct21/autofocus.html
 6 autofocus
 9 missing_close autofocus
 9 missing_close
-11 inserted_missing_closure
+11 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/oct21/b-1.html
 3 missing_close
@@ -340,11 +340,6 @@ PASS ../toast/living/oct21/el.html
 13 use_quote_code
 27 missing_close
 28 inserted_missing_closure
-
-PASS ../toast/living/oct21/embed.html
-6 reputation url_not_found
-8 wild_attribute reputation wild_attribute url_not_found
-10 reputation url_not_found
 
 PASS ../toast/living/oct21/et.html
 8 wrong_parent inserted_missing_closure
@@ -1075,9 +1070,7 @@ PASS ../toast/living/oct21/intro-2.html
 99 url_not_found
 107 newline_in_string
 107 newline_in_string url_not_found
-111 data_type
-111 attribute_required attribute_required
-111 attribute_required
+111 data_type attribute_required attribute_required version attribute_required
 129 url_not_found
 135 use_quote_code
 138 url_not_found
@@ -1205,7 +1198,7 @@ PASS ../toast/living/oct21/links-noopener.html
 
 PASS ../toast/living/oct21/links-noreferrer.html
 10 missing_close url_not_found rel_requires_href chocolate_teapot missing_close url_not_found wrong_parent rel_requires_href chocolate_teapot wrong_parent interactive
-12 inserted_missing_closure
+12 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/oct21/links-tag2.html
 19 unrecognised_value
@@ -1395,8 +1388,6 @@ PASS ../toast/living/oct21/noscript.html
 
 PASS ../toast/living/oct21/object.html
 7 url_not_found
-12 reputation
-16 track_missing
 
 PASS ../toast/living/oct21/ol.html
 10 inserted_missing_closure
@@ -1430,12 +1421,6 @@ PASS ../toast/living/oct21/p.html
 56 inserted_missing_closure
 57 inserted_missing_closure missing_close
 58 inserted_missing_closure
-
-PASS ../toast/living/oct21/param.html
-9 mime
-16 newline_in_string
-16 newline_in_string url_not_found
-21 url_not_found
 
 PASS ../toast/living/oct21/q.html
 7 use_double_quote_code
@@ -1638,9 +1623,7 @@ PASS ../toast/living/oct21/ssah-1.html
 27 url_not_found
 35 newline_in_string
 35 newline_in_string url_not_found
-40 data_type
-40 attribute_required attribute_required
-40 attribute_required
+40 data_type attribute_required attribute_required version attribute_required
 58 url_not_found
 64 use_quote_code
 67 url_not_found
@@ -1706,9 +1689,9 @@ PASS ../toast/living/oct21/strange-1.html
 PASS ../toast/living/oct21/strange-2.html
 0 title_required
 2 inserted_missing_parent missing_close naughty_lang inserted_missing_parent missing_close unrecognised_value unrecognised_value unrecognised_value unrecognised_value
-3 inserted_missing_closure inserted_missing_closure
+3 inserted_missing_closure inserted_missing_closure inserted_missing_closure
 4 inserted_missing_closure unrecognised_value
-5 inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
+5 inserted_missing_closure inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
 
 PASS ../toast/living/oct21/strange-3.html
 0 title_required

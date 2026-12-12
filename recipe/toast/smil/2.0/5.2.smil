@@ -1,0 +1,11 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/">
+  <head>
+    <layout>
+      <root-layout width="320" height="480" />
+      <region id="a" top="5" />
+    </layout>
+  </head>
+  <body>
+    <text region="a" src="text.html" dur="10s" />
+  </body>
+</smil>

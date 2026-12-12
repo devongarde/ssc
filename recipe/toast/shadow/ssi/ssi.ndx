@@ -1,9 +1,9 @@
 Static Site Checker
-0.2.26
+0.2.38
 ../toast/shadow/ssi
 0
 -
-12
+13
 /Users/dylan/project/app/ssc/recipe/toast/shadow/ssi
 /Users/dylan/project/app/ssc/recipe/toast/shadow/ssi
 0,0,0,18,0,0,0
@@ -39,4 +39,7 @@ var.html.model
 -1,0,0,256,0,0,0
 index.html.model
 /Users/dylan/project/app/ssc/recipe/toast/shadow/ssi/index.html.model
+-1,0,0,256,0,0,0
+ssi.ndx
+/Users/dylan/project/app/ssc/recipe/toast/shadow/ssi/ssi.ndx
 -1,0,0,256,0,0,0

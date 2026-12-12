@@ -1,4 +1,4 @@
--Y 1 -f ../toast/RSS/2.0/rss.conf
+-Y 1 -7 dec25 -f ../toast/RSS/2.0/rss.conf
 
 PASS ../toast/RSS/2.0/index.html
 2 naughty_lang

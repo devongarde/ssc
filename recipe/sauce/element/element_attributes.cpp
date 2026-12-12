@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -37,13 +37,48 @@ void element::span_check ()
         if ((y < 0) || (y > max_rowspan))
             pick (nit_bad_rowspan, ed_50, "4.9.11 Attributes common to td and th element", es_error, ec_attribute, "ROWSPAN must be a positive integer less than 65535"); } }
 
+void element::examine_accelerate ()
+{   PRESUME (a_.known (a_accelerate), __FILE__, __LINE__);
+    if (! a_.known (a_decelerate)) return;
+    const double a = a_.get_x < attr_accelerate > ();
+    const double d = a_.get_x < attr_decelerate > ();
+    if (a + d > 1.0)
+        pick (nit_0_1, ed_smil_2_0, "11.1.3 Attribute syntax", es_error, ec_attribute, "The sum of ACCELERATE and DECELERATE must not exceed 1"); }
+
 void element::examine_accesskey ()
 {   if ((node_.version ().mjr () > 4) && (node_.version () < html_jul09))
         pick (nit_attribute_unrecognised_here, es_error, ec_attribute, "ACCESSKEY requires a different version of HTML"); }
 
 void element::examine_animation_attributes ()
 {   const e_svg_version sv = node_.version ().svg_version ();
-    PRESUME ((sv != sv_none), __FILE__, __LINE__);
+    const e_smil_version sm = node_.version ().smil_version ();
+    PRESUME ((sv > sv_none) || (sm > smv_none), __FILE__, __LINE__);
+    if ((sm > smv_none) && ancestral_elements_.test (elem_smil))
+    {   if (a_.good (a_actuate))
+        {   const e_actuate ea = static_cast < e_actuate > (a_.get_int (a_actuate));
+            if (ea != ea_onload)
+                pick (nit_smil_animate, ed_smil_2_0, "3.4.1 Specifying the animation target", es_error, ec_link, "here, ACTUATE's value must be 'onLoad'"); }
+        if (a_.good (a_type))
+        {   const e_xlinktype ex = static_cast < e_xlinktype > (a_.get_int (a_type));       
+            if (ex != xlt_simple)
+                pick (nit_smil_animate, ed_smil_2_0, "3.4.1 Specifying the animation target", es_error, ec_link, "here, TYPE's value must be 'simple'"); }
+        if (a_.good (a_show))
+        {   const e_xlshow es = static_cast < e_xlshow > (a_.get_int (a_show));       
+            if (es != xl_embed)
+                pick (nit_smil_animate, ed_smil_2_0, "3.4.1 Specifying the animation target", es_error, ec_link, "here, SHOW's value must be 'embed'"); }
+        if (a_.known (a_values) && ((a_.known (a_from) || a_.known (a_to) || a_.known (a_by))))
+            pick (nit_smil_animate, ed_smil_2_0, "3.4.4 Simple animation functions specified by from, to and by", es_warning, ec_link, "FROM, TO and BY are ignored when VALUES is supplied");
+        if (! a_.known (a_attributename))
+            switch (tag ())
+            {   case elem_animate :
+                case elem_animatecolour :
+                case elem_set :
+                    pick (nit_smil_animate, ed_smil_2_0, "3.5.1 The animate element", es_warning, ec_link, "The attribute 'animateName' is required with <", node_.id ().name (), ">");
+                    break;
+                default :
+                    break; }
+        examine_smil_alt ();
+        return; }
     bool block_add = false;
     if (a_.good (a_xlinkhref))
     {   auto xh (a_.get_x < attr_xlinkhref > ());
@@ -263,16 +298,20 @@ void element::examine_keysplines ()
             pick (nit_keytimes, ed_svg_1_1, "19.2.9 Attributes that define animation values over time", es_error, ec_attribute, "KEYSPLINES requires one less entry than KEYTIMES"); } }
 
 void element::examine_keytimes ()
-{   auto kt = a_.get_x < attr_keytimes > ();
+{   const ::std::string kor (a_.original (a_keytimes));
+    const vstr_t kt = split_by_semi (kor);
     const ::std::size_t n = kt.size ();
     if (! a_.known (a_values))
-    {   if (n != 2) pick (nit_keytimes, ed_svg_1_1, "19.2.9 Attributes that define animation values over time", es_error, ec_attribute, "KEYTIMES without VALUES should have precisely two numbers");
+    {   if (n != 2) pick (nit_keytimes, ed_svg_1_1, "19.2.9 Attributes that define animation values over time", es_error, ec_attribute,
+        "KEYTIMES without VALUES should have precisely two numbers, not ", n, ".");
         return; }
     if (! a_.good (a_values)) return;
-    auto vl = a_.get_x < attr_values > ();
+    const ::std::string vor (a_.original (a_values));
+    const vstr_t vl = split_by_semi (vor);
     const ::std::size_t m = vl.size ();
     if (n != m)
-        pick (nit_keytimes, ed_svg_1_1, "19.2.9 Attributes that define animation values over time", es_error, ec_attribute, "KEYTIMES must have the same quantity of numbers as VALUES"); }
+        pick (nit_keytimes, ed_svg_1_1, "19.2.9 Attributes that define animation values over time",
+            es_error, ec_attribute, "KEYTIMES (", n, ") must have the same quantity of numbers as VALUES (", m, ")"); }
 
 void element::examine_langs (lingo& lang)
 {   if (a_.good (a_xmllang))

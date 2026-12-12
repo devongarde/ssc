@@ -1,0 +1,13 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language"
+xmlns:smil30="http://www.example.org/2002/SMIL30/">
+
+<head>
+</head>
+<body>
+
+  <smil30:foo>
+    ...
+  </smil30:foo>
+
+</body>
+</smil>

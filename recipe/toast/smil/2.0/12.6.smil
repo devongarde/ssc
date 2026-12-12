@@ -1,0 +1,13 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <transition ...="" type="fanWipe" subtype="centerTop" dur="1s"/>
+
+  <transition ...="" type="fanWipe" subtype="centerTop" dur="1s"
+  horzRepeat="1" vertRepeat="2"/>
+
+
+</body>
+</smil>

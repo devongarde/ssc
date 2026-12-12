@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -133,6 +133,7 @@ class element
     void examine_vocab ();
     void examine_descendant_in (const element* filter);
     void examine_media_element (e_element elem, const char* ref, const char* name, const uint64_t family);
+    void examine_accelerate ();
     void examine_accesskey ();
     void examine_animation_attributes ();
     void examine_aria_brailleroledescription ();
@@ -272,6 +273,7 @@ class element
     void examine_ol ();
     void examine_option ();
     void examine_output ();
+    void examine_param ();
     void examine_picture ();
     void examine_piecewise ();
     void examine_progress ();
@@ -331,6 +333,8 @@ class element
     void examine_title ();
     void examine_track ();
     void examine_trackback ();
+    void examine_transition ();
+    void examine_transitionfilter ();
     void examine_ul ();
     void examine_video ();
     ::std::string text (const bool simplify = false) const { return node_.text (simplify); }

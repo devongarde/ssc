@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<smil xmlns="http://www.w3.org/SMIL20/Language">
+  <head>
+
+    <!-- The layout section defines regions in which to place content -->
+    <layout>
+      ...
+    </layout>
+
+    <!-- Transitions defined in head act on content defined in body -->
+    <transition id="fade" type="fade" dur="1s"/>
+    <transition id="push" type="pushWipe" dur="0.5s"/>
+
+  </head>
+
+  <!-- The body section defines the content to be used and how it will be displayed -->
+  <body>
+
+    <par>
+      <img src="imagefile.jpg" transIn="fade"/>
+      <video src="soundfile.aif" transOut="push"/>
+    </par>
+
+  </body>
+</smil>

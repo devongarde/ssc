@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -122,21 +122,25 @@ void element::examine_annotation ()
 void element::examine_area ()
 {   const bool href_known = a_.known (a_href);
     const bool alt_known = a_.known (a_alt);
+    const bool coords_known = a_.known (a_coords);
     if (href_known) check_extension_compatibility (nits (), node_.version (), a_.get_urls (a_href), MIME_PAGE);
-    if (node_.version ().is_5 ())
-    {   if (! any (ancestral_elements_, empty_element_bitset | elem_map | elem_template))
-            pick (nit_area_map_template, ed_50, "4.7.12 The area element", es_error, ec_element, "<AREA> requires a <MAP> or a <TEMPLATE> ancestor");
-        if (href_known)
-        {    if (! alt_known)
-                pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "HREF requires ALT"); }
-        else
-        {   if (alt_known)
-                pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "ALT requires HREF");
-            if (a_.known (a_target) || a_.known (a_download) || a_.known (a_rel))
-                pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "DOWNLOAD, REL, and TARGET each require HREF");
-            if (a_.known (a_hreflang) || a_.known (a_type))
-                if ((node_.version () < html_jan17) || (node_.version ().w3 ()))
-                    pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "HREFLANG and TYPE both require HREF"); } }
+    if (! node_.version ().smil ())
+    {   if (! coords_known) 
+            pick (nit_attribute_required, es_error, ec_attribute, "<AREA> requires COORDS in ", node_.version ().name ());
+        if (node_.version ().is_5 ())
+        {   if (! any (ancestral_elements_, empty_element_bitset | elem_map | elem_template))
+                pick (nit_area_map_template, ed_50, "4.7.12 The area element", es_error, ec_element, "<AREA> requires a <MAP> or a <TEMPLATE> ancestor");
+            if (href_known)
+            {    if (! alt_known)
+                    pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "HREF requires ALT"); }
+            else
+            {   if (alt_known)
+                    pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "ALT requires HREF");
+                if (a_.known (a_target) || a_.known (a_download) || a_.known (a_rel))
+                    pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "DOWNLOAD, REL, and TARGET each require HREF");
+                if (a_.known (a_hreflang) || a_.known (a_type))
+                    if ((node_.version () < html_jan17) || (node_.version ().w3 ()))
+                        pick (nit_requires_href, ed_50, "4.7.12 The area element", es_warning, ec_attribute, "HREFLANG and TYPE both require HREF"); } } }
     if (a_.good (a_shape))
     {   type_master < t_shape7 > s7;
         nitpick knots;
@@ -347,13 +351,12 @@ void element::examine_atom_uri ()
     u.verify (nits (), node_.version (), *this); }
 
 void element::examine_audio ()
-{   if ((page_ != nullptr) && (page_ -> dot_smil ()))
-        examine_smil_alt ();
-    else if (! node_.version ().is_5 () && ! node_.version ().is_svg_12 ())
-        pick (nit_invalid_element_version, es_error, ec_element, "<AUDIO> requires HTML 5 or SVG 1.2");
-    else
-    {   examine_media_element (elem_audio, "4.7.7 The audio element", "<AUDIO>", MIME_AUDIO);
-        if (a_.known (a_autoplay)) pick (nit_autoplay, es_warning, ec_rudeness, "AUTOPLAY on <AUDIO> is usually rude"); } }
+{   if (! node_.version ().smil ())
+        if (! node_.version ().is_5 () && ! node_.version ().is_svg_12 ())
+            pick (nit_invalid_element_version, es_error, ec_element, "<AUDIO> requires HTML 5, SMIL, or SVG 1.2");
+        else
+        {   examine_media_element (elem_audio, "4.7.7 The audio element", "<AUDIO>", MIME_AUDIO);
+            if (a_.known (a_autoplay)) pick (nit_autoplay, es_warning, ec_rudeness, "AUTOPLAY on <AUDIO> is unspeakably rude"); } }
 
 void element::examine_base ()
 {   if (node_.version () == html_tags)

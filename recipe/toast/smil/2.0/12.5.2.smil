@@ -1,0 +1,12 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <transitionfilter type="windshieldWipe"
+  begin="4" dur="3" from="0.5" to="1.0" >
+    <param name="radius" value="3in" />
+    </transitionFilter>
+
+</body>
+</smil>

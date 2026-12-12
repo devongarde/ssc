@@ -1,0 +1,35 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par dur="indefinite">
+    <img id="foo" end="click" ...=""/>
+    <video id="bar" begin="foo.endEvent" ...=""/>
+    <audio id="copy" begin="foo.end" ...=""/>
+  </par>
+
+  <par dur="indefinite">
+    <img id="foo" ...=""/>
+    <video id="bar" begin="foo.click+3s" ...=""/>
+    <audio id="copy" begin="bar.beginEvent" ...=""/>
+  </par>
+
+  <par dur="indefinite">
+    <img id="foo" ...=""/>
+    <video id="bar" begin="foo.click-3s" ...=""/>
+    <audio id="copy" begin="bar.beginEvent" ...=""/>
+  </par>
+
+  <par>
+    <par begin="5s">
+      <par begin="-5s">
+        <img id="foo" begin="1s; 8s" dur="3s" ...=""/>
+      </par>
+    </par>
+    <img id="bar" begin="foo.begin" dur="1s" ...=""/>
+    <audio id="beep" begin="foo.beginEvent" dur="1s" ...=""/>
+  </par>
+
+</body>
+</smil>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -90,6 +90,17 @@ hav_t havt_event_source [] =
 hav_t havt_eventsource [] =
 {   { { HTML_JUL08 }, { HTML_JUN09 }, elem_eventsource, a_src },
     STANDARD_HTML5_ATTRIBUTES (elem_eventsource),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_excl [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, a_endsync, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, a_repeat, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, a_title, EP_SMIL },
+    SMIL_1_MOPART (elem_excl),
+    SMIL_20_CONTROL (elem_excl),
+    SMIL_20_MEDXTRA (elem_excl),
+    SMIL_20_TIMING (elem_excl),
+    SMIL_20_COMMON (elem_excl),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_exists [] =

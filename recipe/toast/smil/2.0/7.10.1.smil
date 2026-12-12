@@ -1,0 +1,10 @@
+<smil xmlns:smil2="http://www.w3.org/2001/SMIL20/Language">
+
+  <switch>
+    <audio src="radio.wav" clipBegin="marker=song1" clipEnd="marker=moderator1"
+    system-required="smil2" />
+    <audio src="radio.wav" clip-begin="npt=0s" clip-end="npt=3:50" />
+  </switch>
+
+  <audio src="radio.wav" clipBegin="marker=song1" clipEnd="marker=moderator1"
+  clip-begin="npt=0s" clip-end="npt=3:50" />

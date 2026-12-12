@@ -1,0 +1,13 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <seq>
+    <img id="i1" begin="0s" dur="5s" src="img1.jpg" />
+    <img id="i2" dur="10s" src="img2.jpg" />
+    <img id="i3" begin="1s" dur="5s" src="img3.jpg" />
+  </seq>
+
+</body>
+</smil>

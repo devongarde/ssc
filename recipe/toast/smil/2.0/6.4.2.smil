@@ -1,0 +1,13 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  ...
+  <seq>
+    <video src="http://www.example.org/graph.imf"/>
+    <par>
+      <a tabindex="4" href="http://www.example.org/presentation">
+        <video src="http://www.example.org/graph.imf" ...="" />
+      </a>
+      <video tabindex="3" src="http://www.example.org/v1.mpg" ...="" />
+      <text tabindex="1" src="http://www.example.org/caption1.html" ...="" />
+      <text tabindex="2" src="http://www.example.org/caption2.html" ...="" />
+    </par>
+  </seq>

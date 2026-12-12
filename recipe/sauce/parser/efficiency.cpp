@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -111,14 +111,14 @@ bool is_closure_required (const element_node& current)
 
 void report_closure (nitpick& nits, const e_nit nit, const html_version& v, const element_node& current)
 {   if (context.analysis () == anal_original)
-        nits.pick (nit, es_warning, ec_element, "</", current.id ().name (), "> is missing");
+        nits.pick (nit, es_warning, ec_element, "</", current.id ().name (), "> for <", append2 (current.id ().name (), " ", limited_string (current.attributes ().rpt ())), "> is missing");
     else if (! current.id ().is_lazy (v))
-        nits.pick (nit, es_error, ec_element, "</", current.id ().name (), "> is missing and required");
+        nits.pick (nit, es_error, ec_element, "</", current.id ().name (), "> for <", append2 (current.id ().name (), " ", limited_string (current.attributes ().rpt ())), "> is missing and required");
     else if (is_closure_required (current))
-        nits.pick (nit, es_error, ec_element, "</", current.id ().name (), "> is missing and required in this case");
+        nits.pick (nit, es_error, ec_element, "</", current.id ().name (), "> for <", append2 (current.id ().name (), " ", limited_string (current.attributes ().rpt ())), "> is missing and required in this case");
     else if (context.efficient ())
         nits.pick (nit_inefficient, ed_jun23, "1.11.2: Errors that result in disproportionately poor performance", es_info, ec_element,
-            "</", elem :: name (current.tag ()), "> is optional, but its absence may waste browser resources"); }
+            "</", current.id ().name (), "> for <", append2 (elem :: name (current.tag ()), " ", limited_string (current.attributes ().rpt ())), "> is optional, but its absence may waste browser resources"); }
 
 bool is_open_required (const elem& id, const element_node& current)
 {   if (context.analysis () == anal_original) return false;

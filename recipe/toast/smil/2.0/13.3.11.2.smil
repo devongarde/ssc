@@ -1,0 +1,5 @@
+<smil ...="" xmlns:example="http://www.example.com">
+  <img id="foo" ...=""/>
+  <audio begin="foo.example:focusInEvent"...=""/>
+  ...
+</smil>

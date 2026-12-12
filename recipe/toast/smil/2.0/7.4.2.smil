@@ -1,0 +1,25 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par>
+    <seq>
+      <par>
+        <img src="image1.jpg" region="foo1" fill="freeze" erase="never" ...=""/>
+        <audio src="audio1.au"/>
+      </par>
+      <par>
+        <img src="image2.jpg" region="foo2" fill="freeze" erase="never" ...=""/>
+        <audio src="audio2.au"/>
+      </par>
+      ...
+      <par>
+        <img src="imageN.jpg" region="fooN" fill="freeze" erase="never" ...=""/>
+        <audio src="audioN.au"/>
+      </par>
+    </seq>
+  </par>
+
+</body>
+</smil>

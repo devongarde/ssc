@@ -1,0 +1,56 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <img ...="">
+    <animateMotion dur="8s" accelerate=".25" decelerate=".25" ...=""/>
+  </img>
+
+  <img ...="">
+    <animate attributeName="left" dur="4s" decelerate=".25"
+    from="-1000" to="0" additive="sum" />
+  </img>
+
+  <img ...="">
+    <animateMotion by="20, 0" dur="5s" autoReverse="true" repeatCount="3"/>
+  </img>
+
+  <img ...="">
+    <animateMotion by="20, 0" dur="5s" autoReverse="true"
+    repeatDur="15" end="click" fill="freeze"/>
+  </img>
+
+  <img ...="">
+    <animateMotion by="20, 0" dur="4s" autoReverse="true"
+    accelerate=".25" decelerate=".25" />
+  </img>
+
+  <animateTransform type="rotate" from="20" to="-20" dur="1s" repeatCount="indefinite"
+  accelerate=".5" decelerate=".5" autoReverse="true" ...="" />
+
+  <animateMotion dur="10s" repeatCount="2" speed="2.0" path= "..." />
+
+  <par speed="2.0">
+    <animate begin="2s" dur="9s" speed="0.75" ...=""/>
+  </par>
+
+  <par speed="2.0">
+    <animate begin="2s" dur="9s" speed="0.75"
+    repeatCount="4" end="click" ...=""/>
+  </par>
+
+  <par speed="2.0">
+    <img id="foo" dur="30s" ...=""/>
+    <animate dur="9s" speed="0.75"
+    repeatCount="4" end="click; foo.end" ...=""/>
+  </par>
+
+  <par speed="2.0">
+    <img id="foo" dur="30s" ...=""/>
+    <animate begin="2s" dur="9s" speed="0.75"
+    repeatCount="4" end="foo.end+6s" ...=""/>
+  </par>
+
+</body>
+</smil>

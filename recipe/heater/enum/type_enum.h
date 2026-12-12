@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -207,7 +207,7 @@ template < e_type E, typename ENUM, typename CATEGORY, CATEGORY INIT, class LC >
         careless_case < LC > :: validate (nits, v, get_string (), pret);
         const html_version f = symbol < html_version, ENUM, CATEGORY, INIT, LC > :: first ();
         if (! may_apply (v, f, symbol < html_version, ENUM, CATEGORY, INIT, LC > :: last ()))
-        {   v.check_math_svg (nits, f, name ());
+        {   v.check_math_svg_etc (nits, f, name ());
             nits.pick (nit_wrong_version, es_error, ec_type, quote (s), " is invalid here in ", v.report (), " (3)"); }
         else if (! v.is_css_compatible (f.ext2 (), f.ext3 (), f.ext4 (), f.ext5 ()))
             nits.pick (nit_css_version, es_error, ec_type, quote (s), " is invalid here, but valid with, for example, CSS ", f.long_css_version_name ());
@@ -224,7 +224,7 @@ template < e_type E, typename ENUM, typename CATEGORY, CATEGORY INIT, class LC >
             if ((f.ext () & HE_M3_NONSTAND) != 0)
                 nits.pick (nit_non_standard_value, es_warning, ec_type, quote (s), " is non-standard in ", v.report (), ", and unlikely to be supported by many browsers");
             else if (f.bespoke ())
-                nits.pick (nit_bespoke_obsolete, es_comment, ec_type, quote (s), " is bespoke, obsolete, or both, so is unlikely to be supported by every browser.");
+                nits.pick (nit_bespoke_obsolete, es_comment, ec_type, quote (s), " is bespoke, obsolete, or both, so is unlikely to be supported in all cases.");
             else if (f.smil ())
                 if (! v.smil ())
                     nits.pick (nit_smil, es_error, ec_smil, quote (s), " requires SMIL.");
@@ -261,6 +261,12 @@ template < > struct type_master < t_alignment_baseline > : ENUM_N (alignment_bas
 
 template < > struct type_master < t_alignplus > : ENUM_N (alignplus)
 { using ENUM_N (alignplus) :: enum_n; };
+
+template < > struct type_master < t_analysis > : ENUM_N (analysis)
+{ using ENUM_N (analysis) :: enum_n; };
+
+template < > struct type_master < t_anim_timing > : ENUM_N (anim_timing)
+{ using ENUM_N (anim_timing) :: enum_n; };
 
 template < > struct type_master < t_aria_current > : ENUM_N (aria_current)
 { using ENUM_N (aria_current) :: enum_n; };
@@ -336,6 +342,9 @@ template < > struct type_master < t_country > : ENUM_N (country)
 
 template < > struct type_master < t_copy > : ENUM_N (copy)
 { using ENUM_N (copy) :: enum_n; };
+
+template < > struct type_master < t_cpu > : ENUM_N (cpu)
+{ using ENUM_N (cpu) :: enum_n; };
 
 template < > struct type_master < t_cr_fileproperty > : ENUM_N (cr_fileproperty)
 { using ENUM_N (cr_fileproperty) :: enum_n; };
@@ -785,6 +794,9 @@ template < > struct type_master < t_dominantbaseline > : ENUM_N (dominantbaselin
 template < > struct type_master < t_enterkeyhint > : ENUM_N (enterkeyhint)
 { using ENUM_N (enterkeyhint) :: enum_n; };
 
+template < > struct type_master < t_environment > : ENUM_N (environment)
+{ using ENUM_N (environment) :: enum_n; };
+
 template < > struct type_master < t_evt_action > : ENUM_N (evt_action)
 { using ENUM_N (evt_action) :: enum_n; };
 
@@ -1002,6 +1014,9 @@ template < > struct type_master < t_nit_section > : ENUM_N (nit_section)
 template < > struct type_master < t_ogtype > : ENUM_N (ogtype)
 { using ENUM_N (ogtype) :: enum_n; };
 
+template < > struct type_master < t_operatingsystem > : ENUM_N (operatingsystem)
+{ using ENUM_N (operatingsystem) :: enum_n; };
+
 template < > struct type_master < t_output_template > : ENUM_N (output_template)
 { using ENUM_N (output_template) :: enum_n; };
 
@@ -1125,6 +1140,9 @@ template < > struct type_master < t_recipe_time > : ENUM_N (recipe_time)
 template < > struct type_master < t_referrer > : ENUM_N (referrer)
 { using ENUM_N (referrer) :: enum_n; };
 
+template < > struct type_master < t_regalign > : ENUM_N (regalign)
+{ using ENUM_N (regalign) :: enum_n; };
+
 template < > struct type_master < t_rendering_in_tents > : ENUM_N (rendering_in_tents)
 { using ENUM_N (rendering_in_tents) :: enum_n; };
 
@@ -1196,6 +1214,12 @@ template < > struct type_master < t_smei > : ENUM_N (smei)
 
 template < > struct type_master < t_smil_version > : ENUM_N (smil_version)
 { using ENUM_N (smil_version) :: enum_n; };
+
+template < > struct type_master < t_smilclipmetric > : ENUM_N (smilclipmetric)
+{ using ENUM_N (smilclipmetric) :: enum_n; };
+
+template < > struct type_master < t_smilevent > : ENUM_N (smilevent)
+{ using ENUM_N (smilevent) :: enum_n; };
 
 template < > struct type_master < t_smilfill > : ENUM_N (smilfill)
 { using ENUM_N (smilfill) :: enum_n; };
@@ -1284,6 +1308,9 @@ template < > struct type_master < t_text_decoration > : ENUM_N (text_decoration)
 template < > struct type_master < t_text_rendering > : ENUM_N (text_rendering)
 { using ENUM_N (text_rendering) :: enum_n; };
 
+template < > struct type_master < t_timeaction > : ENUM_N (timeaction)
+{ using ENUM_N (timeaction) :: enum_n; };
+
 template < > struct type_master < t_tld > : ENUM_N (tld)
 { using ENUM_N (tld) :: enum_n; };
 
@@ -1295,6 +1322,12 @@ template < > struct type_master < t_transformbehaviour > : ENUM_N (transformbeha
 
 template < > struct type_master < t_transform_fn > : ENUM_N (transform_fn)
 { using ENUM_N (transform_fn) :: enum_n; };
+
+template < > struct type_master < t_transition_subtype > : ENUM_N (transition_subtype)
+{ using ENUM_N (transition_subtype) :: enum_n; };
+
+template < > struct type_master < t_transition_type > : ENUM_N (transition_type)
+{ using ENUM_N (transition_type) :: enum_n; };
 
 template < > struct type_master < t_turbulence_type > : ENUM_N (turbulence_type)
 { using ENUM_N (turbulence_type) :: enum_n; };
@@ -1358,6 +1391,12 @@ template < > struct type_master < t_whitespace > : ENUM_N (whitespace)
 
 template < > struct type_master < t_writingmode > : ENUM_N (writingmode)
 { using ENUM_N (writingmode) :: enum_n; };
+
+template < > struct type_master < t_xlinktype > : ENUM_N (xlinktype)
+{ using ENUM_N (xlinktype) :: enum_n; };
+
+template < > struct type_master < t_xlshow > : ENUM_N (xlshow)
+{ using ENUM_N (xlshow) :: enum_n; };
 
 template < > struct type_master < t_xmlns > : ENUM_N (xmlns)
 { using ENUM_N (xmlns) :: enum_n; };

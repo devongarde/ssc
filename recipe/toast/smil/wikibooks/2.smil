@@ -1,0 +1,19 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <head>
+    <layout>
+      <root-layout width="320" height="240"/>
+      <region id="text1_region" left="0" top="0" width="160" height="120"/>
+      <region id="text2_region" left="160" top="120" width="160" height="120"/>
+      <region id="text3_region" left="80" top="60" width="160" height="120"/>
+      <region id="image_region" left="0" top="0" width="320" height="240"/>
+    </layout>
+  </head>
+  <body>
+    <seq>
+      <text src="data:text/plain,First%20Slide" region="text1_region" dur="2s"/>
+      <text src="data:text/plain,Second%20Slide" region="text2_region" dur="3s"/>
+      <text src="data:text/plain,Third%20Slide" region="text3_region" dur="3s"/>
+      <img src="sample_jpg.jpg" region="image_region" dur="3s"/>
+    </seq>
+  </body>
+</smil>

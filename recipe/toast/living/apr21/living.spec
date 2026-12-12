@@ -126,7 +126,7 @@ PASS ../toast/living/apr21/autofocus.html
 6 autofocus
 9 missing_close autofocus
 9 missing_close
-11 inserted_missing_closure
+11 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/apr21/b-1.html
 3 missing_close
@@ -1205,7 +1205,7 @@ PASS ../toast/living/apr21/links-noopener.html
 
 PASS ../toast/living/apr21/links-noreferrer.html
 10 missing_close url_not_found rel_requires_href chocolate_teapot missing_close url_not_found wrong_parent rel_requires_href chocolate_teapot wrong_parent interactive
-12 inserted_missing_closure
+12 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/apr21/links-tag2.html
 19 unrecognised_value
@@ -1705,9 +1705,9 @@ PASS ../toast/living/apr21/strange-1.html
 PASS ../toast/living/apr21/strange-2.html
 0 title_required
 2 inserted_missing_parent missing_close naughty_lang inserted_missing_parent missing_close unrecognised_value unrecognised_value unrecognised_value unrecognised_value
-3 inserted_missing_closure inserted_missing_closure
+3 inserted_missing_closure inserted_missing_closure inserted_missing_closure
 4 inserted_missing_closure unrecognised_value
-5 inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
+5 inserted_missing_closure inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
 
 PASS ../toast/living/apr21/strange-3.html
 0 title_required

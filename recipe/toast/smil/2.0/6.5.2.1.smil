@@ -1,0 +1,10 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <body>
+    <video src="video" title="Interview" >
+      <area id="firstQ" begin="0s" dur="20s" title="first question" />
+      Synchronized Multimedia Integration Language (SMIL 2.0) - [Second Ed... https://www.w3.org/TR/2005/REC-SMIL2-20050107/smil20.html
+      133 of 455 11/12/2020, 05:15
+      <area id="firstA" begin="first0.end" dur="50s" title="first answer" />
+    </video>
+  </body>
+</smil>

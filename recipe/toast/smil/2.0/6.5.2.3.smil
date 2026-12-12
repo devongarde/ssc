@@ -1,0 +1,10 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <body>
+    <video src="video" title="Interview" >
+      <area begin="0s" dur="20s" title="first question"
+      href="http://www.example.org/question"/>
+      <area begin="20s" dur="50s" title="first answer"
+      href="http://www.example.org/answer"/>
+    </video>
+  </body>
+</smil>

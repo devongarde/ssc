@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -32,36 +32,6 @@ struct hav_t
     { { HTML_PLUS }, { HTML_PLUS }, ELEM, a_id }, \
     { { HTML_PLUS }, { HTML_PLUS }, ELEM, a_index }, \
     { { HTML_PLUS }, { HTML_PLUS }, ELEM, a_lang }
-
-#define SMIL_ATTRIBUTES(ELEM) \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_id, EP_SMIL }
-
-#define SMIL_MEDOBJ(ELEM) \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_abstract, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_author, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_begin, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_clip_begin, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_clip_end, EP_SMIL },  \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_copyright, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_dur, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_end, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_fill, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_longdesc, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_region, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_src, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_bitrate, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_captions, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_language, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_overdub_or_caption, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_required, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_screen_depth, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_system_screen_size, EP_SMIL }
-
-#define SMIL_MEDTOO(ELEM) \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_alt, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_title, EP_SMIL }, \
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_type, EP_SMIL }
-
 #define HTML_CID_ATTRIBUTES(ELEM, MAJOR_FROM, MINOR_FROM, MAJOR_TO, MINOR_TO) \
     { { MAJOR_FROM, MINOR_FROM, HV_RFC_1942 | HV_RFC_2070 }, { MAJOR_TO, MINOR_TO }, ELEM, a_class }, \
     { { MAJOR_FROM, MINOR_FROM, HV_RFC_1942 | HV_RFC_2070 }, { MAJOR_TO, MINOR_TO }, ELEM, a_id }
@@ -383,6 +353,173 @@ struct hav_t
 
 #define RDFa_META_ATTRIBUTES(ELEM) \
     RDFA_ATTRIBUTES_EX (ELEM, HE_RDFA)
+
+#define SMIL_1_COMMON(ELEM) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_id, EP_SMIL }
+
+#define SMIL_1_CONTROL_BASE(ELEM) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_bitrate, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_captions, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_language, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_overdub_or_caption, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_required, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_screen_depth, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_system_screen_size, EP_SMIL }
+
+#define SMIL_1_CONTROL(ELEM) \
+    SMIL_1_CONTROL_BASE (ELEM)
+
+#define SMIL_1_TIMING_URK(ELEM,BASE_OOC) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, BASE_OOC }, { HTML_UNDEF }, ELEM, a_dur, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, BASE_OOC }, { HTML_UNDEF }, ELEM, a_fill, EP_SMIL }
+
+#define SMIL_1_TIMING_BASE(ELEM,BASE_OOC) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, BASE_OOC }, { HTML_UNDEF }, ELEM, a_clip_begin, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, BASE_OOC }, { HTML_UNDEF }, ELEM, a_clip_end, EP_SMIL }, \
+    SMIL_1_TIMING_URK (ELEM,BASE_OOC)
+
+#define SMIL_1_TIMING(ELEM) \
+    SMIL_1_TIMING_BASE (ELEM, H5_SMIL_12)
+
+#define SMIL_1_MOPART(ELEM) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_abstract, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_author, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_begin, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_copyright, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_end, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, ELEM, a_region, EP_SMIL }
+
+#define SMIL_1_MEDOBJ(ELEM) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_longdesc, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_src, EP_SMIL }, \
+    SMIL_1_MOPART (ELEM)
+
+#define SMIL_1_MEDTOO(ELEM) \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_alt, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_title, EP_SMIL }, \
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, ELEM, a_type, EP_SMIL }
+
+#define SMIL_20_ANIM(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_accumulate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_actuate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_additive, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_attributename, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_attributetype, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_by, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_calcmode, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_customtest, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_filldefault, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_from, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_keysplines, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_keytimes, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_show, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_targetelement, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_to, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_type, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_values, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_xlinkhref, EP_SMIL }
+
+#define SMIL_20_COMMON(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_abstract, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_author, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_class, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_copyright, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_title, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_xmllang, EP_SMIL }, \
+    SMIL_1_COMMON (ELEM)
+
+#define SMIL_20_CONTROL_BASE(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemaudiodesc, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systembitrate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemcaptions, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemcpu, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemcomponent, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemlanguage, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemoverduborsubtitle, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemoperatingsystem, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemrequired, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemscreendepth, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_systemscreensize, EP_SMIL }
+
+#define SMIL_20_CONTROL(ELEM) \
+    SMIL_20_CONTROL_BASE (ELEM), \
+    SMIL_1_CONTROL_BASE (ELEM)
+
+#define SMIL_20_CONTROL_PURE(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2 }, { HTML_UNDEF }, ELEM, a_system_overdub_or_caption, EP_SMIL }, \
+    SMIL_20_CONTROL_BASE (ELEM)
+
+#define SMIL_20_LINK_UNIQUE(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_actuate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_destinationlevel, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_destinationplaystate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_external, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_sourcelevel, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_sourceplaystate, EP_SMIL }
+
+#define SMIL_20_LINK(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_accesskey, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_alt, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_href, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_tabindex, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_target, EP_SMIL }, \
+    SMIL_20_LINK_UNIQUE (ELEM)
+
+#define SMIL_20_MED(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_src, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_type, EP_SMIL }
+
+#define SMIL_20_MEDXTRA(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_accelerate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_alt, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_autoreverse, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_clipbegin, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_clipend, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_decelerate, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_erase, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_longdesc, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_mediarepeat, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_readindex, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_sensitivity, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_speed, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_syncmaster, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_transin, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_transout, EP_SMIL }, \
+    SMIL_1_TIMING_URK (ELEM, H5_SMIL_12)
+
+#define SMIL_20_SUBREGION(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_background_colour, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_backgroundcolour, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_bottom, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_fit, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_height, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_left, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_regalign, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_regpoint, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_right, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_top, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_width, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_z_index, EP_SMIL }
+
+#define SMIL_20_TIMING(ELEM) \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_begin, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_dur, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_end, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_endsync, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_fill, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_filldefault, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_max, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_min, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_repeat, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_repeatcount, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_repeatdur, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_restart, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_restartdefault, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_syncbehaviour, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_syncbehaviourdefault, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_syncmaster, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_synctolerance, EP_SMIL }, \
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, ELEM, a_synctolerancedefault, EP_SMIL }
 
 #define SVG_ANIMATION_EVENT_ATTRIBUTES_EX(ELEM,VER) \
     { { HTML_SVG10, 0, VER }, { HTML_UNDEF }, ELEM, a_onbegin }, \
@@ -1016,6 +1153,7 @@ struct hav_t
     { { HTML_JAN20, 0, HE_NOT_SVG }, { HTML_UNDEF }, ELEM, a_autofocus }, \
     { { HTML_JAN07, 0, HE_NOT_SVG }, { HTML_UNDEF }, ELEM, a_contenteditable }, \
     { { HTML_JAN06, HV_NOT50 | HV_NOT52 | HV_NOT53, HE_NOT_SVG }, { HTML_UNDEF }, ELEM, a_contextmenu }, \
+    { { HTML_DEC26 }, { HTML_UNDEF }, ELEM, a_customelementregistry }, \
     { { HTML_JUL08 }, { HTML_UNDEF }, ELEM, a_datawild }, \
     { { HTML_JAN07, HV_NOT50, HE_NOT_SVG }, { HTML_UNDEF }, ELEM, a_draggable }, \
     { { HTML_JAN11, HV_NOT50, HE_NOT_SVG }, { HTML_DEC16, HV_NOT52 | HV_NOT53 }, ELEM, a_dropzone }, \

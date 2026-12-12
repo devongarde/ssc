@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -158,3 +158,135 @@ e_attribute identify_svg_animation_attribute (nitpick& nits, const html_version&
         nits.pick (nit_not_animatable, es_error, ec_type, quote (s), " cannot be animated");
     else return ea;
     return a_unknown; }
+
+bool test_animation_timing (nitpick& nits, const html_version& v, const ::std::string& ss, const bool , vstr_t& ids, vstr_t& events)
+{   bool res = true;
+    ids.clear ();
+    const ::std::string id_first (ALPHABET "_");
+    vstr_t vs (split_by_semi (trim_the_lot_off (ss)));
+    if (vs.empty ())
+    {   nits.pick (nit_empty, es_error, ec_type, "times should not be empty");
+        res = false; }
+    else for (auto sss : vs)
+    {   e_anim_timing eat = eat_none;
+        ::std::string s (trim_the_lot_off (sss));
+        bool had_id = false;
+        if (s.empty ())
+        {   nits.pick (nit_empty, es_error, ec_type, "empty animation time encountered");
+            res = false; }
+        else if (compare_no_case (s, "indefinite"))
+            continue;
+        else
+        {   const ::std::string::size_type dot = s.find_first_of ('.');
+            ::std::string::size_type bra = s.find_first_of ('(');
+            ::std::string::size_type ket = s.find_first_of (')');
+            if ((dot == 0) || (bra == 0) || (ket == 0))
+            {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": malformed");
+                res = false;
+                continue; }
+            ::std::string::size_type sign = s.find_first_of ("+-");
+            bool has_id = (id_first.find_first_of (s.at (0)) != ::std::string::npos);
+            ::std::string::size_type poss = ::std::string::npos;
+            if ((dot == ::std::string::npos) && ! has_id) poss = s.find_first_of (DENARY);
+            else poss = s.find_first_of (DENARY, dot+1);
+            if (    (dot == ::std::string::npos) ||
+                    (has_id && (sign != ::std::string::npos) && (sign < dot)) ||
+                    (has_id && (poss != ::std::string::npos) && (poss < dot)))
+                has_id = false;
+            if ((bra != ::std::string::npos) || (ket != ::std::string::npos))
+                if (((bra != ::std::string::npos) && (ket == ::std::string::npos)) ||
+                    ((bra == ::std::string::npos) && (ket != ::std::string::npos)) ||
+                    (ket < bra) || (bra < dot) || (ket < dot) || (! has_id))
+                {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": daft brackets");
+                    res = false;
+                    continue; }
+            if (has_id)
+            {   const ::std::string::size_type up_to = dot;
+                const ::std::string tim (s.substr (0, up_to));  
+                ids.push_back (tim);
+                const ::std::string::size_type diff = up_to+1;
+                s = s.substr (diff);
+                if (sign != ::std::string::npos) sign -= diff;
+                if (bra != ::std::string::npos) bra -= diff;
+                if (ket != ::std::string::npos) ket -= diff;
+                had_id = true;
+                nitpick noodles;
+                examine_value < t_smilevent > (noodles, v, s);
+                if (noodles.worst () > es_error)
+                {   nits.merge (noodles); continue; } }
+            ::std::string::size_type until = ::std::string::npos;
+            if (bra != ::std::string::npos) until = bra;
+            else if (sign != ::std::string::npos) until = sign;
+            ::std::string arg;
+            const ::std::string kw = s.substr (0, until);
+            nitpick nuts;
+            eat = examine_value < t_anim_timing > (nuts, v, s);
+            if (nits.worst () <= es_error)
+            { events.push_back (kw); continue; }
+            switch (eat)
+            {   case eat_accesskey :
+                    if (had_id)
+                    {   nits.pick (nit_bad_animation, es_error, ec_type, "accessKey cannot have an ID");
+                        res = false;
+                        continue; }
+                    if (bra == ::std::string::npos)
+                    {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": missing accesskey argument");
+                        res = false;
+                        continue; }
+                    arg = s.substr (bra + 1, ket - bra - 1);
+                    if (! test_value < t_char > (nits, v, arg))
+                    {   res = false;
+                        continue; }
+                    break;
+                case eat_begin :
+                case eat_end :
+                    break;
+                case eat_indefinite :  
+                    nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": indefinite must be used alone");
+                    res = false;
+                    continue;
+                case eat_repeat :
+                    if (bra == ::std::string::npos)
+                    {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": missing repeat argument");
+                        res = false;
+                        continue; }
+                    arg = s.substr (bra + 1, ket - bra - 1);
+                    if (! test_value < t_unsigned > (nits, v, arg))
+                    {   res = false;
+                        continue; }
+                    break;
+                case eat_wallclock :
+                    if (had_id)
+                    {   nits.pick (nit_bad_animation, es_error, ec_type, "wallclock cannot have an ID");
+                        res = false;
+                        continue; }
+                    if (bra == ::std::string::npos)
+                    {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": missing wallclock argument");
+                        res = false;
+                        continue; }
+                    arg = s.substr (bra + 1, ket - bra - 1);
+                    if (! verify_absolute (nits, v, arg)) // should be ISO 8601
+                    {   res = false;
+                        continue; }
+                    break;
+                case eat_marker :
+                    if (bra == ::std::string::npos)
+                    {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": missing marker argument");
+                        res = false;
+                        continue; }
+                    ids.push_back (trim_the_lot_off (s.substr (bra + 1, ket - bra - 1)));
+                    break;
+                default :
+                    break; }
+            if (poss != ::std::string::npos)
+                if (eat == eat_wallclock)
+                {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": unexpected content after wallclock");
+                    res = false; }
+                else if (eat == eat_marker)
+                {   nits.pick (nit_bad_animation, es_error, ec_type, quote (s), ": unexpected content after marker");
+                    res = false; }
+                else if (poss < s.length ())
+                {   ::std::string cv = s.substr (poss);
+                    if (! verify_smil_clock (nits, v, cv))
+                        res = false; } } }
+    return res; }

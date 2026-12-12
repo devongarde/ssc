@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -27,6 +27,7 @@ class server_t
     int print ();
     int run ();
     int help ();
+    int version ();
 public:
     DEFAULT_CONSTRUCTORS (server_t);
     static void init (nitpick& nits);

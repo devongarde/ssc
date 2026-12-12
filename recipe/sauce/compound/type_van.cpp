@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -71,7 +71,7 @@ bool type_master < t_srcset > :: parse (nitpick& nits, const html_version& v, co
     {   nits.pick (nit_bad_srcset, ed_jul20, "4.8.4.2.1 Srcset attributes", es_error, ec_type, "a SRCSET attribute cannot be empty");
         return false; }
     if (! tidy_string < t_srcset > :: good ()) return false;
-    vstr_t xs (split_by_charset (ss, PLAINSEP));
+    vstr_t xs (split_by_plain (ss));
     value_.resize (xs.size ());
     bool res = true;
     const ::std::size_t max = xs.size ();
@@ -110,8 +110,12 @@ e_status set_begins_value (const e_status es, nitpick& nits, const html_version&
 {   VERIFY_NOT_NULL (box, __FILE__, __LINE__);
     if (es == s_empty) nits.pick (nit_empty, es_error, ec_type, "value required");
     else if (es == s_good)
-    {   if (box -> node ().id ().is_smil ())
-        {   if (test_value < t_smilmoment > (nits, v, s)) return s_good; }
+//    {   if (box -> node ().id ().is_smil ())
+    {   if (v.smil ())
+        {   nitpick nuts, noodles;
+            if (test_value < t_smilmoment > (nuts, v, s)) { nits.merge (nuts); return s_good; }
+            if (test_value < t_endvaluelist > (noodles, v, s)) { nits.merge (noodles); return s_good; }
+            nits.merge (nuts); nits.merge (noodles); }
         else if (test_value < t_beginvaluelist > (nits, v, s)) return s_good; }
     return s_invalid; }
 

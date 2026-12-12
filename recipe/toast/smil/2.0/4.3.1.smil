@@ -1,0 +1,34 @@
+<smil>
+  <head>
+    <layout>
+      <!-- define projection regions -->
+    </layout>
+    <customAttributes>
+      <customTest id="west-coast" title="West Coast Edition"
+      defaultState="false" override="visible"
+      uid="http://defs.example.org/user-settings/west-coast" />
+      <customTest id="east-coast" title="East Coast Edition"
+      defaultState="false" override="visible"
+      uid="http://defs.example.org/user-settings/east-coast" />
+      <customTest id="far-north" title="Northern Edition"
+      defaultState="false" override="visible"
+      uid="http://defs.example.org/user-settings/far-north" />
+      <customTest id="the-rest" title="National Edition"
+      defaultState="true" override="hidden" />
+    </customAttributes>
+  </head>
+  <body>
+    ...
+    <par>
+      <img src="background.png" region="a"/>
+      <video src="story_1v.rm" region="b" />
+      <switch>
+        <audio src="story_1w.rm" region="c" customTest="west-coast"/>
+        <audio src="story_1e.rm" region="c" customTest="east-coast"/>
+        <audio src="story_1n.rm" region="c" customTest="far-north"/>
+        <audio src="story_1r.rm" region="c" customTest="the-rest"/>
+      </switch>
+    </par>
+    ...
+  </body>
+</smil>

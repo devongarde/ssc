@@ -33,7 +33,7 @@ PASS ../toast/HTML/2.0/html2-example.html
 9 use_metaname
 10 use_metaname
 11 double_gin_and_tonic use_metaname
-35 inserted_missing_closure
+35 inserted_missing_closure inserted_missing_closure
 37 inserted_missing_closure
 44 inserted_missing_closure
 51 url_not_found
@@ -135,7 +135,7 @@ PASS ../toast/HTML/2.0/rfc1942.html
 49 missing_close missing_close missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent
 50 missing_close missing_close missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent missing_close wrong_parent
 51 inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure
-53 inserted_missing_closure inserted_missing_closure inserted_missing_closure
+53 inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/HTML/2.0/rfc1980-bad.html
 10 url_not_found url_id_unfound

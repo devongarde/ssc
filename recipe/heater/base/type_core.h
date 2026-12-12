@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -37,6 +37,8 @@ template < e_type TYPE > struct string_value : type_base < ::std::string, TYPE >
         type_base < ::std::string, TYPE >::swap (t); }
     ::std::string get_string () const
     {   return value_; }
+    ::std::string original () const noexcept
+    {   return get_string (); }
     ::std::string get () const
     {   return value_; }
     void naughty (nitpick& nits, ::std::string& s)

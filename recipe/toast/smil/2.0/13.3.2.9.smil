@@ -1,0 +1,11 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language"
+xmlns:BasicInlineTiming="http://www.w3.org/2001/SMIL20/BasicInlineTiming">
+  
+<head>
+</head>
+<body>
+
+  <ref begin="5s" BasicInlineTiming:begin="5s"/>
+
+</body>
+</smil>

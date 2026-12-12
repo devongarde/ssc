@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -146,7 +146,7 @@ void text_check (nitpick& nits, const html_version& v, const ::std::string& text
         {   VERIFY_NOT_NULL (tb.get (), __FILE__, __LINE__);
             PRESUME (i -> second < tb -> wotsit_count_, __FILE__, __LINE__);
             if (! does_apply < html_version > (v, wotsit_table [i -> second].first_, wotsit_table [i -> second].last_))
-                nits.pick (nit_code_unrecognised_here, es_warning, ec_parser, "&", text, "; is invalid in ", v.report ());
+                nits.pick (nit_code_unrecognised_here, es_warning, ec_parser, "&", text, "; is invalid in ", v.report (), " (7)");
             else if (v.is_5 () && v.xhtml () && ! v.xhtml_dtd ())
                 if ((wotsit_table [i -> second].flags_ & WOTSIT_XML) != WOTSIT_XML)
                     nits.pick (nit_code_dtd, ed_jul21, "14.1 Writing documents in the XML syntax", es_error, ec_parser, "to be valid, &", text, "; requires an appropriate DTD in <!DOCTYPE ...> in ", v.report ()); } } }

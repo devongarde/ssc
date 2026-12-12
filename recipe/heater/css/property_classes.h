@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -2396,7 +2396,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_apple_clip_path, \
     prop_apple_colour_correction, \
     prop_apple_column_axis, \
-    prop_apple_column_break_after, \
+    prop_apple_column_break_after
+#define LAST_CSS_1_PROP ec_apple_column_break_after
+
+#define CSS_PROPERTIES_2 \
     prop_apple_column_break_before, \
     prop_apple_column_break_inside, \
     prop_apple_column_count, \
@@ -2496,7 +2499,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_apple_mask_box_image_source, \
     prop_apple_mask_box_image_width, \
     prop_apple_mask_clip, \
-    prop_apple_mask_composite, \
+    prop_apple_mask_composite
+#define LAST_CSS_2_PROP ec_apple_mask_composite
+
+#define CSS_PROPERTIES_3 \
     prop_apple_mask_image, \
     prop_apple_mask_origin, \
     prop_apple_mask_position, \
@@ -2596,7 +2602,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_background_origin_x, \
     prop_background_origin_y, \
     prop_background_position, \
-    prop_background_position_block, \
+    prop_background_position_block
+#define LAST_CSS_3_PROP ec_background_position_block
+
+#define CSS_PROPERTIES_4 \
     prop_background_position_inline, \
     prop_background_position_x, \
     prop_background_position_y, \
@@ -2694,9 +2703,9 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_border_left_style, \
     prop_border_left_width, \
     prop_border_length
-#define LAST_CSS_1_PROP ec_border_length
+#define LAST_CSS_4_PROP ec_border_length
 
-#define CSS_PROPERTIES_2 \
+#define CSS_PROPERTIES_5 \
     prop_border_limit, \
     prop_border_radius, \
     prop_border_right, \
@@ -2796,7 +2805,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_contain_intrinsic_block_size, \
     prop_contain_intrinsic_height, \
     prop_contain_intrinsic_inline_size, \
-    prop_contain_intrinsic_size, \
+    prop_contain_intrinsic_size
+#define LAST_CSS_5_PROP ec_contain_intrinsic_size
+
+#define CSS_PROPERTIES_6 \
     prop_contain_intrinsic_width, \
     prop_container, \
     prop_container_name, \
@@ -2896,7 +2908,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_feOffset, \
     prop_fePointLight, \
     prop_feSpecularLighting, \
-    prop_feSpotLight, \
+    prop_feSpotLight
+#define LAST_CSS_6_PROP ec_feSpotLight
+
+#define CSS_PROPERTIES_7 \
     prop_feTile, \
     prop_feTurbulence, \
     prop_feUnsharpMask, \
@@ -2996,7 +3011,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_grid_cell, \
     prop_grid_cell_stacking, \
     prop_grid_column, \
-    prop_grid_column_align, \
+    prop_grid_column_align
+#define LAST_CSS_7_PROP ec_grid_column_align
+
+#define CSS_PROPERTIES_8 \
     prop_grid_column_end, \
     prop_grid_column_gap, \
     prop_grid_column_position, \
@@ -3094,9 +3112,9 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_khtml_align_items, \
     prop_khtml_align_self, \
     prop_khtml_alt
-#define LAST_CSS_2_PROP ec_khtml_alt
+#define LAST_CSS_8_PROP ec_khtml_alt
 
-#define CSS_PROPERTIES_3 \
+#define CSS_PROPERTIES_9 \
     prop_khtml_animation, \
     prop_khtml_animation_delay, \
     prop_khtml_animation_direction, \
@@ -3196,7 +3214,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_khtml_grid_area, \
     prop_khtml_grid_auto_columns, \
     prop_khtml_grid_auto_flow, \
-    prop_khtml_grid_auto_rows, \
+    prop_khtml_grid_auto_rows
+#define LAST_CSS_9_PROP ec_khtml_grid_auto_rows
+
+#define CSS_PROPERTIES_10 \
     prop_khtml_grid_column, \
     prop_khtml_grid_column_end, \
     prop_khtml_grid_column_gap, \
@@ -3296,7 +3317,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_khtml_region_fragment, \
     prop_khtml_rtl_ordering, \
     prop_khtml_ruby_position, \
-    prop_khtml_scroll_snap_type, \
+    prop_khtml_scroll_snap_type
+#define LAST_CSS_10_PROP ec_khtml_scroll_snap_type
+
+#define CSS_PROPERTIES_11 \
     prop_khtml_shape_image_threshold, \
     prop_khtml_shape_inside, \
     prop_khtml_shape_margin, \
@@ -3396,7 +3420,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_marquee_direction, \
     prop_marquee_loop, \
     prop_marquee_play_count, \
-    prop_marquee_repetition, \
+    prop_marquee_repetition
+#define LAST_CSS_11_PROP ec_marquee_repetition
+
+#define CSS_PROPERTIES_12 \
     prop_marquee_speed, \
     prop_marquee_style, \
     prop_mask, \
@@ -3494,9 +3521,9 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_moz_box_ordinal_group, \
     prop_moz_box_orient, \
     prop_moz_box_pack
-#define LAST_CSS_3_PROP ec_moz_box_pack
+#define LAST_CSS_12_PROP ec_moz_box_pack
 
-#define CSS_PROPERTIES_4 \
+#define CSS_PROPERTIES_13 \
     prop_moz_box_shadow, \
     prop_moz_box_sizing, \
     prop_moz_column_count, \
@@ -3596,7 +3623,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_ms_scroll_limit_x_min, \
     prop_ms_scroll_limit_y_max, \
     prop_ms_scroll_limit_y_min, \
-    prop_ms_scroll_rails, \
+    prop_ms_scroll_rails
+#define LAST_CSS_13_PROP ec_ms_scroll_rails
+
+#define CSS_PROPERTIES_14 \
     prop_ms_scroll_snap_points_x, \
     prop_ms_scroll_snap_points_y, \
     prop_ms_scroll_snap_type, \
@@ -3696,7 +3726,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_mso_greek_font_family, \
     prop_mso_gurmukhi_font_family, \
     prop_mso_halfwidthkana_font_family, \
-    prop_mso_han_font_family, \
+    prop_mso_han_font_family
+#define LAST_CSS_14_PROP ec_mso_han_font_family
+
+#define CSS_PROPERTIES_15 \
     prop_mso_hangul_font_family, \
     prop_mso_hansi_font_family, \
     prop_mso_hansi_theme_font, \
@@ -3796,7 +3829,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_mso_telugu_font_family, \
     prop_mso_text_animation, \
     prop_mso_text_raise, \
-    prop_mso_thaana_font_family, \
+    prop_mso_thaana_font_family
+#define LAST_CSS_15_PROP ec_mso_thaana_font_family
+
+#define CSS_PROPERTIES_16 \
     prop_mso_thai_font_family, \
     prop_mso_themecolour, \
     prop_mso_themeshade, \
@@ -3895,9 +3931,9 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_overscroll_behaviour_block, \
     prop_overscroll_behaviour_inline, \
     prop_overscroll_behaviour_x
-#define LAST_CSS_4_PROP ec_overscroll_behaviour_x
+#define LAST_CSS_16_PROP ec_overscroll_behaviour_x
 
-#define CSS_PROPERTIES_5 \
+#define CSS_PROPERTIES_17 \
     prop_overscroll_behaviour_y, \
     prop_pad, \
     prop_padding, \
@@ -3997,7 +4033,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_row_rule_width, \
     prop_ruby_align, \
     prop_ruby_merge, \
-    prop_ruby_overhang, \
+    prop_ruby_overhang
+#define LAST_CSS_17_PROP ec_ruby_overhang
+
+#define CSS_PROPERTIES_18 \
     prop_ruby_position, \
     prop_rule, \
     prop_rule_break, \
@@ -4097,7 +4136,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_speak, \
     prop_speak_as, \
     prop_speak_header, \
-    prop_speak_numeral, \
+    prop_speak_numeral
+#define LAST_CSS_18_PROP ec_speak_numeral
+
+#define CSS_PROPERTIES_19 \
     prop_speak_punctuation, \
     prop_speakability, \
     prop_specificity, \
@@ -4197,7 +4239,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_text_line_through_style, \
     prop_text_line_through_width, \
     prop_text_orientation, \
-    prop_text_outline, \
+    prop_text_outline
+#define LAST_CSS_19_PROP ec_text_outline
+
+#define CSS_PROPERTIES_20 \
     prop_text_overflow, \
     prop_text_overflow_ellipsis, \
     prop_text_overflow_mode, \
@@ -4294,9 +4339,9 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_wap_marquee_dir, \
     prop_wap_marquee_loop, \
     prop_wap_marquee_speed
-#define LAST_CSS_5_PROP ec_wap_marquee_speed
+#define LAST_CSS_20_PROP ec_wap_marquee_speed
 
-#define CSS_PROPERTIES_6 \
+#define CSS_PROPERTIES_21 \
     prop_wap_marquee_style, \
     prop_webkit_align_content, \
     prop_webkit_align_items, \
@@ -4396,7 +4441,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_webkit_grid, \
     prop_webkit_grid_area, \
     prop_webkit_grid_auto_columns, \
-    prop_webkit_grid_auto_flow, \
+    prop_webkit_grid_auto_flow
+#define LAST_CSS_21_PROP ec_webkit_grid_auto_flow
+
+#define CSS_PROPERTIES_22 \
     prop_webkit_grid_auto_rows, \
     prop_webkit_grid_column, \
     prop_webkit_grid_column_end, \
@@ -4496,7 +4544,10 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_webkit_region_break_inside, \
     prop_webkit_region_fragment, \
     prop_webkit_rtl_ordering, \
-    prop_webkit_ruby_position, \
+    prop_webkit_ruby_position
+#define LAST_CSS_22_PROP ec_webkit_ruby_position
+
+#define CSS_PROPERTIES_23 \
     prop_webkit_scroll_snap_type, \
     prop_webkit_shape_image_threshold, \
     prop_webkit_shape_inside, \
@@ -4584,4 +4635,4 @@ typedef typed_property < t_generic, ec_error > prop_error;
     prop_zoom, \
     prop_error
 
-#define LAST_CSS_6_PROP ec_error
+#define LAST_CSS_23_PROP ec_error

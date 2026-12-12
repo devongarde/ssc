@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -262,17 +262,17 @@ void element::examine_share ()
                         break; } } } } }
 
 void element::examine_smil_alt ()
-{   if ((page_ == nullptr) || (! page_ -> dot_smil ())) return;
+{   if (! node_.version ().smil ()) return;
     examine_smil_title ();
     if (! a_.known (a_title))
-        pick (nit_naughty_alt, ed_smil_1, "Synchronized Multimedia Integration Language (SMIL) 1.0 Specification",
-            es_warning, ec_smil, "Missing ALT attribute: the SMIL specifications strongly recommend its consistent and complete use."); }
+        pick (nit_naughty_alt, ed_smil_1, "4.2.3 Media Object Elements",
+            es_warning, ec_smil, "'It is strongly recommended that all media object elements have an \"alt\" attribute'"); }
 
 void element::examine_smil_title ()
-{   if ((page_ == nullptr) || (! page_ -> dot_smil ())) return;
+{   if (! node_.version ().smil ()) return;
     if (! a_.known (a_title))
-        pick (nit_naughty_title, ed_smil_1, "Synchronized Multimedia Integration Language (SMIL) 1.0 Specification",
-            es_warning, ec_smil, "Missing TITLE attribute: the SMIL specifications strongly recommend its consistent and complete use."); }
+        pick (nit_naughty_title, ed_smil_1, "4.2.3 Media Object Elements",
+            es_warning, ec_smil, "'It is strongly recommended that all media object elements have a \"title\" attribute'"); }
 
 void element::examine_source ()
 {   test_no_role_no_aria ();
@@ -331,7 +331,22 @@ void element::examine_style ()
     {   test_no_role_no_aria ();
         if (! a_.known (a_type) || (a_.get_string (a_type) == CSS_TYPE))
             if (context.load_css () && (node_.version ().css_version () >= css_1))
-                page_ -> css ().parse (interpret_string (node_.nits (), node_.version (), text (), true), node_.version (), node_.namespaces (), (ancestral_elements_ | tag ()), false, node_.line ()); } }
+                page_ -> css ().parse (interpret_string (node_.nits (), node_.version (), text (), true), node_.version (), node_.namespaces (), (ancestral_elements_ | tag ()), false, node_.line ()); }
+    if (node_.version ().is_5 () && (context.analysis () >= anal_nov26))
+        if ((node_.version () < html_nov26))
+        {   if (ancestral_elements_.test (elem_body))
+                pick (nit_version, es_warning, ec_element, "<STYLE> should be a child of <HEADER>, not <BODY>."); }
+        else
+        {   VERIFY_NOT_NULL (parent_, __FILE__, __LINE__);
+            element* kiddywink = parent_ -> child_;
+            VERIFY_NOT_NULL (kiddywink, __FILE__, __LINE__);
+            while (kiddywink -> tag () < first_element_tag)
+            {   kiddywink = kiddywink -> sibling_;
+                VERIFY_NOT_NULL (kiddywink, __FILE__, __LINE__); }
+            if (kiddywink != this)
+                pick (nit_style, ed_nov26, "4.2.6 The style element", es_error, ec_element, "When under <BODY>, <STYLE> must be the first child of its parent."); 
+            if (page_ -> css ().has (css_import))
+                pick (nit_style, ed_nov26, "4.2.6 The style element", es_error, ec_element, "When under <BODY>, <STYLE>'s CSS may not contain @import."); } }
 
 void element::examine_summary ()
 {   test_no_role ();

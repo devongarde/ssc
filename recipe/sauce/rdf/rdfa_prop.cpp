@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ prop_indices find_prop_indices (nitpick& nits, const html_version& v, const vsh_
 {   nitpick knots;
     const vsp_t iv = identify_ontology_properties (name);
     ontology_version sv;
-    if (iv.empty ()) knots.pick (nit_not_ontology_property, es_error, ec_schema, quote (name), " is not a recognised property (4)");
+    if (iv.empty ()) knots.pick (nit_not_ontology_property, es_error, ec_ontology, quote (name), " is not a recognised property (4)");
     else
     {   vsp_t vsp;
         for (auto sp : iv)
@@ -75,7 +75,7 @@ prop_indices find_prop_indices (nitpick& nits, const html_version& v, const vsh_
                 if (does_property_apply (sv, sp))
                     vsp.emplace_back (sp); } }
         if (! vsp.empty ()) return make_prop_indices (vsp);
-        knots.pick (nit_not_ontology_property, es_error, ec_schema, quote (name), " is invalid here (4)"); }
+        knots.pick (nit_not_ontology_property, es_error, ec_ontology, quote (name), " is invalid here (4)"); }
     if (! bespoke_permitted)
     {   nits.merge (knots);
         nits.pick (nit_bad_property, es_error, ec_rdfa, quote (name), " is not recognised");

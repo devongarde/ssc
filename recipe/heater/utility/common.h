@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -66,14 +66,20 @@ inline vstr_t split_quoted_by_space (const ::std::string& s)
 {   return split_by_whitespace_and (s); }
 inline vstr_t split_by_comma (const ::std::string& s)
 {   return split_by_charset (s, ","); }
+inline vstr_t split_by_spot (const ::std::string& s)
+{   return split_by_charset (s, "."); }
 inline vstr_t split_by_comma_space (const ::std::string& s, const bool blank = false)
 {   return split_by_whitespace_and (s, PLAINSEP, blank); }
+inline vstr_t split_by_semi (const ::std::string& s)
+{   return split_by_charset (s, ";"); }
 inline vstr_t split_by_space (const ::std::string& s)
 {   return split_by_charset (s, " "); }
 inline vstr_t split_by_spacetab (const ::std::string& s)
 {   return split_by_charset (s, " \t"); }
 inline vstr_t split_by_newline (const ::std::string& s)
 {   return split_by_charset (s, "\n"); }
+inline vstr_t split_by_plain (const ::std::string& s)
+{   return split_by_charset (s, PLAINSEP); }
 vstr_t split_by_string (const ::std::string& s, const ::std::string& splitter);
 vstr_t separate_by_whitespace_and (const ::std::string& s, const char* charset, const bool blank = false);
 
@@ -131,12 +137,24 @@ inline ::std::string slash_dot (const ::std::string& slash)
 inline void append (::std::string& base, const ::std::string& sep, const ::std::string& xtr, const ::std::string& explain = ::std::string ())
 {   if (! xtr.empty ())
     {   if (! base.empty ()) base += sep;
-        base += explain + xtr; }}
+        base += explain + xtr; } }
+
+inline ::std::string append2 (const ::std::string& base, const ::std::string& sep, const ::std::string& xtr, const ::std::string& explain = ::std::string ())
+{   ::std::string res (base);
+    if (! xtr.empty ())
+    {   if (! res.empty ()) res += sep;
+        res += explain + xtr; }
+    return res; }
 
 inline void prepend (::std::string& base, const ::std::string& sep, const ::std::string& xtr, const ::std::string& explain = ::std::string ())
 {   if (! xtr.empty ())
         if (base.empty ()) base = xtr;
         else base = xtr + sep + explain + base; }
+
+inline ::std::string prepend2 (const ::std::string& base, const ::std::string& sep, const ::std::string& xtr, const ::std::string& explain = ::std::string ())
+{   ::std::string res (base);
+    prepend (res, sep, xtr, explain);
+    return res; }
 
 inline ::std::string prepend (const ::std::string& pre, const ::std::string& base)
 {   return pre + base; }

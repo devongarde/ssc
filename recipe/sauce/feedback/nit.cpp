@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -217,6 +217,8 @@ bool ignore_this_slovenly_stuff (const e_nit code) noexcept
         case ed_jul25 : return "HTML 5, Jul 25";
         case ed_aug25 : return "HTML 5, Aug 25";
         case ed_apr26 : return "HTML 5, Apr 26";
+        case ed_nov26 : return "HTML 5, Nov 26";
+        case ed_dec26 : return "HTML 5, Dec 26";
         case ed_wx : return "wxWidgets HTML";
         case ed_owasp : return "OWASP";
         case ed_ecma : return "ECMAScript, 22.2.1 Patterns";
@@ -343,6 +345,8 @@ bool ignore_this_slovenly_stuff (const e_nit code) noexcept
         case ed_jul25 : return "HTML 5, WhatWG, July 2025";
         case ed_aug25 : return "HTML 5, WhatWG, August 2025";
         case ed_apr26 : return "HTML 5, WhatWG, April 2026";
+        case ed_nov26 : return "HTML 5, WhatWG, November 2026";
+        case ed_dec26 : return "HTML 5, WhatWG, December 2026";
         case ed_wx : return "wxWidgets HTML, list of stable HTML tags, November 2024";
         case ed_owasp : return "Open Web Application Security Project, January 2025"; 
         case ed_prism_1 : return "Publishing Requirements for Industry Standard Metadata, Version 1.0";
@@ -506,7 +510,9 @@ e_nit_link_type doc_link (const e_doc doc, ::std::string& link)
         case ed_jun23 : link = LIVING "html-whatwg-2023-06.pdf"; return nlt_pdf;
         case ed_jul25 : link = LIVING "html-whatwg-2025-07.pdf"; return nlt_pdf;
         case ed_aug25 : link = LIVING "html-whatwg-2025-08.pdf"; return nlt_pdf;
-        case ed_apr26 : link = LIVING "html-whatwg-2026-04.pdf"; return nlt_pdf;
+        case ed_apr26 : link = LIVING "html-whatwg-2027-04.pdf"; return nlt_pdf;
+        case ed_nov26 : link = LIVING "html-whatwg-2027-11.pdf"; return nlt_pdf;
+        case ed_dec26 : link = LIVING "html-whatwg-2027-12.pdf"; return nlt_pdf;
         case ed_apache : link = "https://httpd.apache.org/docs/current/mod/mod_include.html"; return nlt_html;
         case ed_aria_1_0 : link = ARIASPEX "aria-1.0.pdf"; return nlt_pdf;
         case ed_aria_1_1 : link = ARIASPEX "aria-1.1.pdf"; return nlt_pdf;

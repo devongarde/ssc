@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -19,49 +19,63 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 */
 
 #include "main/standard.h"
-#include "feedback/nitpick.h"
-#include "css/typed_property.h"
-#include "css/property_classes.h"
-#include "css/arguments.h"
-#include "css/group.h"
-
-template < class PROPERTY, class ... X > struct property_constructor : public property_constructor < X ... >
-{   static property_v_ptr make (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t)
-    {   if (p != PROPERTY :: whoami ()) return property_constructor < X... > :: make (args, start, to, nits, p, s, t);
-        auto ptr = property_v_ptr (new PROPERTY ());
-        ptr -> set_value (args, start, to, nits, s);
-        return ptr; } };
-
-template < class ... X > struct property_constructor < prop_text_align, X ... > : public property_constructor < X ... >
-{   static property_v_ptr make (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t)
-    {   if (p != prop_text_align :: whoami ()) return property_constructor < X... > :: make (args, start, to, nits, p, s, t);
-        if ((context.html_ver ().is_css_2_0 ()) && (t == ct_string))
-        {   auto ptr = property_v_ptr (new prop_context ());
-            ptr -> set_value (args, start, to, nits, s);
-            return ptr; } 
-        auto ptr = property_v_ptr (new prop_text_align ());
-        ptr -> set_value (args, start, to, nits, s);
-        return ptr; } };
-
-template < > struct property_constructor < prop_unknown >
-{   static property_v_ptr make (arguments& args, const int start, const int to, nitpick& nits, e_css_property , const ::std::string& s, const e_token )
-    {   auto ptr = property_v_ptr (new prop_unknown ());
-        ptr -> set_value (args, start, to, nits, s);
-        return ptr; } };
+#include "css/property_constructor.h"
 
 property_v_ptr make_property_v_ptr (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t)
-{   
 #ifdef LIMITED_META_COMPLEXITY
-    if (p < LAST_CSS_1_PROP) return property_constructor < CSS_PROPERTIES_1, prop_unknown > :: make (args, start, to, nits, p, s, t);
-    if (p < LAST_CSS_2_PROP) return property_constructor < CSS_PROPERTIES_2, prop_unknown > :: make (args, start, to, nits, p, s, t);
-    if (p < LAST_CSS_3_PROP) return property_constructor < CSS_PROPERTIES_3, prop_unknown > :: make (args, start, to, nits, p, s, t);
-    if (p < LAST_CSS_4_PROP) return property_constructor < CSS_PROPERTIES_4, prop_unknown > :: make (args, start, to, nits, p, s, t);
-    if (p < LAST_CSS_5_PROP) return property_constructor < CSS_PROPERTIES_5, prop_unknown > :: make (args, start, to, nits, p, s, t);
-    return property_constructor < CSS_PROPERTIES_6, prop_unknown > :: make (args, start, to, nits, p, s, t); 
+{   property_v_ptr make_property_v_ptr_1 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_2 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_3 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_4 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_5 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_6 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_7 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_8 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_9 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_10 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_11 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_12 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_13 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_14 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_15 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_16 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_17 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_18 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_19 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_20 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_21 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_22 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    property_v_ptr make_property_v_ptr_23 (arguments& args, const int start, const int to, nitpick& nits, e_css_property p, const ::std::string& s, const e_token t);
+    if (p < LAST_CSS_1_PROP) return make_property_v_ptr_1 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_2_PROP) return make_property_v_ptr_2 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_3_PROP) return make_property_v_ptr_3 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_4_PROP) return make_property_v_ptr_4 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_5_PROP) return make_property_v_ptr_5 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_6_PROP) return make_property_v_ptr_6 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_7_PROP) return make_property_v_ptr_7 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_8_PROP) return make_property_v_ptr_8 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_9_PROP) return make_property_v_ptr_9 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_10_PROP) return make_property_v_ptr_10 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_11_PROP) return make_property_v_ptr_11 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_12_PROP) return make_property_v_ptr_12 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_13_PROP) return make_property_v_ptr_13 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_14_PROP) return make_property_v_ptr_14 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_15_PROP) return make_property_v_ptr_15 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_16_PROP) return make_property_v_ptr_16 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_17_PROP) return make_property_v_ptr_17 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_18_PROP) return make_property_v_ptr_18 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_19_PROP) return make_property_v_ptr_19 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_20_PROP) return make_property_v_ptr_20 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_21_PROP) return make_property_v_ptr_21 (args, start, to, nits, p, s, t);
+    if (p < LAST_CSS_22_PROP) return make_property_v_ptr_22 (args, start, to, nits, p, s, t);
+    return make_property_v_ptr_23 (args, start, to, nits, p, s, t); }
 #else // LIMITED_META_COMPLEXITY
-    return property_constructor < CSS_PROPERTIES_1, CSS_PROPERTIES_2, CSS_PROPERTIES_3, CSS_PROPERTIES_4, CSS_PROPERTIES_5, CSS_PROPERTIES_6, prop_unknown > :: make (args, start, to, nits, p, s, t); 
+{   return property_constructor <   CSS_PROPERTIES_1, CSS_PROPERTIES_2, CSS_PROPERTIES_3, CSS_PROPERTIES_4, CSS_PROPERTIES_5,
+                                    CSS_PROPERTIES_6, CSS_PROPERTIES_7, CSS_PROPERTIES_8, CSS_PROPERTIES_9, CSS_PROPERTIES_10,
+                                    CSS_PROPERTIES_11, CSS_PROPERTIES_12, CSS_PROPERTIES_13, CSS_PROPERTIES_14, CSS_PROPERTIES_15,
+                                    CSS_PROPERTIES_16, CSS_PROPERTIES_17, CSS_PROPERTIES_18, CSS_PROPERTIES_19, CSS_PROPERTIES_20,
+                                    CSS_PROPERTIES_21, CSS_PROPERTIES_22, CSS_PROPERTIES_23, prop_unknown > :: make (args, start, to, nits, p, s, t); }
 #endif // LIMITED_META_COMPLEXITY
-}
 
 // https://www.w3.org/TR/CSS2/syndata.html#vendor-keyword-history
 // https://stackoverflow.com/questions/5411026/list-of-css-vendor-prefixes

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -35,11 +35,12 @@ bool set_coords_value (nitpick& nits, const html_version& v, const ::std::string
 bool set_exportpart_value (nitpick& nits, const html_version& v, const vstr_t& s, element* box);
 bool set_imgsizes_value (nitpick& nits, const html_version& v, const ::std::string& s);
 bool set_keychar_value (nitpick& nits, const html_version& v, const ::std::string& s);
-bool set_smilclip_value (nitpick& nits, const html_version& v, const ::std::string& s);
 bool set_smilendsync_value (nitpick& nits, const html_version& v, const ::std::string& s, ::std::string& ref);
 bool set_smilmoment_value (nitpick& nits, const html_version& v, const ::std::string& s, ::std::string& ref);
+bool verify_smil_clip_value (nitpick& nits, const html_version& v, const ::std::string& s);
 e_status set_smilscreensize_value (nitpick& nits, const html_version& v, const ::std::string& s);
 e_status check_fediverse_account (nitpick& nits, const html_version& v, const ::std::string& s);
+bool check_timeaction_class (nitpick& nits, const ::std::string& c, element* box);
 
 template < > struct type_master < t_arxiv > : public tidy_string < t_arxiv >
 {   using tidy_string < t_arxiv > :: tidy_string;
@@ -451,7 +452,7 @@ template < > struct type_master < t_smilclip > : tidy_string < t_smilclip >
         if (tidy_string < t_smilclip > :: empty ())
             nits.pick (nit_nuts, es_error, ec_type, "an SMIL clip cannot be empty");
         else if (tidy_string < t_smilclip > :: good ())
-            if (set_smilclip_value (nits, v, ss)) return;
+            if (verify_smil_clip_value (nits, v, ss)) return;
     tidy_string < t_smilclip > :: status (s_invalid); } };
 
 template < > struct type_master < t_smilendsync > : tidy_string < t_smilendsync >
@@ -518,10 +519,13 @@ template < > struct type_master < t_target > : public tidy_string < t_target >
         if (tidy_string < t_target > :: empty ())
             nits.pick (nit_empty, es_error, ec_type, "TARGET requires a value");
         else
-        {   if (GSL_AT (val, 0) != '_') return;
-            if ((v.svg_version () >= sv_1_1) && (val == "_replace")) return;
-            if ((val == "_blank") || (val == "_self") || (val == "_parent") || (val == "_top")) return;
-            nits.pick (nit_badtarget, es_error, ec_type, quote (s), " starts with '_', but is not a standard target"); }
+        {   if (v.smil_version () != smv_none)
+            {   if (test_value < t_idref > (nits, v, s)) return; }
+            else
+            {   if (GSL_AT (val, 0) != '_') return;
+                if ((v.svg_version () >= sv_1_1) && (val == "_replace")) return;
+                if ((val == "_blank") || (val == "_self") || (val == "_parent") || (val == "_top")) return;
+                nits.pick (nit_badtarget, es_error, ec_type, quote (s), " starts with '_', but is not a standard target"); } }
         string_value < t_target > :: status (s_invalid); } };
 
 template < > struct type_master < t_text_2n > : string_vector < t_text_2n, sz_space_char, BS_QQ | UQ_BLANK >
@@ -534,6 +538,25 @@ template < > struct type_master < t_text_2n > : string_vector < t_text_2n, sz_sp
             nits.pick (nit_sizes, es_error, ec_type, string_vector < t_text_2n, sz_space_char, BS_QQ | UQ_BLANK > :: get ().size (),
                 " string(s) found, an even number expected (from ", quote (s), ")"); }
         string_vector < t_text_2n, sz_space_char, BS_QQ | UQ_BLANK > :: status (s_invalid); } };
+
+template < > struct type_master < t_timeactionex > : tidy_string < t_timeactionex >
+{   using tidy_string < t_timeactionex > :: tidy_string;
+    ::std::string class_;
+    void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
+    {   tidy_string < t_timeactionex > :: set_value (nits, v, s);
+        const ::std::string ss (tidy_string < t_timeactionex > :: get_string ());
+        class_.clear ();
+        nitpick nuts;
+        if (test_value < t_timeaction > (nuts, v, ss)) { nits.merge (nuts); return; }
+        if ((ss.length () > 6) && (! compare_no_case (ss.substr (0, 6), "class:")))
+            class_ = ss.substr (7);
+        else tidy_string < t_timeactionex > :: status (s_invalid); } 
+    bool invalid_id (nitpick& nits, const html_version& , ids_t& , element* box)
+    {   if (! good () || (box == nullptr) || class_.empty ()) return false;
+        if (check_timeaction_class (nits, class_, box)) return true;
+        nits.pick (nit_unrecognised_class, es_warning, ec_smil, quote (class_), " is an unrecognised class"); 
+        tidy_string < t_timeactionex > :: status (s_invalid);
+        return false; } };
 
 template < > struct type_master < t_wildcard > : public tidy_string < t_wildcard >
 {   using tidy_string < t_wildcard > :: tidy_string; 

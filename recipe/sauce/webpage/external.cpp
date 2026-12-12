@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -155,7 +155,8 @@ int test_hypertext (nitpick& nits, const html_version& , const url& u)
             nits.pick (nit_report, es_info, ec_link, "link to ", quote (d));
         if (one_of_domain (d, context.no_ex_check ()))
             return 200; }
-    int code = fetch_test (nits, u, u.is_https () && ! context.revoke ());
+//    int code = fetch_test (nits, u, u.is_https () && ! context.revoke ());
+    int code = fetch_test (nits, u);
     if (! code)
     {   if (context.tell (es_debug)) nits.pick (nit_debug, es_detail, ec_link, "got ", code);
         if (code < 0) code = 0; }
@@ -195,6 +196,7 @@ bool external::verify (nitpick& nits, const html_version& v, const url& u, int& 
 ::std::string external::load (nitpick& nits, const url& u)
 {   ::std::string res;
     if (u.empty ()) return res;
-    if (fetch_page (nits, u, u.is_https () && ! context.revoke (), res) != 0)
+//    if (fetch_page (nits, u, u.is_https () && ! context.revoke (), res) != 0)
+    if (fetch_page (nits, u, res) != 0)
         res.clear ();
     return res; }

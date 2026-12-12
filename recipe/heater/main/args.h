@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
         k
         l link check     L virtual directory
         m microdata      M microformat
-        n              
+        n                N environment args/file
         o output         O rpt ext once
         p port           P NIT OVERRIDE
         q shell          Q
@@ -85,6 +85,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define VIRTUAL_SW_ "L"
 #define MDATA_SW_   "m"
 #define MFVER_SW_   "M"
+#define ENVIR_SW_   "N"
 #define OUTPUT_SW_  "o"
 #define ONCE_SW_    "O"
 #define PORT_SW_    "p"
@@ -205,6 +206,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define CASCADE     "cascade"
 #define CAT         "category"
 #define CATASTROPHE "catastrophe"
+#define CERT_AUTH   "ca"
 #define CGI         "cgi"
 #define CHARVAR     "character-variant"
 #define CHARSET     "charset"
@@ -229,6 +231,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define CORE        "core"
 #define COUNTRY     "country"
 #define COUSTYLE    "counter-style"
+#define CPU         "cpu"
 #define CS          "cs"
 #define CSS_OPTION  "css"
 #define CSSPROP     "css-property"
@@ -264,6 +267,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define ELEMATTR    ELEMENT "-" ATTRIB
 #define ENABLE      "enable"
 #define ENDPOINT    "endpoint"
+#define ENV         "env"
 #define ERRMSG      "errmsg"
 #define WHOOPS      "error"
 #define ERROREXIT   "errorexit"
@@ -393,6 +397,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define PRETTY      "pretty"
 #define PRINT       "print"
 #define PRIVATE     "private"
+#define PROCESS     "process"
 #define PROGRESS    "progress"
 #define PROPER      "property"
 #define PSEUDO      "pseudo"
@@ -511,23 +516,23 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define ENV_CONFIG          PROG "_" CONFIG
 #define ENV_ARGS            PROG "_ARGS"
 // OpenBSD httpd CGI environment variables (and probably many other www servers)
-#define SERVER_SOFTWARE     "SERVER_SOFTWARE"
-#define SERVER_NAME         "SERVER_NAME"
-#define GATEWAY_INTERFACE   "GATEWAY_INTERFACE"
-#define SERVER_PROTOCOL     "SERVER_PROTOCOL"
-#define SERVER_PORT         "SERVER_PORT"
-#define REQUEST_METHOD      "REQUEST_METHOD"
-#define HTTP_ACCEPT         "HTTP_ACCEPT"
-#define PATH_INFO           "PATH_INFO"
-#define PATH_TRANSLATED     "PATH_TRANSLATED"
-#define SCRIPT_NAME         "SCRIPT_NAME"
-#define QUERY_STRING        "QUERY_STRING"
-#define REMOTE_HOST         "REMOTE_HOST"
-#define REMOTE_ADDR         "REMOTE_ADDR"
-#define REMOTE_USER         "REMOTE_USER"
 #define AUTH_TYPE           "AUTH_TYPE"
-#define CONTENT_TYPE        "CONTENT_TYPE"
 #define CONTENT_LENGTH      "CONTENT_LENGTH"
+#define CONTENT_TYPE        "CONTENT_TYPE"
+#define GATEWAY_INTERFACE   "GATEWAY_INTERFACE"
+#define HTTP_ACCEPT         "HTTP_ACCEPT"
+#define PATH_TRANSLATED     "PATH_TRANSLATED"
+#define PATH_INFO           "PATH_INFO"
+#define QUERY_STRING        "QUERY_STRING"
+#define REMOTE_ADDR         "REMOTE_ADDR"
+#define REMOTE_HOST         "REMOTE_HOST"
+#define REMOTE_USER         "REMOTE_USER"
+#define REQUEST_METHOD      "REQUEST_METHOD"
+#define SCRIPT_NAME         "SCRIPT_NAME"
+#define SERVER_NAME         "SERVER_NAME"
+#define SERVER_PORT         "SERVER_PORT"
+#define SERVER_PROTOCOL     "SERVER_PROTOCOL"
+#define SERVER_SOFTWARE     "SERVER_SOFTWARE"
 
 #define DEFAULT_ECHOMSG     "[Value Undefined]"
 #define DEFAULT_ERRMSG      "[Oops, something broke.]"

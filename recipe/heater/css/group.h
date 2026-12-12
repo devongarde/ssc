@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -60,6 +60,7 @@ public:
     bool has_class (const ::std::string& id) const;
     bool has_id (const ::std::string& id) const;
     bool has (const e_id_category cic, const ::std::string& s) const;
+    bool has (const e_css_statement st) const;
     void use (const e_id_category cic, const ::std::string& s, const ::std::size_t n = 1) const;
     void dcl (const e_id_category cic, const ::std::string& s, const ::std::size_t n = 1) const;
     void validate ();

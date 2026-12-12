@@ -1,0 +1,11 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par begin="10s" dur="5s">
+    <audio src="song1.au" begin="btn1.activateEvent" />
+  </par>
+
+</body>
+</smil>

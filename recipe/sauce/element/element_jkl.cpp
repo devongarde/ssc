@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ void element::examine_label ()
                 pick (nit_label_parentage, ed_50, "4.10.4 The label element", es_error, ec_element, "a <LABEL> cannot have any form control descendants, except that indicated by FOR"); } }
 
 void element::examine_layout ()
-{   if ((node_.version ().ext5 () & H5_SMIL) != H5_SMIL) return;
+{   if ((node_.version ().ext5 () & H5_SMIL_1_0) != H5_SMIL_1_0) return;
     if (a_.known (a_type))
         if (a_.good (a_type))
         {   ::std::string ty (a_.get_string (a_type));

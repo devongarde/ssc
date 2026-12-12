@@ -1,0 +1,47 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <layout>
+    <topLayout width="640px" height="480px" >
+      <region id="left" top="0%" left="0%"
+      width="50%" height="100%" />
+      <region id="right" top="0%" left="50%"
+      width="50%" height="100%">
+        <region id="inset" top="25%" left="25%"
+        width="50%" height="50%" />
+      </region>
+    </topLayout>
+  </layout>
+
+  <layout>
+    <root-layout width="640px" height="480px" />
+    <region id="whole" top="0px" left="0px" width="640px"
+    height="480px" z-index="5"/>
+    <region id="right" top="0px" left="320px" width="320px"
+    height="480px" z-index="4">
+      <region id="inset" top="140px" left="80" width="160px"
+      height="200px" z-index="6"/>
+      <region id="inset2" top="140px" left="80" width="160px"
+      height="200px" z-index="6"/>
+      <region id="inset3" top="140px" left="80" width="160px"
+      height="200px" z-index="7"/>
+    </region>
+  </layout>
+  ...
+  <par>
+    <img id="A" region="whole" src="imageA.jpg" dur="10s"/>
+    <img id="B" region="inset" src="imageB.jpg" dur="10s"/>
+  </par>
+  <par>
+    <img id="D" region="inset2" src="imageD.jpg" begin="1s" dur="10s"/>
+    <img id="C" region="inset" src="imageC.jpg" begin="0s" dur="10s"/>
+  </par>
+  <par>
+    <img id="E" region="inset2" src="imageE.jpg" dur="10s"/>
+    <img id="F" region="inset3" src="imageF.jpg" dur="10s"/>
+  </par>
+
+</body>
+</smil>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -27,6 +27,7 @@ typedef typed_attribute < t_generic, a_abbr > attr_abbr;
 typedef typed_attribute < t_about, a_about > attr_about;
 typedef typed_attribute < t_idref, a_above > attr_above;
 typedef typed_attribute < t_text, a_abstract > attr_abstract;
+typedef typed_attribute < t_r0_to_1, a_accelerate > attr_accelerate;
 typedef typed_attribute < t_bool, a_accent > attr_accent;
 typedef typed_attribute < t_real, a_accent_height > attr_accentheight;
 typedef typed_attribute < t_bool, a_accentunder > attr_accentunder;
@@ -38,6 +39,7 @@ typedef typed_attribute < t_url, a_action > attr_action;
 typedef typed_attribute < t_actiontype, a_actiontype > attr_actiontype;
 typedef typed_attribute < t_existential, a_active > attr_active;
 typedef typed_attribute < t_bool, a_activate > attr_activate;
+typedef typed_attribute < t_actuate, a_actuate > attr_actuate;
 typedef typed_attribute < t_additive, a_additive > attr_additive;
 typedef typed_attribute < t_allow_deny, a_airplay > attr_airplay;
 typedef typed_attribute < t_align, a_align > attr_align;
@@ -145,12 +147,14 @@ typedef typed_attribute < t_onoffempty, a_autocorrect > attr_autocorrect;
 typedef typed_attribute < t_html_boolean, a_autofocus > attr_autofocus;
 typedef typed_attribute < t_html_boolean, a_autopictureinpicture > attr_autopictureinpicture;
 typedef typed_attribute < t_existential, a_autoplay > attr_autoplay;
+typedef typed_attribute < t_html_boolean, a_autoreverse > attr_autoreverse;
 typedef typed_attribute < t_existential, a_autosubmit > attr_autosubmit;
 typedef typed_attribute < t_generic, a_axes > attr_axes;
 typedef typed_attribute < t_generic, a_axis > attr_axis;
 typedef typed_attribute < t_angle_a, a_azimuth > attr_azimuth;
 typedef typed_attribute < t_background, a_background > attr_background;
-typedef typed_attribute < t_css_colour, a_background_colour > attr_background_colour;
+typedef typed_attribute < t_css_col, a_background_colour > attr_background_colour;
+typedef typed_attribute < t_css_col, a_backgroundcolour > attr_backgroundcolour;
 typedef typed_attribute < t_paint, a_background_fill > attr_background_fill;
 typedef typed_attribute < t_integer, a_balance > attr_balance;
 typedef typed_attribute < t_bandwidth, a_bandwidth > attr_bandwidth;
@@ -168,6 +172,9 @@ typedef typed_attribute < t_colour, a_bgcolour > attr_bgcolour;
 typedef typed_attribute < t_real, a_bias > attr_bias;
 typedef typed_attribute < t_blocking, a_blocking > attr_blocking;
 typedef typed_attribute < t_border, a_border > attr_border;
+typedef typed_attribute < t_bordercolour, a_bordercolour > attr_bordercolour;
+typedef typed_attribute < t_unsigned, a_borderwidth > attr_borderwidth;
+typedef typed_attribute < t_css_length_aia, a_bottom > attr_bottom;
 typedef typed_attribute < t_unsigned, a_bottommargin > attr_bottommargin;
 typedef typed_attribute < t_existential, a_box > attr_box;
 typedef typed_attribute < t_existential, a_browsingtopics > attr_browsingtopics;
@@ -202,8 +209,10 @@ typedef typed_attribute < t_smilclip, a_clip_end > attr_clip_end;
 typedef typed_attribute < t_css_clip_path, a_clip_path > attr_clip_path;
 typedef typed_attribute < t_fill_rule, a_clip_rule > attr_clip_rule;
 typedef typed_attribute < t_tfi, a_clip_to_self > attr_clip_to_self;
+typedef typed_attribute < t_smilclip, a_clipbegin > attr_clipbegin;
+typedef typed_attribute < t_smilclip, a_clipend > attr_clipend;
 typedef typed_attribute < t_coordinatesystem, a_clippathunits > attr_clippathunits;
-typedef typed_attribute < t_text, a_close > attr_close;
+typedef typed_attribute < t_close, a_close > attr_close;
 typedef typed_attribute < t_closedby, a_closedby > attr_closedby;
 typedef typed_attribute < t_closure, a_closure > attr_closure;
 typedef typed_attribute < t_local_url, a_code > attr_code;
@@ -248,27 +257,34 @@ typedef typed_attribute < t_crossout, a_crossout > attr_crossout;
 typedef typed_attribute < t_csp, a_csp > attr_csp;
 typedef typed_attribute < t_real, a_currenttime > attr_currenttime;
 typedef typed_attribute < t_cursor_i, a_cursor > attr_cursor;
+typedef typed_attribute < t_html_boolean, a_customelementregistry > attr_customelementregistry;
+typedef typed_attribute < t_idrefspl, a_customtest > attr_customtest;
 typedef typed_attribute < t_measure, a_cx > attr_cx;
 typedef typed_attribute < t_measure, a_cy > attr_cy;
 typedef typed_attribute < t_d, a_d > attr_d;
 typedef typed_attribute < t_url, a_data > attr_data;
 typedef typed_attribute < t_text, a_datafld > attr_datafld;
 typedef typed_attribute < t_dataformatas, a_dataformatas > attr_dataformatas;
+typedef typed_attribute < t_tfn, a_data_nosnippet > attr_data_nosnippet;
 typedef typed_attribute < t_url, a_datasrc > attr_datasrc;
 typedef typed_attribute < t_data, a_datawild > attr_datastar;
 typedef typed_attribute < t_curie, a_datatype > attr_datatype;
 typedef typed_attribute < t_datetime, a_datetime > attr_datetime;
+typedef typed_attribute < t_r0_to_1, a_decelerate > attr_decelerate;
 typedef typed_attribute < t_char, a_decimalcharacter > attr_decimalcharacter;
 typedef typed_attribute < t_char, a_decimalpoint > attr_decimalpoint;
 typedef typed_attribute < t_existential, a_declare > attr_declare;
 typedef typed_attribute < t_decoding, a_decoding > attr_decoding;
 typedef typed_attribute < t_html_boolean, a_default > attr_default;
 typedef typed_attribute < t_defaultaction, a_defaultaction > attr_defaultaction;
+typedef typed_attribute < t_bool, a_defaultstate > attr_defaultstate;
 typedef typed_attribute < t_html_boolean, a_defer > attr_defer;
 typedef typed_attribute < t_url, a_definitionurl > attr_definition;
 typedef typed_attribute < t_lcralign, a_denomalign > attr_denomalign;
 typedef typed_attribute < t_depth, a_depth > attr_depth;
 typedef typed_attribute < t_real, a_descent > attr_descent;
+typedef typed_attribute < t_percent, a_destinationlevel > attr_destinationlevel;
+typedef typed_attribute < t_playpause, a_destinationplaystate > attr_destinationplaystate;
 typedef typed_attribute < t_0_more, a_diffuseconstant > attr_diffuse_constant;
 typedef typed_attribute < t_dingbat, a_dingbat > attr_dingbat;
 typedef typed_attribute < t_dir, a_dir > attr_dir;
@@ -306,12 +322,14 @@ typedef typed_attribute < t_smilendsync, a_endsync > attr_endsync;
 typedef typed_attribute < t_enterkeyhint, a_enterkeyhint > attr_enterkeyhint;
 typedef typed_attribute < t_generic, a_equalcolumns > attr_equalcolumns;
 typedef typed_attribute < t_generic, a_equalrows > attr_equalrows;
+typedef typed_attribute < t_nwd, a_erase > attr_erase;
 typedef typed_attribute < t_existential, a_error > attr_error;
 typedef typed_attribute < t_text, a_event > attr_event;
 typedef typed_attribute < t_text, a_evevent > attr_evevent;
 typedef typed_attribute < t_idref, a_eventtarget > attr_eventtarget;
 typedef typed_attribute < t_real, a_exponent > attr_exponent;
 typedef typed_attribute < t_exportpart, a_exportparts > attr_exportparts;
+typedef typed_attribute < t_bool, a_external > attr_external;
 typedef typed_attribute < t_bool, a_externalresourcesrequired > attr_externalresourcesrequired;
 typedef typed_attribute < t_text, a_face > attr_face;
 typedef typed_attribute < t_colour, a_fadecolour > attr_fadecolour;
@@ -325,6 +343,7 @@ typedef typed_attribute < t_importance, a_fetchpriority > attr_fetchpriority;
 typedef typed_attribute < t_fill_v, a_fill > attr_fill;
 typedef typed_attribute < t_fill_opacity, a_fill_opacity > attr_fill_opacity;
 typedef typed_attribute < t_fill_rule, a_fill_rule > attr_fill_rule;
+typedef typed_attribute < t_smilfill, a_filldefault > attr_filldefault;
 typedef typed_attribute < t_urifn_ni, a_filter > attr_filter;
 typedef typed_attribute < t_filterres, a_filterres > attr_filterres;
 typedef typed_attribute < t_coordinatesystem, a_filterunits > attr_filterunits;
@@ -364,7 +383,8 @@ typedef typed_attribute < t_method, a_formmethod > attr_formmethod;
 typedef typed_attribute < t_existential, a_formnovalidate > attr_formnovalidate;
 typedef typed_attribute < t_onoff, a_forms > attr_forms;
 typedef typed_attribute < t_target, a_formtarget > attr_formtarget;
-typedef typed_attribute < t_length, a_fr > attr_fr;
+typedef typed_attribute < t_svg_length_r, a_fr > attr_fr;
+typedef typed_attribute < t_url, a_fragment > attr_fragment;
 typedef typed_attribute < t_url, a_fragmentshader > attr_fragmentshader;
 typedef typed_attribute < t_frame, a_frame > attr_frame;
 typedef typed_attribute < t_10, a_frameborder > attr_frameborder;
@@ -393,9 +413,11 @@ typedef typed_attribute < t_existential, a_headingreset > attr_headingreset;
 typedef typed_attribute < t_height, a_height > attr_height;
 typedef typed_attribute < t_hidden_ex, a_hidden > attr_hidden;
 typedef typed_attribute < t_real, a_high > attr_high;
+typedef typed_attribute < t_paws_stop, a_higher > attr_higher;
 typedef typed_attribute < t_real, a_horiz_adv_x > attr_horizadvx;
 typedef typed_attribute < t_real, a_horiz_origin_x > attr_horizoriginx;
 typedef typed_attribute < t_real, a_horiz_origin_y > attr_horizoriginy;
+typedef typed_attribute < t_unsigned, a_horzrepeat > attr_horzrepeat;
 typedef typed_attribute < t_url, a_href > attr_href;
 typedef typed_attribute < t_lang, a_hreflang > attr_hreflang;
 typedef typed_attribute < t_media, a_hrefmedia > attr_hrefmedia;
@@ -472,7 +494,7 @@ typedef typed_attribute < t_mime, a_language > attr_language;
 typedef typed_attribute < t_bool, a_largeop > attr_largeop;
 typedef typed_attribute < t_layout, a_layout > attr_layout;
 typedef typed_attribute < t_char, a_ldelim > attr_ldelim;
-typedef typed_attribute < t_unsigned, a_left > attr_left;
+typedef typed_attribute < t_left, a_left > attr_left;
 typedef typed_attribute < t_unsigned, a_leftmargin > attr_leftmargin;
 typedef typed_attribute < t_measure, a_leftoverhang > attr_leftoverhang;
 typedef typed_attribute < t_unsigned, a_length > attr_length;
@@ -499,6 +521,7 @@ typedef typed_attribute < t_unsigned, a_loopcount > attr_loopcount;
 typedef typed_attribute < t_just_time, a_loopend > attr_loopend;
 typedef typed_attribute < t_just_time, a_loopstart > attr_loopstart;
 typedef typed_attribute < t_real, a_low > attr_low;
+typedef typed_attribute < t_defer_never, a_lower > attr_lower;
 typedef typed_attribute < t_text, a_lquote > attr_lquote;
 typedef typed_attribute < t_lspace, a_lspace > attr_lspace;
 typedef typed_attribute < t_urls, a_macros > attr_macros;
@@ -532,8 +555,9 @@ typedef typed_attribute < t_mql, a_media > attr_media;
 typedef typed_attribute < t_charset, a_mediacharacterencoding > attr_mediacharacterencoding;
 typedef typed_attribute < t_content_encodings, a_mediacontentencodings > attr_mediacontentencodings;
 typedef typed_attribute < t_generic, a_mediagroup > attr_mediagroup;
-typedef typed_attribute < t_unsigned, a_mediasize > attr_mediasize;
-typedef typed_attribute < t_duration, a_mediatime > attr_mediatime;
+typedef typed_attribute < t_preservestrip, a_mediarepeat > attr_mediarepeat;
+typedef typed_attribute < t_percent_int, a_mediasize > attr_mediasize;
+typedef typed_attribute < t_mediatime, a_mediatime > attr_mediatime;
 typedef typed_attribute < t_hunit, a_mediummathspace > attr_mediummathspace;
 typedef typed_attribute < t_id, a_menu > attr_menu;
 typedef typed_attribute < t_methodological, a_method > attr_method;
@@ -761,6 +785,7 @@ typedef typed_attribute < t_overlay, a_overlay > attr_overlay;
 typedef typed_attribute < t_bool, a_overlay_host > attr_overlay_host;
 typedef typed_attribute < t_real, a_overline_position > attr_overlineposition;
 typedef typed_attribute < t_real, a_overline_thickness > attr_overlinethickness;
+typedef typed_attribute < t_override, a_override > attr_override;
 typedef typed_attribute < t_page_orientation, a_page_orientation > attr_page_orientation;
 typedef typed_attribute < t_unsigned, a_pagex > attr_pagex;
 typedef typed_attribute < t_unsigned, a_pagey > attr_pagey;
@@ -774,6 +799,8 @@ typedef typed_attribute < t_regex, a_pattern > attr_pattern;
 typedef typed_attribute < t_coordinatesystem, a_patterncontentunits > attr_patterncontentunits;
 typedef typed_attribute < t_transform, a_patterntransform > attr_patterntransform;
 typedef typed_attribute < t_coordinatesystem, a_patternunits > attr_patternunits;
+typedef typed_attribute < t_dhs, a_pausedisplay > attr_pausedisplay;
+typedef typed_attribute < t_dnps, a_peers > attr_peers;
 typedef typed_attribute < t_phase, a_phase > attr_phase;
 typedef typed_attribute < t_purls, a_ping > attr_ping;
 typedef typed_attribute < t_generic, a_placeholder > attr_placeholder;
@@ -806,7 +833,7 @@ typedef typed_attribute < t_propagate, a_propagate > attr_propagate;
 typedef typed_attribute < t_curies, a_property > attr_property;
 typedef typed_attribute < t_datetime, a_pubdate > attr_pubdate;
 typedef typed_attribute < t_existential, a_public > attr_public;
-typedef typed_attribute < t_measure, a_r > attr_r;
+typedef typed_attribute < t_svg_length_r, a_r > attr_r;
 typedef typed_attribute < t_idref, a_radiogroup > attr_radiogroup;
 typedef typed_attribute < t_real_1_2, a_radius > attr_radius;
 typedef typed_attribute < t_char, a_rdelim > attr_rdelim;
@@ -816,13 +843,17 @@ typedef typed_attribute < t_generic, a_rdf_id > attr_rdf_id;
 typedef typed_attribute < t_generic, a_rdf_nodeid > attr_rdf_nodeid;
 typedef typed_attribute < t_rdf_parsetype, a_rdf_parsetype > attr_rdf_parsetype;
 typedef typed_attribute < t_url, a_rdf_resource > attr_rdf_resource;
+typedef typed_attribute < t_integer, a_readindex > attr_readindex;
 typedef typed_attribute < t_existential, a_readonly > attr_readonly;
 typedef typed_attribute < t_refx, a_refx > attr_refx;
 typedef typed_attribute < t_refy, a_refy > attr_refy;
 typedef typed_attribute < t_url, a_ref > attr_ref;
 typedef typed_attribute < t_referrer, a_referrerpolicy > attr_referrerpolicy;
+typedef typed_attribute < t_regalign, a_regalign > attr_regalign;
 typedef typed_attribute < t_idref, a_region > attr_region;
+typedef typed_attribute < t_id, a_regionname > attr_regionname;
 typedef typed_attribute < t_text, a_registrationmark > attr_registrationmark;
+typedef typed_attribute < t_regalign, a_regpoint > attr_regpoint;
 typedef typed_attribute < t_rel, a_rel > attr_rel;
 typedef typed_attribute < t_rendering_colour_space, a_rendering_colour_space > attr_rendering_colour_space;
 typedef typed_attribute < t_rendering_in_tents, a_rendering_in_tents > attr_rendering_in_tents;
@@ -836,11 +867,13 @@ typedef typed_attribute < t_font_families, a_requiredfonts > attr_requiredfonts;
 typedef typed_attribute < t_mimelist, a_requiredformats > attr_requiredformats;
 typedef typed_attribute < t_curie_safe, a_resource > attr_resource;
 typedef typed_attribute < t_restart, a_restart > attr_restart;
+typedef typed_attribute < t_restart_default, a_restartdefault > attr_restartdefault;
 typedef typed_attribute < t_result, a_result > attr_result;
 typedef typed_attribute < t_unsigned, a_results > attr_results;
 typedef typed_attribute < t_rel, a_rev > attr_rev;
 typedef typed_attribute < t_generic, a_reverse > attr_reverse;
 typedef typed_attribute < t_html_boolean, a_reversed > attr_reversed;
+typedef typed_attribute < t_css_length_amm, a_right > attr_right;
 typedef typed_attribute < t_measure, a_rightoverhang > attr_rightoverhang;
 typedef typed_attribute < t_unsigned, a_rightmargin > attr_rightmargin;
 typedef typed_attribute < t_roles, a_role > attr_role;
@@ -893,6 +926,7 @@ typedef typed_attribute < t_generic, a_seethru > attr_seethru;
 typedef typed_attribute < t_not_empty, a_select > attr_select;
 typedef typed_attribute < t_existential, a_selected > attr_selected;
 typedef typed_attribute < t_generic, a_selection > attr_selection;
+typedef typed_attribute < t_sensitivity, a_sensitivity > attr_sensitivity;
 typedef typed_attribute < t_bool, a_separator > attr_separator;
 typedef typed_attribute < t_text, a_separators > attr_separators;
 typedef typed_attribute < t_unsigned, a_seqnum > attr_seqnum;
@@ -913,6 +947,7 @@ typedef typed_attribute < t_html_boolean, a_shadowrootserialisable > attr_shadow
 typedef typed_attribute < t_html_boolean, a_shadowrootcustomelementregistry > attr_shadowrootcustomelementregistry;
 typedef typed_attribute < t_integer, a_shift > attr_shift;
 typedef typed_attribute < t_npr, a_show > attr_show;
+typedef typed_attribute < t_npr, a_showbackground > attr_showbackground;
 typedef typed_attribute < t_side, a_side > attr_side;
 typedef typed_attribute < t_size, a_size > attr_size;
 typedef typed_attribute < t_sizes, a_sizes > attr_sizes;
@@ -926,10 +961,14 @@ typedef typed_attribute < t_colour_i, a_solid_colour > attr_solid_colour;
 typedef typed_attribute < t_opacity, a_solid_opacity > attr_solid_opacity;
 typedef typed_attribute < t_existential, a_sortable > attr_sortable;
 typedef typed_attribute < t_existential, a_sorted > attr_sorted;
+typedef typed_attribute < t_percent, a_soundlevel > attr_soundlevel;
+typedef typed_attribute < t_percent, a_sourcelevel > attr_sourcelevel;
+typedef typed_attribute < t_playpausestop, a_sourceplaystate > attr_sourceplaystate;
 typedef typed_attribute < t_spacing, a_spacing > attr_spacing;
 typedef typed_attribute < t_positive, a_span > attr_span;
 typedef typed_attribute < t_real, a_specularconstant > attr_specularconstant;
 typedef typed_attribute < t_real, a_specularexponent > attr_specularexponent;
+typedef typed_attribute < t_real_percentish, a_speed > attr_speed;
 typedef typed_attribute < t_truefalseempty, a_spellcheck > attr_spellcheck;
 typedef typed_attribute < t_spreadmethod, a_spreadmethod > attr_spreadmethod;
 typedef typed_attribute < t_url, a_src > attr_src;
@@ -973,6 +1012,7 @@ typedef typed_attribute < t_vunit, a_superscriptshift > attr_superscriptshift;
 typedef typed_attribute < t_real, a_surfacescale > attr_surfacescale;
 typedef typed_attribute < t_existential, a_svg > attr_svg;
 typedef typed_attribute < t_svg_transform, a_svg_transform > attr_svg_transform;
+typedef typed_attribute < t_existential, a_switch > attr_switch;
 typedef typed_attribute < t_sym, a_sym > attr_sym;
 typedef typed_attribute < t_bool, a_symmetric > attr_symmetric;
 typedef typed_attribute < t_syncbehaviour, a_syncbehaviour > attr_syncbehaviour;
@@ -981,18 +1021,29 @@ typedef typed_attribute < t_bool, a_syncmaster > attr_syncmaster;
 typedef typed_attribute < t_svg_time_default, a_synctolerance > attr_synctolerance;
 typedef typed_attribute < t_svg_time_inherit, a_synctolerancedefault > attr_synctolerancedefault;
 typedef typed_attribute < t_existential, a_system > attr_system;
+typedef typed_attribute < t_onoff, a_systemaudiodesc > attr_systemaudiodesc;
+typedef typed_attribute < t_unsigned, a_systembitrate > attr_systembitrate;
 typedef typed_attribute < t_unsigned, a_system_bitrate > attr_system_bitrate;
+typedef typed_attribute < t_onoff, a_systemcaptions > attr_systemcaptions;
 typedef typed_attribute < t_onoff, a_system_captions > attr_system_captions;
+typedef typed_attribute < t_text, a_systemcomponent > attr_systemcomponent;
+typedef typed_attribute < t_cpu, a_systemcpu > attr_systemcpu;
 typedef typed_attribute < t_langs, a_systemlanguage > attr_systemlanguage;
 typedef typed_attribute < t_langs, a_system_language > attr_system_language;
+typedef typed_attribute < t_operatingsystem, a_systemoperatingsystem > attr_systemoperatingsystem;
 typedef typed_attribute < t_caption_overdub, a_system_overdub_or_caption > attr_system_overdub_or_caption;
+typedef typed_attribute < t_oversub, a_systemoverduborsubtitle > attr_systemoverduborsubtitle;
+typedef typed_attribute < t_text, a_systemrequired > attr_systemrequired;
 typedef typed_attribute < t_bool, a_system_required > attr_system_required;
+typedef typed_attribute < t_unsigned, a_systemscreendepth > attr_systemscreendepth;
 typedef typed_attribute < t_unsigned, a_system_screen_depth > attr_system_screendepth;
+typedef typed_attribute < t_smilscreensize, a_systemscreensize > attr_systemscreensize;
 typedef typed_attribute < t_smilscreensize, a_system_screen_size > attr_system_screensize;
 typedef typed_attribute < t_integer, a_tabindex > attr_tabindex;
 typedef typed_attribute < t_tablevalues, a_tablevalues > attr_tablevalues;
 typedef typed_attribute < t_not_empty, a_tag > attr_tag;
 typedef typed_attribute < t_target, a_target > attr_target;
+typedef typed_attribute < t_idref, a_targetelement > attr_targetelement;
 typedef typed_attribute < t_idref, a_targetid > attr_targetid;
 typedef typed_attribute < t_curies, a_targetrole > attr_targetrole;
 typedef typed_attribute < t_integer, a_targetx > attr_targetx;
@@ -1013,11 +1064,12 @@ typedef typed_attribute < t_text_rendering, a_text_rendering > attr_text_renderi
 typedef typed_attribute < t_measure, a_textlength > attr_textlength;
 typedef typed_attribute < t_hunit, a_thickmathspace > attr_thickmathspace;
 typedef typed_attribute < t_hunit, a_thinmathspace > attr_thinmathspace;
+typedef typed_attribute < t_timeactionex, a_timeaction > attr_timeaction;
 typedef typed_attribute < t_svg_timelinebegin, a_timelinebegin > attr_timelinebegin;
 typedef typed_attribute < t_text, a_title > attr_title;
 typedef typed_attribute < t_vid, a_to > attr_to;
 typedef typed_attribute < t_edi, a_tooltip > attr_tooltip;
-typedef typed_attribute < t_unsigned, a_top > attr_top;
+typedef typed_attribute < t_left, a_top > attr_top;
 typedef typed_attribute < t_unsigned, a_topmargin > attr_topmargin;
 typedef typed_attribute < t_transform, a_transform > attr_transform;
 typedef typed_attribute < t_transformbehaviour, a_transformbehaviour > attr_transformbehaviour;
@@ -1034,6 +1086,7 @@ typedef typed_attribute < t_html_boolean, a_typemustmatch > attr_typemustmatch;
 typedef typed_attribute < t_curies, a_typeof > attr_typeof;
 typedef typed_attribute < t_urange, a_u1 > attr_u1;
 typedef typed_attribute < t_urange, a_u2 > attr_u2;
+typedef typed_attribute < t_url, a_uid > attr_uid;
 typedef typed_attribute < t_real, a_underline_position > attr_underlineposition;
 typedef typed_attribute < t_real, a_underline_thickness > attr_underlinethickness;
 typedef typed_attribute < t_text, a_unicode > attr_unicode;
@@ -1059,6 +1112,7 @@ typedef typed_attribute < t_url, a_vertexshader > attr_vertexshader;
 typedef typed_attribute < t_vertical_align, a_vertical_align > attr_vertical_align;
 typedef typed_attribute < t_real, a_vert_origin_x > attr_vertoriginx;
 typedef typed_attribute < t_real, a_vert_origin_y > attr_vertoriginy;
+typedef typed_attribute < t_unsigned, a_vertrepeat > attr_vertrepeat;
 typedef typed_attribute < t_hunit, a_verythickmathspace > attr_verythickmathspace;
 typedef typed_attribute < t_hunit, a_verythinmathspace > attr_verythinmathspace;
 typedef typed_attribute < t_hunit, a_veryverythickmathspace > attr_veryverythickmathspace;
@@ -1096,10 +1150,13 @@ typedef typed_attribute < t_real, a_x_height > attr_xheight;
 typedef typed_attribute < t_url, a_xmlns_xlink > attr_xmlns_xlink;
 typedef typed_attribute < t_xlinkactuate, a_xlinkactuate > attr_xlinkactuate;
 typedef typed_attribute < t_url, a_xlinkarcrole > attr_xlinkarcrole;
+typedef typed_attribute < t_idref, a_xlinkfrom > attr_xlinkfrom;
 typedef typed_attribute < t_url, a_xlinkhref > attr_xlinkhref;
+typedef typed_attribute < t_id, a_xlinklabel > attr_xlinklabel;
 typedef typed_attribute < t_url, a_xlinkrole > attr_xlinkrole;
 typedef typed_attribute < t_xlinkshow, a_xlinkshow > attr_xlinkshow;
 typedef typed_attribute < t_text, a_xlinktitle > attr_xlinktitle;
+typedef typed_attribute < t_idref, a_xlinkto > attr_xlinkto;
 typedef typed_attribute < t_xlinktype, a_xlinktype > attr_xlinktype;
 typedef typed_attribute < t_url, a_xmlbase > attr_xmlbase;
 typedef typed_attribute < t_id, a_xmlid > attr_xmlid;
@@ -1116,7 +1173,7 @@ typedef typed_attribute < t_measure_or_more, a_y > attr_y;
 typedef typed_attribute < t_channelselector, a_ychannelselector > attr_ychannelselector;
 typedef typed_attribute < t_measure, a_z > attr_z;
 typedef typed_attribute < t_integer_ai, a_z_index > attr_z_index;
-typedef typed_attribute < t_unsigned, a_zindex > attr_zindex;
+typedef typed_attribute < t_zindex, a_zindex > attr_zindex;
 typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
 
 #define ATTRIBUTES_1 \
@@ -1125,6 +1182,7 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_about, \
     attr_above, \
     attr_abstract, \
+    attr_accelerate, \
     attr_accent, \
     attr_accentheight, \
     attr_accentunder, \
@@ -1136,6 +1194,7 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_actiontype, \
     attr_active, \
     attr_activate, \
+    attr_actuate, \
     attr_additive, \
     attr_airplay, \
     attr_align, \
@@ -1220,6 +1279,11 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_at, \
     attr_atom_href, \
     attr_atom_hreflang, \
+    attr_unknown
+
+const e_attribute last_1 = a_atom_hreflang;
+
+#define ATTRIBUTES_2 \
     attr_atom_label, \
     attr_atom_length, \
     attr_atom_rel, \
@@ -1243,11 +1307,14 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_autofocus, \
     attr_autopictureinpicture, \
     attr_autoplay, \
+    attr_autoreverse, \
+    attr_autosubmit, \
     attr_axes, \
     attr_axis, \
     attr_azimuth, \
     attr_background, \
     attr_background_colour, \
+    attr_backgroundcolour, \
     attr_background_fill, \
     attr_balance, \
     attr_bandwidth, \
@@ -1265,6 +1332,9 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_bias, \
     attr_blocking, \
     attr_border, \
+    attr_bordercolour, \
+    attr_borderwidth, \
+    attr_bottom, \
     attr_bottommargin, \
     attr_box, \
     attr_browsingtopics, \
@@ -1298,6 +1368,8 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_clip_end, \
     attr_clip_path, \
     attr_clip_rule, \
+    attr_clipbegin, \
+    attr_clipend, \
     attr_clippathunits, \
     attr_close, \
     attr_closure, \
@@ -1316,6 +1388,11 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_colspec, \
     attr_columnalign, \
     attr_columnlines, \
+    attr_unknown
+
+const e_attribute last_2 = a_columnlines;
+
+#define ATTRIBUTES_3 \
     attr_columnspacing, \
     attr_columnspan, \
     attr_columnwidth, \
@@ -1343,27 +1420,34 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_csp, \
     attr_currenttime, \
     attr_cursor, \
+    attr_customelementregistry, \
+    attr_customtest, \
     attr_cx, \
     attr_cy, \
     attr_d, \
     attr_data, \
     attr_datafld, \
     attr_dataformatas, \
+    attr_data_nosnippet, \
     attr_datasrc, \
     attr_datastar, \
     attr_datatype, \
     attr_datetime, \
+    attr_decelerate, \
     attr_decimalcharacter, \
     attr_decimalpoint, \
     attr_declare, \
     attr_decoding, \
     attr_default, \
     attr_defaultaction, \
+    attr_defaultstate, \
     attr_defer, \
     attr_definition, \
     attr_denomalign, \
     attr_depth, \
     attr_descent, \
+    attr_destinationlevel, \
+    attr_destinationplaystate, \
     attr_diffuse_constant, \
     attr_dingbat, \
     attr_dir, \
@@ -1401,12 +1485,19 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_enterkeyhint, \
     attr_equalcolumns, \
     attr_equalrows, \
+    attr_erase, \
     attr_error, \
     attr_event, \
     attr_evevent, \
     attr_eventtarget, \
     attr_exponent, \
     attr_exportparts, \
+    attr_external, \
+    attr_unknown
+
+const e_attribute last_3 = a_external;
+
+#define ATTRIBUTES_4 \
     attr_externalresourcesrequired, \
     attr_face, \
     attr_fadecolour, \
@@ -1420,6 +1511,7 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_fill, \
     attr_fill_opacity, \
     attr_fill_rule, \
+    attr_filldefault, \
     attr_filter, \
     attr_filterres, \
     attr_filterunits, \
@@ -1460,6 +1552,7 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_forms, \
     attr_formtarget, \
     attr_fr, \
+    attr_fragment, \
     attr_fragmentshader, \
     attr_frame, \
     attr_frameborder, \
@@ -1476,11 +1569,6 @@ typedef typed_attribute < t_zoompan, a_zoomandpan > attr_zoomandpan;
     attr_glyphname, \
     attr_glyph_orientation_horizontal, \
     attr_glyphref, \
-    attr_unknown
-
-const e_attribute last_1 = a_glyphref;
-
-#define ATTRIBUTES_2 \
     attr_gradienttransform, \
     attr_gradientunits, \
     attr_groupalign, \
@@ -1493,9 +1581,11 @@ const e_attribute last_1 = a_glyphref;
     attr_height, \
     attr_hidden, \
     attr_high, \
+    attr_higher, \
     attr_horizadvx, \
     attr_horizoriginx, \
     attr_horizoriginy, \
+    attr_horzrepeat, \
     attr_href, \
     attr_hreflang, \
     attr_hrefmedia, \
@@ -1510,6 +1600,11 @@ const e_attribute last_1 = a_glyphref;
     attr_if, \
     attr_image_rendering, \
     attr_imagemap, \
+    attr_unknown
+
+const e_attribute last_4 = a_imagemap;
+
+#define ATTRIBUTES_5 \
     attr_imagesizes, \
     attr_imagesrcset, \
     attr_implements, \
@@ -1599,6 +1694,7 @@ const e_attribute last_1 = a_glyphref;
     attr_loopend, \
     attr_loopstart, \
     attr_low, \
+    attr_lower, \
     attr_lquote, \
     attr_lspace, \
     attr_macros, \
@@ -1610,6 +1706,11 @@ const e_attribute last_1 = a_glyphref;
     attr_marker_mid, \
     attr_marker_start, \
     attr_markerheight, \
+    attr_unknown
+
+const e_attribute last_5 = a_markerheight;
+
+#define ATTRIBUTES_6 \
     attr_markerunits, \
     attr_markerwidth, \
     attr_mask, \
@@ -1632,6 +1733,7 @@ const e_attribute last_1 = a_glyphref;
     attr_mediacharacterencoding, \
     attr_mediacontentencodings, \
     attr_mediagroup, \
+    attr_mediarepeat, \
     attr_mediasize, \
     attr_mediatime, \
     attr_mediummathspace, \
@@ -1705,6 +1807,11 @@ const e_attribute last_1 = a_glyphref;
     attr_noflow, \
     attr_nohref, \
     attr_nominallength, \
+    attr_unknown
+
+const e_attribute last_6 = a_nominal_length;
+
+#define ATTRIBUTES_7 \
     attr_nomodule, \
     attr_noresize, \
     attr_noshade, \
@@ -1800,6 +1907,11 @@ const e_attribute last_1 = a_glyphref;
     attr_onpageshow, \
     attr_onpageswap, \
     attr_onpaste, \
+    attr_unknown
+
+const e_attribute last_7 = a_onpaste;
+
+#define ATTRIBUTES_8 \
     attr_onpause, \
     attr_onplay, \
     attr_onplaying, \
@@ -1859,13 +1971,9 @@ const e_attribute last_1 = a_glyphref;
     attr_overflow, \
     attr_overlay, \
     attr_overlay_host, \
-    attr_unknown
-
-const e_attribute last_2 = a_overlay_host;
-
-#define ATTRIBUTES_3 \
     attr_overlineposition, \
     attr_overlinethickness, \
+    attr_override, \
     attr_page_orientation, \
     attr_pagex, \
     attr_pagey, \
@@ -1879,6 +1987,8 @@ const e_attribute last_2 = a_overlay_host;
     attr_patterncontentunits, \
     attr_patterntransform, \
     attr_patternunits, \
+    attr_pausedisplay, \
+    attr_peers, \
     attr_phase, \
     attr_ping, \
     attr_placeholder, \
@@ -1904,6 +2014,11 @@ const e_attribute last_2 = a_overlay_host;
     attr_prevfocus, \
     attr_primitiveunits, \
     attr_print, \
+    attr_unknown
+
+const e_attribute last_8 = a_print;
+
+#define ATTRIBUTES_9 \
     attr_privatetoken, \
     attr_profile, \
     attr_prompt, \
@@ -1921,13 +2036,17 @@ const e_attribute last_2 = a_overlay_host;
     attr_rdf_nodeid, \
     attr_rdf_parsetype, \
     attr_rdf_resource, \
+    attr_readindex, \
     attr_readonly, \
     attr_ref, \
     attr_refx, \
     attr_refy, \
     attr_referrerpolicy, \
+    attr_regalign, \
     attr_region, \
+    attr_regionname, \
     attr_registrationmark, \
+    attr_regpoint, \
     attr_rel, \
     attr_rendering_colour_space, \
     attr_rendering_in_tents, \
@@ -1941,11 +2060,13 @@ const e_attribute last_2 = a_overlay_host;
     attr_requiredformats, \
     attr_resource, \
     attr_restart, \
+    attr_restartdefault, \
     attr_result, \
     attr_results, \
     attr_rev, \
     attr_reverse, \
     attr_reversed, \
+    attr_right, \
     attr_rightmargin, \
     attr_rightoverhang, \
     attr_role, \
@@ -1998,8 +2119,14 @@ const e_attribute last_2 = a_overlay_host;
     attr_select, \
     attr_selected, \
     attr_selection, \
+    attr_sensitivity, \
     attr_separator, \
     attr_separators, \
+    attr_unknown
+
+const e_attribute last_9 = a_separators;
+
+#define ATTRIBUTES_10 \
     attr_seqnum, \
     attr_setback_offset, \
     attr_several, \
@@ -2018,6 +2145,7 @@ const e_attribute last_2 = a_overlay_host;
     attr_shape_subtract, \
     attr_shift, \
     attr_show, \
+    attr_showbackground, \
     attr_side, \
     attr_size, \
     attr_sizes, \
@@ -2031,10 +2159,14 @@ const e_attribute last_2 = a_overlay_host;
     attr_solid_opacity, \
     attr_sortable, \
     attr_sorted, \
+    attr_soundlevel, \
+    attr_sourcelevel, \
+    attr_sourceplaystate, \
     attr_spacing, \
     attr_span, \
     attr_specularconstant, \
     attr_specularexponent, \
+    attr_speed, \
     attr_spellcheck, \
     attr_spreadmethod, \
     attr_src, \
@@ -2078,6 +2210,7 @@ const e_attribute last_2 = a_overlay_host;
     attr_surfacescale, \
     attr_svg, \
     attr_svg_transform, \
+    attr_switch, \
     attr_sym, \
     attr_symmetric, \
     attr_syncbehaviour, \
@@ -2086,18 +2219,34 @@ const e_attribute last_2 = a_overlay_host;
     attr_synctolerance, \
     attr_synctolerancedefault, \
     attr_system, \
+    attr_systemaudiodesc, \
+    attr_systembitrate, \
     attr_system_bitrate, \
+    attr_systemcaptions, \
     attr_system_captions, \
+    attr_systemcomponent, \
+    attr_systemcpu, \
     attr_systemlanguage, \
+    attr_unknown
+
+const e_attribute last_10 = a_systemlanguage;
+
+#define ATTRIBUTES_11 \
     attr_system_language, \
+    attr_systemoperatingsystem, \
+    attr_systemoverduborsubtitle, \
     attr_system_overdub_or_caption, \
+    attr_systemrequired, \
     attr_system_required, \
-    attr_system_screensize, \
+    attr_systemscreendepth, \
     attr_system_screendepth, \
+    attr_systemscreensize, \
+    attr_system_screensize, \
     attr_tabindex, \
     attr_tablevalues, \
     attr_tag, \
     attr_target, \
+    attr_targetelement, \
     attr_targetid, \
     attr_targetrole, \
     attr_targetx, \
@@ -2118,6 +2267,7 @@ const e_attribute last_2 = a_overlay_host;
     attr_textlength, \
     attr_thickmathspace, \
     attr_thinmathspace, \
+    attr_timeaction, \
     attr_timelinebegin, \
     attr_title, \
     attr_to, \
@@ -2139,6 +2289,7 @@ const e_attribute last_2 = a_overlay_host;
     attr_typeof, \
     attr_u1, \
     attr_u2, \
+    attr_uid, \
     attr_underlineposition, \
     attr_underlinethickness, \
     attr_unicode, \
@@ -2164,6 +2315,7 @@ const e_attribute last_2 = a_overlay_host;
     attr_vertical_align, \
     attr_vertoriginx, \
     attr_vertoriginy, \
+    attr_vertrepeat, \
     attr_verythickmathspace, \
     attr_verythinmathspace, \
     attr_veryverythickmathspace, \
@@ -2182,6 +2334,11 @@ const e_attribute last_2 = a_overlay_host;
     attr_voffset, \
     attr_volume, \
     attr_vspace, \
+    attr_unknown
+
+const e_attribute last_11 = a_vspace;
+
+#define ATTRIBUTES_12 \
     attr_webkitdirectory, \
     attr_while, \
     attr_whitespace, \
@@ -2200,10 +2357,13 @@ const e_attribute last_2 = a_overlay_host;
     attr_xheight, \
     attr_xlinkactuate, \
     attr_xlinkarcrole, \
+    attr_xlinkfrom, \
     attr_xlinkhref, \
+    attr_xlinklabel, \
     attr_xlinkrole, \
     attr_xlinkshow, \
     attr_xlinktitle, \
+    attr_xlinkto, \
     attr_xlinktype, \
     attr_xmlbase, \
     attr_xmlid, \
@@ -2222,4 +2382,7 @@ const e_attribute last_2 = a_overlay_host;
     attr_z, \
     attr_z_index, \
     attr_zindex, \
-    attr_zoomandpan
+    attr_zoomandpan, \
+    attr_unknown
+
+const e_attribute last_12 = a_zoomandpan;

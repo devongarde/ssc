@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -179,6 +179,43 @@ void element::examine_track ()
 void element::examine_trackback ()
 {   if (! text ().empty ()) test_value < t_url > (nits (), context.html_ver (), trim_the_lot_off (text ())); }
 
+void element::examine_transition ()
+{   if (node_.version ().smil_version () <= smv_1_0) return;
+    if (! a_.known (a_type)) return;
+    const bool stk = a_.known (a_subtype);
+    const bool fc = a_.known (a_fadecolour);
+    const int tt = a_.get_int (a_type);
+    if (tt == 0) return;
+    if (fc)
+        if (tt != tt_fade)
+            pick (nit_dubious_transition, ed_smil_2_0, "12.4.1 The transition element", es_warning, ec_smil,
+                "fadeColour is ignored unless TYPE is Fade, which it is not");
+    if (stk)
+    {   const unsigned tf = (1 << tt);
+        const e_transition_subtype st = static_cast < e_transition_subtype > (a_.get_int (a_subtype));
+        const flags_t f = enum_n < t_transition_subtype, e_transition_subtype > :: flags (st);
+        if ((f & tf) == 0)
+            pick (nit_dubious_transition, ed_smil_2_0, "12.8.1 Table 1: The Taxonomy Table", es_error, ec_smil,
+                type_master < t_transition_subtype> :: name (st), " is unsuitable for ", type_master < t_transition_type> :: name (static_cast < e_transition_type> (tt)));
+        if (fc && (st != ts_fadetocolour) && (st != ts_fadefromcolour))
+            pick (nit_dubious_transition, ed_smil_2_0, "12.4.1 The transition element", es_warning, ec_smil,
+                "fadeColour is ignored unless TYPE is Fade and SUBTYPE is fadeToColour or fadeFromColour"); } }
+
+void element::examine_transitionfilter ()
+{   if (node_.version ().smil_version () <= smv_1_0) return;
+    examine_transition ();
+    if (a_.known (a_xlinkhref) || a_.known (a_href))
+    {   if (a_.known (a_actuate))
+        {   const e_actuate act = static_cast < e_actuate > (a_.get_int (a_actuate));
+            if (act != ea_onload)
+            pick (nit_dubious_transition, ed_smil_2_0, "(12.5.1) XLink attributes for href", es_error, ec_smil,
+                "when HREF is used, ACTUATE, if present, must be set to onLoad"); }
+        if (a_.known (a_xlinktype))
+        {   const e_xlinktype xlt = static_cast < e_xlinktype > (a_.get_int (a_xlinktype));
+            if (xlt != xlt_simple)
+            pick (nit_dubious_transition, ed_smil_2_0, "(12.5.1) XLink attributes for href", es_error, ec_smil,
+                "when HREF is used, TYPE, if present, must be set to simple"); } } }
+
 void element::examine_ul ()
 {   if (context.analysis () == anal_original)
         only_elements ();
@@ -186,11 +223,11 @@ void element::examine_ul ()
         pick (nit_bad_descendant, ed_aug25, "4.4.6 The ul element", es_error, ec_element, "<UL> may only have <LI>, <TEMPLATE>, and <SCRIPT> children"); }
 
 void element::examine_video ()
-{   if ((page_ != nullptr) && (page_ -> dot_smil ())) examine_smil_alt ();
-    else if (! node_.version ().is_5 () && ! node_.version ().is_svg_12 ())
-        pick (nit_invalid_element_version, es_error, ec_element, "<VIDEO> requires HTML 5 or SVG 1.2");
-    else
-    {   examine_media_element (elem_video, "4.7.6 The video element", "<VIDEO>", MIME_VIDEO);
-        if (a_.known (a_autoplay)) pick (nit_autoplay, es_abhorrent, ec_rudeness, "AUTOPLAY on <VIDEO> is unspeakably rude");
-        if (a_.known (a_elementtiming) && ! a_.known (a_poster))
-            pick (nit_et, ed_mdn, "elementtiming", es_warning, ec_element, "Here, ELEMENTTIMING applies to a POSTER image, so it might be useful to define one"); } }
+{   if (! node_.version ().smil ())
+        if (! node_.version ().is_5 () && ! node_.version ().is_svg_12 ())
+            pick (nit_invalid_element_version, es_error, ec_element, "<VIDEO> requires HTML 5 or SVG 1.2");
+        else
+        {   examine_media_element (elem_video, "4.7.6 The video element", "<VIDEO>", MIME_VIDEO);
+            if (a_.known (a_autoplay)) pick (nit_autoplay, es_abhorrent, ec_rudeness, "AUTOPLAY on <VIDEO> is unspeakably rude");
+            if (a_.known (a_elementtiming) && ! a_.known (a_poster))
+                pick (nit_et, ed_mdn, "elementtiming", es_warning, ec_element, "Here, ELEMENTTIMING applies to a POSTER image, so it might be useful to define one"); } }

@@ -1,4 +1,4 @@
--Y 1 -f ../toast/type/rfc6570/rfc6570.conf
+-Y 1 -7 dec25 -f ../toast/type/rfc6570/rfc6570.conf
 
 PASS ../toast/type/rfc6570/index.html
 2 naughty_lang

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -106,11 +106,29 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define MATH4CSTYLE MATH1FONT, MATH4PRES, MATH4CBASE
 #define MATH4CORE   MATH1SHARED, MATH4CCOMMON
 
-#define SMILCOMMON  a_id
-#define SMILMEDOBJ  a_abstract, a_author, a_begin, a_clip_begin, a_clip_end, a_copyright, a_dur, a_end, a_fill, a_longdesc, a_region, a_src, \
-                    a_system_bitrate, a_system_captions, a_system_language, a_system_overdub_or_caption, a_system_required, a_system_screen_depth, \
-                    a_system_screen_size
-#define SMILMEDTOO  a_alt, a_title, a_type
+#define SMIL1COMMON a_id
+#define SMIL1CNTRL  a_system_bitrate, a_system_captions, a_system_language, a_system_overdub_or_caption, a_system_required, a_system_screen_depth, a_system_screen_size
+#define SMIL1BASTIM a_dur, a_fill
+#define SMIL1TIMEXT a_clip_begin, a_clip_end
+#define SMIL1TIMING SMIL1TIMEXT, SMIL1BASTIM
+#define SMIL1PTMO   a_abstract, a_author, a_begin, a_copyright, a_end, a_region
+#define SMIL1MEDOBJ a_longdesc, a_src, SMIL1PTMO
+#define SMIL1MEDTOO a_alt, a_title, a_type
+
+#define SMIL2ANIM   a_accumulate, a_actuate, a_additive, a_attributename, a_attributetype, a_by, a_calcmode, a_customtest, a_filldefault, a_from, a_keysplines, a_keytimes, \
+                    a_show, a_targetelement, a_to, a_type, a_values, a_xlinkhref
+#define SMIL2COMMON a_abstract, a_author, a_copyright, a_class, a_title, a_xmllang, SMIL1COMMON
+#define SMIL2CTRLBS a_systemaudiodesc, a_systembitrate, a_systemcaptions, a_systemcpu, a_systemcomponent, a_systemlanguage, a_systemoverduborsubtitle, \
+                    a_systemoperatingsystem, a_systemrequired, a_systemscreendepth, a_systemscreensize
+#define SMIL2CNTRL  SMIL2CTRLBS, SMIL1CNTRL
+#define SMIL2LNKUNQ a_actuate, a_destinationlevel, a_destinationplaystate, a_external, a_sourcelevel, a_sourceplaystate
+#define SMIL2LINK   a_accesskey, a_alt, a_href, a_tabindex, a_target, SMIL2LNKUNQ
+#define SMIL2MED    a_src, a_type
+#define SMIL2MEDXTRA a_accelerate, a_alt, a_autoreverse, a_clipbegin, a_clipend, a_decelerate, a_erase, a_longdesc, a_mediarepeat, a_readindex, a_sensitivity, a_speed, \
+                    a_transin, a_transout, SMIL1TIMEXT
+#define SMIL2SUBREG a_background_colour, a_backgroundcolour, a_bottom, a_fit, a_height, a_left, a_regalign, a_regpoint, a_right, a_top, a_width, a_z_index
+#define SMIL2TIMING a_begin, a_dur, a_end, a_endsync, a_fill, a_filldefault, a_max, a_min, a_repeat, a_repeatcount, a_repeatdur, a_restart, a_restartdefault, a_syncbehaviour, \
+                    a_syncbehaviourdefault, a_syncmaster, a_synctolerance, a_synctolerancedefault
 
 #define SVG_ANADD   a_additive, a_accumulate
 #define SVG_ANAT    a_attributename, a_attributetype
@@ -118,8 +136,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define SVG_ANTIME  a_begin, a_dur, a_end, a_min, a_max, a_restart, a_repeatcount, a_repeatdur
 #define SVG_ANVAL   a_by, a_calcmode, a_from, a_keytimes, a_keysplines, a_to, a_values
 #define SVG_COMP    a_amplitude, a_exponent, a_intercept, a_offset, a_slope, a_tablevalues, a_type
-#define SVG_COND    a_max_unit_scale, a_min_unit_scale, a_requiredextensions, a_requiredfeatures, a_requiredfonts, a_requiredformats, \
-                    a_systemlanguage
+#define SVG_COND    a_max_unit_scale, a_min_unit_scale, a_requiredextensions, a_requiredfeatures, a_requiredfonts, a_requiredformats, a_systemlanguage
 #define SVG_DOC     a_onzoom
 #define SVG_DXDY    a_dx, a_dy
 #define SVG_GR      a_onactivate, a_onfocusin, a_onfocusout
@@ -189,11 +206,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #define COMMON51    a_oncopy, a_oncut, a_onpaste, a_onwheel, COMMON50
 #define COMMON52    a_onauxclick, a_onloadend, COMMON51
 #define COMMON53    COMMON52
-#define LIVING_STANDARD     a_anchor, a_autocapitalise, a_autocorrect, a_elementtiming, a_enterkeyhint, a_exportparts, a_inputmode, a_onformdata, \
-                            a_ongesturechange, a_ongestureend, a_ongesturestart, a_onscrollsnapchange, a_onscrollsnapchanging, \
-                            a_onsecuritypolicyviolation, a_onwebkitmouseforcechanged, a_onwebkitmouseforcedown, a_onwebkitmouseforceup, \
-                            a_onwebkitmouseforcewillbegin, a_onslotchange, a_part, a_popover, a_slot, a_virtualkeyboardpolicy, \
-                            a_writingsuggestions, COMMON53
+#define LIVING_STANDARD     a_anchor, a_autocapitalise, a_autocorrect, a_customelementregistry, a_elementtiming, a_enterkeyhint, \
+                            a_exportparts, a_inputmode, a_onformdata, a_ongesturechange, a_ongestureend, a_ongesturestart, \
+                            a_onscrollsnapchange, a_onscrollsnapchanging, a_onsecuritypolicyviolation, a_onwebkitmouseforcechanged, \
+                            a_onwebkitmouseforcedown, a_onwebkitmouseforceup, a_onwebkitmouseforcewillbegin, a_onslotchange, a_part, \
+                            a_popover, a_slot, a_virtualkeyboardpolicy, a_writingsuggestions, COMMON53
 #define X5          LIVING_STANDARD
 #define LIVING_STANDARD_PLUS a_index, LIVING_STANDARD
 
@@ -206,8 +223,8 @@ struct element_init_t
 element_init_t ei [] =
 {   { elem_undefined, { a_unknown } },
     { elem_a, { a_attributionsrc, a_charset, a_command, a_download, a_effect, a_externalresourcesrequired, a_interestfor, a_md, a_methods,
-                a_name, a_ping, a_print, a_referrerpolicy, a_show, a_size, a_type, a_urn, a_xmllink, a_xmlns_xlink, SVG_GR, SVG_XLINK, SVG_COND,
-                SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
+                a_name, a_ping, a_print, a_referrerpolicy, a_show, a_size, a_type, a_urn, a_xmllink, a_xmlns_xlink, SMIL2LINK, SMIL2COMMON, SVG_GR,
+                SVG_XLINK, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_abbr, { a_full, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_abbrev, { LC3PLUS, a_unknown } },
     { elem_above, { a_sym, LANGCLASS3, a_unknown } },
@@ -219,19 +236,22 @@ element_init_t ei [] =
     { elem_added, { HTMLPLUS, a_unknown } },
     { elem_addeventlistener, { METADATA, XHTML2, a_unknown } },
     { elem_address, { a_align, a_clear, a_nowrap, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_altglyph, { a_externalresourcesrequired, a_glyphref, a_format, a_rotate, SVG_GR, SVG_XLINK, SVG_DXDY, SVG_COND, SVG_PRES, SVG_XY, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_altglyph, {  a_externalresourcesrequired, a_glyphref, a_format, a_rotate, SVG_GR, SVG_XLINK, SVG_DXDY, SVG_COND, SVG_PRES, SVG_XY, METADATA,
+                        LIVING_STANDARD, a_unknown } },
     { elem_altglyphdef, { METADATA, LIVING_STANDARD, a_unknown } },
     { elem_altglyphitem, { METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_anchor, { a_begin, a_coords, a_end, a_href, a_show, a_skip_content, a_title, SMILCOMMON, a_unknown } },
+    { elem_anchor, { a_begin, a_coords, a_end, a_href, a_show, a_skip_content, a_title, SMIL1COMMON, a_unknown } },
     { elem_and, { MATH3DEFCOM, a_unknown } },
-    { elem_animate, {   a_externalresourcesrequired, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_ANVAL, SVG_ANADD, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD,
-                        a_unknown } },
-    { elem_animatecolour, { a_externalresourcesrequired, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_ANVAL, SVG_ANADD, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_animate, {   a_externalresourcesrequired, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_ANVAL, SVG_ANADD, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, SMIL2ANIM,
+                        SMIL2MEDXTRA, SMIL2TIMING, LIVING_STANDARD, a_unknown } },
+    { elem_animatecolour, { a_externalresourcesrequired, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_ANVAL, SVG_ANADD, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, SMIL2ANIM,
+                            SMIL2MEDXTRA, SMIL2TIMING, SMIL2COMMON, LIVING_STANDARD, a_unknown } },
     { elem_animatemotion, { a_externalresourcesrequired, a_fill, a_keypoints, a_origin, a_path, a_rotate, SVG_ANTIME, SVG_ANIM, SVG_ANVAL, SVG_ANADD, SVG_XLINK,
-                            SVG_COND, METADATA, LIVING_STANDARD, a_unknown } },
+                            SVG_COND, METADATA, SMIL2ANIM, SMIL2MEDXTRA, SMIL2TIMING, SMIL2COMMON, LIVING_STANDARD, a_unknown } },
     { elem_animatetransform, {  a_externalresourcesrequired, a_type, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_ANVAL, SVG_ANADD, SVG_XLINK, SVG_COND,
                                 SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_animation, { a_initialvisibility, SMILMEDOBJ, SVG_BOX, SVG_COND, SVG_XLINK, SVG_ANTIME, SVG_PRES, SVG_SYNC, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_animation, { a_initialvisibility, SMIL1MEDOBJ, SMIL1TIMING, SMIL2MED, SMIL2MEDXTRA, SMIL2CNTRL, SMIL2SUBREG, SVG_BOX, SVG_COND, SVG_XLINK, SVG_ANTIME, SVG_PRES,
+                        SVG_SYNC, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_annotation, { a_cd, a_name, a_src, MATH4CDEFCOM, a_unknown } },
     { elem_annotation_xml, { a_cd, a_name, a_src, MATH4CDEFCOM, a_unknown } },
     { elem_applet, { a_align, a_alt, a_archive, a_code, a_codebase, a_hspace, a_name, a_object, a_vspace, WIDEHIGH, CLID, TIPSY, a_unknown } },
@@ -249,7 +269,8 @@ element_init_t ei [] =
     { elem_arcsec, { MATH3DEFCOM, a_unknown } },
     { elem_arcsech, { MATH3DEFCOM, a_unknown } },
     { elem_arctanh, { MATH3DEFCOM, a_unknown } },
-    { elem_area, { a_alt, a_download, a_nohref, a_interestfor, a_name, a_ping, a_referrerpolicy, a_type, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_area, {  a_alt, a_download, a_fragment, a_interestfor, a_name, a_nohref, a_ping, a_referrerpolicy, a_repeat, a_type, SMIL2LINK, SMIL2COMMON,
+                    SMIL2CTRLBS, SMIL2TIMING, SMIL2MED, SMIL2LNKUNQ, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_arg, { a_index, a_lang, MATH3DEFCOM, a_unknown } },
     { elem_array, { a_align, a_coldef, a_labels, a_ldelim, a_rdelim, a_unknown } },
     { elem_article, { a_active, a_pubdate, METADATA, LIVING_STANDARD, a_unknown } },
@@ -278,8 +299,9 @@ element_init_t ei [] =
     { elem_atop, { a_unknown } },
     { elem_au, { LANGCLASS3, a_unknown } },
     { elem_audio, { a_autobuffer, a_autoplay, a_controls, a_crossorigin, a_currenttime, a_duration, a_loop, a_loopcount, a_loopend, a_loopstart,
-                    a_mediagroup, a_muted, a_preload, a_start, a_type, a_x_webkit_airplay, SMILMEDOBJ, SVG_COND, SVG_XLINK, SVG_ANTIME, SVG_PRES, SVG_SYNC,
-                    METADATA, LIVING_STANDARD, a_unknown } },
+                    a_mediagroup, a_muted, a_preload, a_start, a_type, a_x_webkit_airplay, SMIL1MEDOBJ, SMIL1TIMING, SMIL2ANIM, SMIL2COMMON,
+                    SMIL2TIMING, SMIL2MED, SMIL2MEDXTRA, SMIL2CNTRL, SMIL2SUBREG, SVG_COND, SVG_XLINK, SVG_ANTIME, SVG_PRES, SVG_SYNC, METADATA,
+                    LIVING_STANDARD, a_unknown } },
     { elem_b, { LIVING_STANDARD_PLUS, a_unknown } },
     { elem_bb, { a_type, METADATA, COMMON5, a_unknown } },
     { elem_banner, { LANGCLASS3, a_unknown } },
@@ -298,10 +320,11 @@ element_init_t ei [] =
     { elem_body, {  a_alink, a_background, a_bgcolour, a_bottommargin, a_leftmargin, a_link, a_onafterprint, a_onbeforeprint, a_onbeforeunload, a_onfullscreenchange,
                     a_onfullscreenerror, a_onlanguagechange, a_onmessageerror, a_onoffline, a_ononline, a_onpagehide, a_onpagereveal, a_onpageshow, a_onpageswap,
                     a_onpopstate, a_onredo, a_onrejectionhandled, a_onundo, a_onunhandledrejection, a_rightmargin, a_text, a_topmargin, a_vlink,
-                    METADATA, LIVING_STANDARD, a_unknown } },
+                    METADATA, LIVING_STANDARD, SMIL2COMMON, a_unknown } },
     { elem_box, { a_size, LANGCLASS3, a_unknown } },
     { elem_bq, { a_nowrap, a_clear, LANGCLASS3, a_unknown } },
     { elem_br, { a_clear, LIVING_STANDARD_PLUS, a_unknown } },
+    { elem_brush, { a_colour, SMIL1MEDOBJ, SMIL1TIMING, SMIL2MEDXTRA, SMIL2CNTRL, SMIL1MEDTOO, SMIL2MED, SMIL2SUBREG, SMIL2COMMON, a_unknown } },
     { elem_bt, { a_class, a_unknown } },
     { elem_button, {    a_action, a_autocomplete, a_command, a_commandfor, a_disabled, a_enctype, a_form, a_formaction, a_formenctype, a_formmethod,
                         a_formnovalidate, a_formtarget, a_interestfor, a_menu, a_method, a_name, a_novalidate, a_popovertarget, a_popovertargetaction,
@@ -351,6 +374,8 @@ element_init_t ei [] =
     { elem_curl, { MATH3DEFCOM, a_unknown } },
     { elem_cursor, { a_externalresourcesrequired, SVG_XY, SVG_XLINK, SVG_COND, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_custom, { a_disabled, a_form, a_name, a_readonly, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_customattributes, { SMIL2COMMON, a_unknown } },
+    { elem_customtest, { a_defaultstate, a_override, a_uid, SMIL2COMMON, a_unknown } },
     { elem_data, { a_value, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_datagrid, { a_disabled, a_multiple, METADATA, COMMON5, a_unknown } },
     { elem_datalist, { METADATA, LIVING_STANDARD, a_unknown } },
@@ -393,6 +418,7 @@ element_init_t ei [] =
     { elem_eulergamma, { MATH3DEFCOM, a_unknown } },
     { elem_event_source, { a_onevent, METADATA, COMMON5, a_unknown } },
     { elem_eventsource, { METADATA, COMMON5, a_unknown } },
+    { elem_excl, { a_repeat, a_title, SMIL1PTMO, SMIL2CNTRL, SMIL2MEDXTRA, SMIL2TIMING, SMIL2COMMON, a_unknown } },
     { elem_exists, { MATH3DEFCOM, a_unknown } },
     { elem_exp, { MATH3DEFCOM, a_unknown } },
     { elem_exponentiale, { MATH3DEFCOM, a_unknown } },
@@ -522,7 +548,7 @@ element_init_t ei [] =
     { elem_h6, { DINGBAT, LIVING_STANDARD_PLUS, a_unknown } },
     { elem_handler, { a_evevent, a_externalresourcesrequired, a_type, SVG_COND, SVG_XLINK, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_hat, { LANGCLASS3, a_unknown } },
-    { elem_head, { a_profile, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_head, { a_profile, METADATA, LIVING_STANDARD, SMIL2COMMON, a_unknown } },
     { elem_header, { METADATA, LIVING_STANDARD, a_unknown } },
     { elem_hgroup, { METADATA, LIVING_STANDARD, a_unknown } },
     { elem_hint, { METADATA, LIVING_STANDARD, a_unknown } },
@@ -549,15 +575,15 @@ element_init_t ei [] =
     { elem_imaginary, { MATH3DEFCOM, a_unknown } },
     { elem_imaginaryi, { MATH3DEFCOM, a_unknown } },
     { elem_img, {   a_align, a_alt, a_border, a_controls, a_crossorigin, a_decoding, a_fetchpriority, a_hspace, a_importance, a_intrinsicsize,
-                    a_loading, a_longdesc, a_md, a_referrerpolicy, a_seethru, a_sizes, a_srcset, a_units, a_vspace, SMILMEDOBJ, WIDEHIGH, METADATA,
-                    LIVING_STANDARD, a_unknown } },
+                    a_loading, a_longdesc, a_md, a_referrerpolicy, a_seethru, a_sizes, a_srcset, a_units, a_vspace, SMIL1MEDOBJ, SMIL1TIMING, SMIL2TIMING, SMIL2MEDXTRA,
+                    SMIL2CNTRL, SMIL2SUBREG, WIDEHIGH, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_implies, { MATH3DEFCOM, a_unknown } },
     { elem_in, { MATH3DEFCOM, a_unknown } },
     { elem_infinity, { MATH3DEFCOM, a_unknown } },
     { elem_input, { a_accept, a_action, a_align, a_alt, a_autocomplete, a_capture, a_checked, a_colourspace, a_command, a_dirname, a_disabled, a_enctype, a_error, a_form,
-                    a_formaction, a_formenctype, a_formmethod, a_formnovalidate, a_formtarget, a_incremental, a_list, a_max, a_maxlength, a_md, a_method, a_min, a_minlength,
-                    a_mozactionhint, a_multiple, a_name, a_novalidate, a_orient, a_pattern, a_placeholder, a_popovertarget, a_popovertargetaction, a_readonly, a_required,
-                    a_results, a_size, a_step, a_type, a_value, a_webkitdirectory, WIDEHIGH, RESERVED4, METADATA, LIVING_STANDARD, a_unknown } },
+                    a_formaction, a_formenctype, a_formmethod, a_formnovalidate, a_formtarget, a_hspace, a_incremental, a_list, a_max, a_maxlength, a_md, a_method, a_min,
+                    a_minlength, a_mozactionhint, a_multiple, a_name, a_novalidate, a_orient, a_pattern, a_placeholder, a_popovertarget, a_popovertargetaction, a_readonly,
+                    a_required, a_results, a_size, a_step, a_switch, a_type, a_value, a_vspace, a_webkitdirectory, WIDEHIGH, RESERVED4, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_ins, { a_datetime, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_int, { MATH3DEFCOM, a_unknown } },
     { elem_interval, { a_closure, MATH3COMMON, a_unknown } },
@@ -573,7 +599,7 @@ element_init_t ei [] =
     { elem_lambda, { MATH3COMMON, a_unknown } },
     { elem_lang, { LANGCLASS3, a_unknown } },
     { elem_laplacian, { MATH3DEFCOM, a_unknown } },
-    { elem_layout, { a_type, SMILCOMMON, a_unknown } },
+    { elem_layout, { a_type, SMIL2CNTRL, SMIL2COMMON, a_unknown } },
     { elem_layer, { a_above, a_background, a_below, a_bgcolour, a_class, a_clip, a_height, a_id, a_left, a_name, a_pagex, a_pagey, a_src, a_style,
                     a_top, a_visibility, a_zindex, a_unknown } },
     { elem_lcm, { MATH3DEFCOM, a_unknown } },
@@ -757,8 +783,7 @@ element_init_t ei [] =
     { elem_p, { a_align, a_clear, a_dingbat, a_md, a_nowrap, a_seqnum, a_skip, LIVING_STANDARD_PLUS, a_unknown } },
     { elem_page, { a_orientation, a_preserveaspectratio, a_transin, a_transout, a_viewbox, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_pageset, { SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_par, {   a_abstract, a_author, a_begin, a_copyright, a_dur, a_end, a_endsync, a_region, a_repeat, a_system_bitrate, a_system_captions, a_system_language,
-                    a_system_overdub_or_caption, a_system_required, a_system_screen_depth, a_system_screen_size, a_title, SMILCOMMON, a_unknown } },
+    { elem_par, { a_repeat, a_title, SMIL1PTMO, SMIL2CNTRL, SMIL2MEDXTRA, SMIL2TIMING, SMIL2COMMON, a_unknown } },
     { elem_param, { a_name, a_type, a_value, a_valuetype, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_partialdiff, { MATH3DEFCOM, a_unknown } },
     { elem_path, {  a_d, a_externalresourcesrequired, a_flatness, a_nominal_length, a_pathlength, a_will_change,
@@ -778,9 +803,11 @@ element_init_t ei [] =
                         SVG_GR, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_power, { MATH3DEFCOM, a_unknown } },
     { elem_pre, { a_clear, a_cols, a_width, a_wrap, LIVING_STANDARD_PLUS, a_unknown } },
-    { elem_prefetch, { a_bandwidth, a_mediacharacterencoding, a_mediacontentencodings, a_mediasize, a_mediatime, SVG_XLINK, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_prefetch, {  a_bandwidth, a_mediacharacterencoding, a_mediacontentencodings, a_mediasize, a_mediatime, SVG_XLINK, SMIL2MED, SMIL2MEDXTRA, SMIL2TIMING,
+                        SMIL2COMMON, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_preventdefault, { METADATA, XHTML2, a_unknown } },
     { elem_primes, { MATH3DEFCOM, a_unknown } },
+    { elem_priorityclass, { a_higher, a_lower, a_pausedisplay, a_peers, a_repeat, a_title, SMIL1PTMO, SMIL2TIMING, SMIL2CNTRL, SMIL2COMMON, a_unknown } },
     { elem_printed, { a_unknown } },
     { elem_product, { MATH3DEFCOM, a_unknown } },
     { elem_progress, { a_form, a_max, a_value, METADATA, LIVING_STANDARD, a_unknown } },
@@ -821,9 +848,11 @@ element_init_t ei [] =
     { elem_real, { MATH3DEFCOM, a_unknown } },
     { elem_reals, { MATH3DEFCOM, a_unknown } },
     { elem_rect, { a_externalresourcesrequired, a_rx, a_ry, a_will_change, SVG_GR, SVG_COND, SVG_PRES, SVG_BOX, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_ref, { SMILMEDOBJ, SMILMEDTOO, SMILCOMMON, a_unknown } },
+    { elem_ref, { SMIL1MEDOBJ, SMIL1TIMING, SMIL2MEDXTRA, SMIL2CNTRL, SMIL1MEDTOO, SMIL2MED, SMIL2SUBREG, SMIL2TIMING, SMIL2COMMON, a_unknown } },
     { elem_refcontent, { a_select, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_region, { a_background_colour, a_fit, a_height, a_left, a_skip_content, a_title, a_top, a_width, a_z_index, SMILCOMMON, a_unknown } },
+    { elem_region, {    a_background_colour, a_backgroundcolour, a_bottom, a_fit, a_height, a_left, a_regionname, a_right, a_showbackground, a_skip_content,
+                        a_soundlevel, a_title, a_top, a_width, a_z_index, SMIL2COMMON, a_unknown } },
+    { elem_regpoint, { a_bottom, a_height, a_left, a_regalign, a_regpoint, a_right, a_top, SMIL2COMMON, a_unknown } },
     { elem_reln, { MATH2COMMON, a_unknown } },
     { elem_rem, { MATH3DEFCOM, a_unknown } },
     { elem_removed, { HTMLPLUS, a_unknown } },
@@ -831,7 +860,7 @@ element_init_t ei [] =
     { elem_render, { a_style, a_tag, a_unknown } },
     { elem_right, { a_unknown } },
     { elem_root, { a_lang, MATH3DEFCOM, a_unknown } },
-    { elem_root_layout, { SMILCOMMON, a_unknown } },
+    { elem_root_layout, { a_background_colour, a_backgroundcolour, a_height, a_skip_content, a_title, a_width, SMIL2COMMON, a_unknown } },
     { elem_row, { a_unknown } },
     { elem_rp, { METADATA, LIVING_STANDARD, a_unknown } },
     { elem_rsl, { a_xmlns, RDFa_META, a_unknown } },
@@ -901,9 +930,9 @@ element_init_t ei [] =
     { elem_semantics, { a_cd, a_name, a_src, MATH4CDEFCOM, a_unknown } },
     { elem_sep, { a_xmlns, a_unknown } },
     { elem_separator, { METADATA, XHTML2, a_unknown } },
-    { elem_seq, {   a_abstract, a_author, a_begin, a_copyright, a_dur, a_end, a_region, a_repeat, a_system_bitrate, a_system_captions, a_system_language,
-                    a_system_overdub_or_caption, a_system_required, a_system_screen_depth, a_system_screen_size, a_title, SMILCOMMON, a_unknown } },
-    { elem_set, { a_externalresourcesrequired, a_to, a_type, MATH2UNIQUE, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_seq, { a_repeat, a_title, SMIL1PTMO, SMIL2TIMING, SMIL2CNTRL, SMIL2MEDXTRA, SMIL2COMMON, a_unknown } },
+    { elem_set, {   a_externalresourcesrequired, MATH2UNIQUE, SVG_ANAT, SVG_ANTIME, SVG_ANIM, SVG_XLINK, SVG_COND, SVG_PRES, SMIL2ANIM, SMIL2COMMON,
+                    SMIL2MED, SMIL2MEDXTRA, SMIL2CNTRL, SMIL2TIMING, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_setdiff, { MATH3DEFCOM, a_unknown } },
     { elem_shadow, { METADATA, LIVING_STANDARD, a_unknown } },
     { elem_share, { a_src, MATH3COMMON, a_unknown } },
@@ -912,7 +941,7 @@ element_init_t ei [] =
     { elem_sinh, { MATH3DEFCOM, a_unknown } },
     { elem_slot, { a_name, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_small, { METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_smil, { SMILCOMMON, a_unknown } },
+    { elem_smil, { a_xmlns, SMIL2CNTRL, SMIL2COMMON, a_unknown } },
     { elem_solidcolour, { SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_source, { a_height, a_sizes, a_srcset, a_type, a_width, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_spacer, { a_align, a_size, a_type, WIDEHIGH, a_unknown } },
@@ -933,7 +962,7 @@ element_init_t ei [] =
     { elem_svg, {   a_allow_zoom_and_pan, a_baseprofile, a_contentscripttype, a_contentstyletype, a_externalresourcesrequired, a_onafterprint, a_onbeforeprint, a_onzoom,
                     a_playbackorder, a_preserveaspectratio, a_snapshottime, a_streamedcontents, a_syncbehaviourdefault, a_synctolerancedefault, a_timelinebegin,
                     a_version, a_viewbox, a_zoomandpan, SVG_BOX, SVG_COND, SVG_GR, SVG_PRES, LIVING_STANDARD_PLUS, a_unknown } },
-    { elem_switch, { a_externalresourcesrequired, a_onzoom, SVG_GR, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_switch, { a_externalresourcesrequired, a_onzoom, SMIL2CTRLBS, SVG_GR, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_symbol, { a_externalresourcesrequired, a_onzoom, a_preserveaspectratio, a_refx, a_refy, a_shadowinherit, a_viewbox, SVG_BOX, SVG_COND, SVG_GR, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_t, { a_datetime, METADATA, COMMON5, a_unknown } },
     { elem_tab, { a_align, a_at, a_dp, a_indent, a_to, LANGCLASS3, a_unknown } },
@@ -949,12 +978,13 @@ element_init_t ei [] =
                         METADATA, LIVING_STANDARD, a_unknown } },
     { elem_text, {  a_editable, a_externalresourcesrequired, a_hyphens, a_inline_size, a_lengthadjust, a_line_break, a_line_height, a_overflow_wrap, a_rotate,
                     a_shape_image_threshold, a_shape_inside, a_shape_margin, a_shape_padding, a_shape_subtract, a_text_justify, a_textlength, a_word_break, a_word_wrap, a_will_change,
-                    SMILMEDOBJ, SVG_GR, SVG_DXDY, SVG_COND, SVG_PRES, SVG_XY, METADATA, LIVING_STANDARD, a_unknown } },
+                    SMIL1MEDOBJ, SMIL1TIMING, SMIL2MED, SMIL2MEDXTRA, SMIL2CNTRL, SMIL2SUBREG, SVG_GR, SVG_DXDY, SVG_COND, SVG_PRES, SVG_XY, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_tendsto, { a_type, MATH3DEFCOM, a_unknown } },
     { elem_textarea, {  a_align, a_autocomplete, a_cols, a_dirname, a_disabled, a_editable, a_error, a_form, a_maxlength, a_minlength, a_name, a_placeholder, a_readonly, a_required,
                         a_rotate, a_rows, a_wrap, SVG_BOX, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_textstream, { SMILMEDOBJ, SMILMEDTOO, SMILCOMMON, a_unknown } },
-    { elem_textpath, { a_externalresourcesrequired, a_lengthadjust, a_method, a_path, a_side, a_spacing, a_startoffset, a_textlength, SVG_GR, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_textstream, { a_repeat, SMIL1MEDOBJ, SMIL1TIMING, SMIL2MEDXTRA, SMIL2CNTRL, SMIL1MEDTOO, SMIL2MED, SMIL2SUBREG, SMIL2COMMON, a_unknown } },
+    { elem_textpath, {  a_externalresourcesrequired, a_lengthadjust, a_method, a_path, a_side, a_spacing, a_startoffset, a_textlength, SVG_GR, SVG_XLINK, SVG_COND, SVG_PRES,
+                        METADATA, LIVING_STANDARD, a_unknown } },
     { elem_tfoot, { a_bgcolour, a_rowgroup, ALIGNCHAR, RESERVED4, LIVING_STANDARD_PLUS, a_unknown } },
     { elem_th, { a_abbr, a_axis, a_bgcolour, a_colspan, a_dp, a_headers, a_nowrap, a_rowspan, a_scope, a_sorted, WIDEHIGH, ALIGNCHAR, LIVING_STANDARD_PLUS, a_unknown } },
     { elem_thead, { a_bgcolour, a_rowgroup, ALIGNCHAR, METADATA, LIVING_STANDARD, a_unknown } },
@@ -963,13 +993,17 @@ element_init_t ei [] =
     { elem_time, { a_datetime, a_pubdate, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_times, { MATH3DEFCOM, a_unknown } },
     { elem_title, { a_systemlanguage, SVG_PRES, LIVING_STANDARD_PLUS, a_unknown } },
+    { elem_toplayout, { a_backgroundcolour, a_close, a_height, a_open, a_width, SMIL2COMMON, a_unknown } },
     { elem_tr, { a_bgcolour, a_dp, a_nowrap, a_row, ALIGNCHAR, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_track, { a_default, a_kind, a_label, a_srclang, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_trackback_about, { a_rdf_resource, a_unknown } },
     { elem_trackback_ping, { a_rdf_resource, a_unknown } },
     { elem_traitdef, { a_namespace, SVG_BOX, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_transition, { a_direction, a_dur, a_fadecolour, a_endprogress, a_startprogress, a_subtype, a_type, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_transformer, { a_type, SVG_XLINK, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_transition, {    a_bordercolour, a_borderwidth, a_direction, a_dur, a_fadecolour, a_endprogress, a_horzrepeat, a_startprogress, a_subtype, a_type,
+                            a_vertrepeat, METADATA, SMIL2COMMON, a_unknown } },
+    { elem_transitionfilter, {  a_begin, a_bordercolour, a_borderwidth, a_calcmode, a_dur, a_end, a_fadecolour, a_fill, a_from, a_href, a_horzrepeat, a_mode,
+                                a_repeatcount, a_repeatdur, a_subtype, a_to, a_type, a_values, a_vertrepeat, SMIL2ANIM, SMIL2COMMON, a_unknown } },
     { elem_transpose, { MATH3DEFCOM, a_unknown } },
     { elem_tref, { a_externalresourcesrequired, a_rotate, a_textlength, SVG_GR, SVG_XLINK, SVG_COND, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_true, { MATH3DEFCOM, a_unknown } },
@@ -1000,13 +1034,14 @@ element_init_t ei [] =
     { elem_vereverse, { a_in, a_result, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_vesetback, { a_in, a_result, a_setback_offset, a_transform, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_vestroke, { a_fill, a_in, a_transform, METADATA, LIVING_STANDARD, a_unknown } },
-    { elem_vestrokepath, { a_in, a_result, a_stroke_dasharray, a_stroke_dashoffset, a_stroke_linecap, a_stroke_linejoin, a_stroke_miterlimit, a_stroke_width, a_transform, METADATA, LIVING_STANDARD, a_unknown } },
+    { elem_vestrokepath, { a_in, a_result, a_stroke_dasharray, a_stroke_dashoffset, a_stroke_linecap, a_stroke_linejoin, a_stroke_miterlimit, a_stroke_width,
+                           a_transform, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_veunion, { a_in, a_in2, a_result, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_video, { a_audio, a_autobuffer, a_autopictureinpicture, a_autoplay, a_buffered, a_controls, a_controlslist, a_crossorigin,
                     a_currenttime, a_disablepictureinpicture, a_disableremoteplayback, a_duration, a_initialvisibility, a_intrinsicsize, a_loop,
                     a_loopcount, a_loopend, a_loopstart, a_mediagroup, a_muted, a_overlay, a_playcount, a_playsinline, a_poster, a_preload,
-                    a_preserveaspectratio, a_start, a_transformbehaviour, a_transin, a_transout, a_type, a_x_webkit_airplay, SMILMEDOBJ,
-                    SVG_BOX, SVG_COND, SVG_XLINK, SVG_ANTIME, SVG_PRES, SVG_SYNC, METADATA, LIVING_STANDARD, a_unknown } },
+                    a_preserveaspectratio, a_start, a_transformbehaviour, a_transin, a_transout, a_type, a_x_webkit_airplay, SMIL1MEDOBJ, SMIL1TIMING, SMIL2MED,
+                    SMIL2MEDXTRA, SMIL2CNTRL, SMIL2SUBREG, SMIL2TIMING, SVG_BOX, SVG_COND, SVG_XLINK, SVG_ANTIME, SVG_PRES, SVG_SYNC, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_view, { a_externalresourcesrequired, a_preserveaspectratio, a_viewbox, a_viewtarget, a_zoomandpan, SVG_PRES, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_vkern, { a_g1, a_g2, a_k, a_u1, a_u2, METADATA, LIVING_STANDARD, a_unknown } },
     { elem_wbr, { METADATA, LIVING_STANDARD, a_unknown } },
@@ -1062,7 +1097,7 @@ bool has_attribute (const e_element e, const e_attribute a)
 void add_element_attributes (nitpick& nits, const vstr_t& v)
 {   nitpick nuts;
     for (auto e : v)
-    {   vstr_t args (split_by_charset (e, PLAINSEP));
+    {   vstr_t args (split_by_plain (e));
         if (args.size () < 2) continue;
         const elem el (context.html_ver (), args.at (0));
         if (el.invalid ())

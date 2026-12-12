@@ -84,6 +84,15 @@ the contradiction to "--general.noh" would be "--general.no-noh". When
 both are specified, perhaps in a configuration file and on the command
 line, the "no-" switch always applies.
 
+Atom
+Atom switches control validation of atom files.
+
+--atom.extension x      Files with extension x are atom files.
+                        The default is 'atom'. May be repeated.
+
+--atom.verify           Verify atom files.
+
+
 Corpus
 Corpus switches control XML data for output to a local search engine.
 
@@ -105,6 +114,7 @@ Corpus switches control XML data for output to a local search engine.
                         content. This is incompatible with
                         --shadow.update.
 
+
 CSS
 The CSS switches precisely control CSS interpretation. If you are
 checking a site with a CSS version contemporary to the given HTML
@@ -116,15 +126,24 @@ defined at w3.org.
 --css.adjust X          Use CSS Colour Adjustment level X, where X is 0
                         or 3.
 
+--css.adv-lay X         Use CSS Advanced Layout level X, where X is 0
+                        or 3.
+
 --css.anchor X          Use CSS Scrollbar Anchoring level X, where X is
                         0 or 3.
+
+--css.anchor-pos X      Use CSS Anchor Positioning level X, where X is
+                        0, 3 or 4.
 
 --css.animation X       Use CSS Animation level X, where X is 0, 3 or
                         4.
 
 --css.background X      Use CSS Backgrounds and Borders level X, where
                         X is 0, 3, or 4.
-                        
+    
+--css.border X          Use CSS Borders and Boxes level X, where X is 0
+						or 4.
+                    
 --css.box-align X       Use CSS Box Alignment level X, where X is 0 or
                         3.
 
@@ -137,11 +156,11 @@ defined at w3.org.
 --css.cascade X         Use CSS Cascading and Inheritance level X,
                         where X is 0, 3, 4, 5 or 6.
 
---css.colour X          Use CSS Colour level X, where X is 0, 3, 4 or
-                        5.
+--css.colour X          Use CSS Colour level X, where X is 0, 3, 4, 5
+                        or 6.
 
 --css.compositing X     Use CSS Compositing and Blending level X, where
-                        X is 0 or 3.
+                        X is 0, 3 or 4.
 
 --css.cond-rule X       Use CSS Conditional Rules level X, where X is
                         0, 3, 4, or 5.
@@ -161,18 +180,30 @@ defined at w3.org.
 --css.device  X         Use CSS Device Adaption level X, where X is 0
                         or 3.
 
---css.display X         Use CSS Display level X, where X is 0 or 3.
+--css.display X         Use CSS Display level X, where X is 0, 3 or 4.
 
---css.ease X            Use CSS Easing Functions level X, where X is 0
-                        or 3.
+--css.ease X            Use CSS Easing Functions level X, where X is 0,
+                        3 or 4.
+
+--css.egg X				Use CSS Expressive Generalizations and Gadgetry
+						level X, where X is 0 or 3.
+
+--css.environment X     Use CSS Environment level X, where X is 0 or 3.
 
 --css.exclude X         Use CSS Exclusions level X, where X is 0 or 3.
 
 --css.extension ext     Presume files with extension '.ext' are CSS
                         files.
 
+--css.extensions X      Use CSS Extensions level X, where X is 0 or 3.
+
+--css.external          Nitpick css files imported from external sites.
+
 --css.fbl X             Use CSS Flexible Box Layout level X, where X is
                         0 or 3.
+
+--css.fill X            Use CSS Fill & Stroke Effect level X, where X
+						is 0 or 3.
 
 --css.filter X          Use CSS Filter Effects level X, where X is 0, 3
                         or 4.
@@ -184,19 +215,31 @@ defined at w3.org.
 --css.frag X            Use CSS Fragmentation level X, where X is 0, 3.
                         or 4
 
---css.grid X            Use CSS Grid level X, where X is 0, 3 or 4: see
-                        --css.version for gen.
+--css.gap X             Use CSS Gap level X, where X is 0 or 3.
 
---css.highlight X       Use CSS Custom Highlights level X, where X is 0
-                        or 3.
+--css.grid X            Use CSS Grid level X, where X is 0, 3, 4 or 5:
+						see --css.version for gen.
+
+--css.hdr X             Use CSS HDR level X, where X is 0 or 3.
+
+--css.highlight X       Use CSS Custom Highlights level X, where X is
+						0, 3 or 4.
+
+--css.hyperlink X       Use CSS Hyperlink level X, where X is 0 or 3.
 
 --css.image X           Use CSS Images level X, where X is 0, 3, 4, or
 						5.
+
+--css.image-animation X Use CSS Image Animation level X, where X is 0
+						or 3.
 
 --css.inline X          Use CSS Inline Layout level X, where X is 0 or
                         3.
 
 --css.line-grid X       Use CSS Line Grid level X, where X is 0 or 3.
+
+--css.link-param X      Use CSS Linked Parameters level X, where X is 0
+						or 3.
 
 --css.list X            Use CSS Lists and Counters level X, where X is
                         0 or 3.
@@ -211,22 +254,38 @@ defined at w3.org.
 --css.media X           Use CSS Media Queries level X, where X is 0, 3,
                         4 or 5.
 
+--css.mixin X           Use CSS Functions and Mixin level X, where X is
+						0 or 3.
+
 --css.mobile            Test against the CSS Mobile Profile.
+
+--css.motion X          Use CSS Motion Parh level X, where X is 0 or 3.
 
 --css.multi-column X    Use CSS Multi-Column level X, where X is 0 or
                         3.
 
---css.namespace X       Use CSS Namespaces level X, where X is 0 or 3.
-
 --css.nes X             Use CSS Non-Element Selectors level X, where X
                         is 0 or 3.
 
---css.overflow X        Use CSS Overflow level X, where X is 0, 3 or 4.
+--css.nesting X         Use CSS Nesting level X, where X is 0 or 3.
+
+--css.overflow X        Use CSS Overflow level X, where X is 0, 3, 4 or
+						5.
 
 --css.overscroll X      Use CSS Overscroll Behaviour level X, where X
                         is 0 or 3.
 
---css.page X            Use CSS Paged Media level X, where X is 0 or 3.
+--css.page X            Use CSS Paged Media level X, where X is 0, 3 or
+						4.
+
+--css.pagetemp X        Use CSS Pagination Template level X, where X is
+						0 or 3.
+
+--css.pda X             Use CSS Pointer-Driven Animations level X,
+						where X is 0 or 3.
+
+--css.painting-api X    Use CSS Painting API level X, where X is 0 or
+						3.
 
 --css.position X        Use CSS Positions level X, where X is 0 or 3.
 
@@ -234,6 +293,9 @@ defined at w3.org.
                         0 or 3.
 
 --css.print             Test against the CSS Print Profile.
+
+--css.pseudo   X        Use CSS Pseudo-Elements level X, where X is 0,
+						3 or 4.
 
 --css.region X          Use CSS Regions level X, where X is 0 or 3.
 
@@ -257,15 +319,20 @@ defined at w3.org.
 --css.sda X             Use CSS Scroll-Driven Animations Style level X,
                         where X is 0 or 3.
 
---css.selector X        Use CSS Selectors level X, where X is 0, 3 or
-                        4.
+--css.selector X        Use CSS Selectors level X, where X is 0, 3, 4
+                        or 5.
 
---css.shadow X          Use CSS Shadow Parts level X, where X is 0 or
-                        3.
+--css.shader X          Use CSS Shader level X, where X is 0 or 3.
+
+--css.shadow X          Use CSS Shadow Parts level X, where X is 0, 3
+						or 3.
 
 --css.shape X           Use CSS Shapes level X, where X is 0, 3 or 4.
 
 --css.snap X            Use CSS Scroll Snap level X, where X is 0 or 3.
+
+--css.snap-points X     Use CSS Scroll Snap Points level X, where X is
+						0 or 3.
 
 --css.spatial X         Use CSS Spatial Navigation level X, where X is
                         0 or 3.
@@ -284,12 +351,12 @@ defined at w3.org.
 --css.text-dec X        Use CSS Text Decoration level X, where X is 0,
                         3 or 4.
 
---css.tv                Test against the CSS TV Profile.
-
 --css.transform X       Use CSS Transforms level X, where X is 0, 3 or
                         4: see --css.version for gen.
 
 --css.transition X      Use CSS Transitions level X, where X is 0 or 3.
+
+--css.tv                Test against the CSS TV Profile.
 
 --css.ui X              Use CSS Basic User Interface level X, where X
                         is 0, 3 or 4.
@@ -343,6 +410,9 @@ defined at w3.org.
                             2026+
                             2026++
                             2026+++
+                            html5/24
+                            html5/25
+                            html5/26
                             html5
                         The years are CSS snapshots, whether the year
                         itself for stable modules, plus + for wobbly
@@ -365,18 +435,22 @@ defined at w3.org.
 --css.view  X           Use CSS View Transitions level X, where X is 0
                         or 3.
 
+--css.view  X           Use CSS Viewport level X, where X is 0 or 3.
+
 --css.wc X              Use CSS Will Change level X, where X is 0 or 3.
 
 --css.writing X         Use CSS Writing Mode level X, where X is 0, 3
                         or 4.
 
+
 General switches
 This are switches that don't really belong in any other section.
 
---general.class         Nitpick class values.
+--general.ads           Verify .well-known/ads.txt.
 
---general.classic       Report all classes used, not just those in
-                        CSS files.
+--general.ca xxx		xxx is a .pem or .crt file or directory with
+                        root certificates for TLS verification. May be
+						repeated. Currently ignored under Windows.
 
 --general.cgi           Check environment variables for snippets of
 -W                      HTML. SSC expects environment variables as
@@ -385,13 +459,23 @@ This are switches that don't really belong in any other section.
                         anywhere near untrusted data. Ignores many
                         options such as shadowing.
 
+--general.class         Nitpick class values.
+
+--general.classic       Report all classes used, not just those in
+                        CSS files.
+
+--general.comms         Permit off-machine networking when nitpicking.
+						This is disabled if a network error occurs
+						while nitpicking.
+
 --general.datapath dir  Look for any configuration, caches, and other
 -C dir                  useful files, in this directory.
 
 --general.defthrd N     If --general.thread is not given, then set the
 -Y N                    number of threads to N. The default is 1. If 0
                         is specified, then select a number of threads
-                        not entirely inappropriate for the hardware.
+                        that is not entirely inappropriate for the
+						hardware.
 
 --general.ede           Exclude certain platform specific files, such
                         as .DS_Store under MacOS.
@@ -403,10 +487,18 @@ This are switches that don't really belong in any other section.
 --general.file XXX      File for persistent data. See also
                         --general.datapath. Default extension: .ndx.
 
+--general.info          Report launch context when starting.
+
 --general.line-length x The maximum length of a line in output is x.
 						Default: 132, mimumum: 72.
 
---general.maxfilesize n Do not process HTML source files that exceed n
+--general.macrostart x  Start of output template macro (by default, the
+						'{{' in '{{macro}}').  
+
+--general.macroend x    End of output template macro (by default, the
+						'}}' in '{{macro}}').  
+
+--general.maxfilesize n Do not process source files that exceed n
                         bytes in size (default: 4M). Specify 0 for
                         unlimited, although be warned that ssc is
                         stunningly stupid in such circumstances and may
@@ -416,21 +508,23 @@ This are switches that don't really belong in any other section.
 --general.output file   Output to the specified file. If this switch is
 -o file                 not used, standard output is used.
 
---general.progress      Dump progress information to standard output.
--D                      This can interfere with formatted output.
+--general.progress      Report progress steps. This may interleave with
+-D                      formatted output.
 
 --general.rdfa          Check RDFa attributes (version 1.1.3). This is
                         intended for ontology testing only, so is
                         incomplete.
 
---general.rpt           Report CSS files that are opened.
+--general.robots		Verify /robots.txt.
 
---general.spec          Reset the values of most switches to false.
--j
+--general.security      Verify .well-known/security.txt.
 
 --general.silence xxx   Process all files and paths which match the
                         regular expression xxx, but don't report any
                         nits encountered.
+
+--general.spec          Reset the values of most switches to false.
+-j
 
 --general.test          Output data in automated test format. Used by
 -T                      ssc-test. Not generally useful. Documented so
@@ -445,9 +539,7 @@ This are switches that don't really belong in any other section.
                         only supports URI templates levels 1 to 3. For
                         gen, browse RFC 6570.
 
---general.username XXX  The name of the account being used to run SSC.
-                        If this is not specified, SSC gets the name
-                        the operating system.
+--general.update		Check for updates to SSC. Experimental.
 
 --general.vcs           Excludes, as per --general.exclude, files and
                         directories called:
@@ -466,6 +558,7 @@ This are switches that don't really belong in any other section.
                             SCCS
                             .svn
 
+
 HTML
 The only HTML switch you are likely to need is --html.version, and then
 only if you want to check a site that is not contemporary to the build
@@ -474,20 +567,27 @@ of older sites.
 
 --html.aria             Report ARIA issues.
 
---html.custom EL        Define a custom element <EL> for verifying the
-                        IS attribute. May be repeated.
+--html.chrome           Ignore certain naughtitudes accepted by versions
+						of Chrome and its derivatives.
 
---html.efficient        Warn about perfectly legal HTML that can slow
-                        a browser down.
+--html.custom EL        Pretend the custom element <EL> is valid when
+						verifying the IS attribute. May be repeated.
+
+--html.efficient        Warn of perfectly valid but inefficient HTML,
+						the kind of thing that browser authors say
+						cause poor performance
 
 --html.force            If <!DOCTYPE...> is missing, force presumption
                         of --html.version value, not HTML 1/tags
 
---html.ie               Don't mention certain Internet Explorer
-                        'features'.
+--html.ie               Ignore certain naughtitudes accepted by
+						versions of Internet Explorer.
 
 --html.ignore EL        Ignore attributes and content of the element
                         <EL>. May be repeated.
+
+--html.konqueror        Ignore certain naughtitudes accepted by versions
+						of Konqueror and its derivatives.
 
 --html.lang LA          If an X/HTML file does not have a language /
                         dialect specified (e.g. "en" for generic
@@ -495,6 +595,15 @@ of older sites.
                         for Luxembourgish, "ma" for Marain, etc.),
                         default to 'LA'. If not given, the default is
                         your system default, or, if none, then "en-US".
+
+--html.mozilla          Ignore certain naughtitudes accepted by versions
+						of Firefox and its derivatives.
+
+--html.netscape         Ignore certain naughtitudes accepted by versions
+						of Netscape and its derivatives.
+
+--html.opera            Ignore certain naughtitudes accepted by versions
+						of Opera and its derivatives.
 
 --html.rel              Only mention <LINK> REL values, found neither
                         in the living standard nor at microformats.org,
@@ -522,8 +631,6 @@ of older sites.
                         switch tells it to presume the file conforms
                         to an earlier HTML Tags specification (the one
                         at CERN). This is overridden by --html.version.
-
---html.timefmt X        Set the SSI timefmt to X.
  
 --html.title n          If <TITLE> text is longer than n characters,
 -z n                    say so. This applies to text enclosed by a
@@ -560,7 +667,7 @@ of older sites.
                             ...         (halfly)
                             2021/1/1    WhatWG HTML 5 (Jan 2021)
                             ...         (quarterly)
-                            2025/4/1    WhatWG HTML 5 (Apr 2025)
+                            2026/10/1   WhatWG HTML 5 (Oct 2026)
 
                             XHTML 1.0   XHTML 1.0
                             XHTML 1.1   XHTML 1.1 core
@@ -592,6 +699,7 @@ of older sites.
 --html.wx               The site is intended for use with wxWidgets'
                         HTML engine.
 
+
 Json-LD switches
 Please note this is an incomplete validation. It was written to
 enable testing of certain ontologies.
@@ -615,6 +723,7 @@ enable testing of certain ontologies.
 --jsonld.version v      Adhere to this version of JSON-LD (v can be
                         '1.0' or '1.1'), default '1.0'.
 
+
 Link switches
 If you want to check links on the site, you'll find these switches
 useful, particularly --link.external. --link.check is a must, it spots
@@ -637,9 +746,6 @@ broken links within the site.
                         check RFC 2606 links, such as example.com (see
                         --link.example).
 
---link.forward          Report HTTP forwarding errors encountered when
-                        checking external links (e.g. 301 and 308)
-
 --link.ignore DOMAIN    When checking external links, ignore this
                         domain. May be repeated.
 
@@ -651,7 +757,7 @@ broken links within the site.
                         to a page that does not exist, ssc will only
                         report the first instance of the broken link.
                         Note that, even if it reports every occurrence
-                        of the link, it will only check it the first
+                        of the link, ssc will only check it the first
                         time it's encountered (requires
                         --link.external).
 
@@ -679,6 +785,7 @@ broken links within the site.
                         then, when this switch is set, ssc will verify
                         that the id exists and that it is not hidden.
 
+
 MathML switches
 These switches are useful when you have some MathML which is not
 contemporary to the corresponding HTML.
@@ -691,7 +798,7 @@ contemporary to the corresponding HTML.
                                 3       MathML 3
                                 4.20    MathML 4 2020 draft
                                 4       MathML 4 2022 draft
-                                core    MathML 4 core (May 2022 draft)
+                                core    MathML 4 core
 
 
 Microformat switches
@@ -714,6 +821,7 @@ data found.
                                 1   microformats version 1 only
                                 2   microformats version 2 only
                                 3   both microformats versions 1 and 2
+
 
 Nits
 Nits are the output of ssc, the static site NITpicker. You will need
@@ -837,7 +945,7 @@ ontologies (see --ontology.list).
                                 cc 1.0
                                 cito 2.8
                                 content 1.0
-                                cr 0.2-1.1 (see below)
+                                cr 0.2-1.3 (see below)
                                 crs 1.0 (see below)
                                 csvw 1.0
                                 ctag 1.0
@@ -999,6 +1107,10 @@ ontologies (see --ontology.list).
                             1.0.16  1.16 (cr and rai)
                             1.0.17  1.17 (cr and rai)
                             1.1     1.100 (cr and rai)
+                            1.1.1   1.102 (cr)
+                            1.1.2   1.103 (cr) [draft]
+						The recent croissant specs have errors; I've
+						attempted to avoid them.
 
                         The data privacy family of ontologies follow
                         this versioning scheme:
@@ -1125,7 +1237,7 @@ ontologies (see --ontology.list).
                                 ...
 								29.4		29.4
 								...
-                                30.0        as version number
+                                30.1        as version number
 
                         vCard versions correspond to RDFa specs,
                         published in 2001, 2006, 2010 & 2014. They do
@@ -1141,11 +1253,17 @@ This manages output, including layout and signature.
 
 --output.account XXX    Report the account used to run SSC as XXX.
 
+--output.back XXX       If the nit template wants a back button for
+						reports, XXX is the url.
+
 --output.description XXX  Output XXX, which should be a contextual
                         description, to aid those reading the output.
 
 --output.format F       Specify the output format; F is a template
                         file (see OUTPUT TEMPLATE below).
+
+--output.home XXX       If the nit template wants a home button for
+						reports, XXX is the url.
 
 --output.override F     Use this output format, not the one specified
                         by --output.format. F is a template file (see
@@ -1154,67 +1272,59 @@ This manages output, including layout and signature.
 
 --output.password F     If the private key is password protected, then
                         file F contains the key's password. Requires
-                        --output.private.
+                        --output.private. Only applies with versions of
+						ssc that can sign output.
                         
 --output.private F      Sign SSC's output's using the signature in file
-                        F. Requires --output.public.
+                        F. Requires --output.public. Only applies with
+						versions of ssc that can sign output. Keys must
+						be RSA 256 keys in PEM format.
                         
 --output.public F       File F contains the public key corresponding to
                         that of --output.private. Either sign or verify
                         SSC's output, according to --output.sign or
-                        --output.verify.
+                        --output.verify. Only applies with versions of
+						ssc that can sign output. Keys must be RSA 256
+						keys in PEM format.
                         
 --output.relative-path  Report the relative web path of a file being
                         analysed.
 
 --output.sign           Sign output produced by SSC. Requires
                         --output.signature. Note that signing always
-                        causes verification.
+                        causes verification. Only applies with versions
+						of ssc that can sign output.
                         
 --output.signature F    Write the output signature to file F. Requires
-                        --output.private.
+                        --output.private. Only applies with versions of
+						ssc that can sign output.
                         
 --output.username XXX   Report the user who is running SSC as XXX.
 
 --output.verify         Verify output produced by SSC. Requires
-                        --output.public.
+                        --output.public. Only applies with versions of
+						ssc that can sign output.
 
-                        
-Server switches
-A simple web / web socket server is available to provide a GUI for
-ssc, and to support a simple service. If this is used for more than
-simple tasks, it should be put behind the usual array of good quality
-services, such as a firewall, a proxy, and so on. It is not designed
-to be robust. The following switches are available:
 
---server.enable         Enable the server (default disabled)
+RSL
+RSL switches control validation of rsl files.
 
---server.accept F,T     Accept connections from clients in the address
-                        range F to T. If T is omitted, it is F. The
-                        default is 127.0.0.1. Non-local address ranges
-                        are rejected. May be repeated.
+--rsl.extension x       Files with extension x are RSL files.
+                        The default is 'rsl'. May be repeated.
 
---server.address A      Serve on this address (default 127.0.0.1). Use
-                        * for all addresses.
+--rsl.verify            Verify RSL files.
 
---server.paramters f    The certificate parameters can be found in the
-                        file f.
 
---server.passfile f     The certificate password can be found in the
-                        file f.
+RSS
+RSS switches control validation of rss files.
 
---server.password xxx   The certificate password is xxx. This switch is
-                        only available in configuration files, and does
-                        not work on the command line.
+--rss.extension x       Files with extension x are RSS files.
+                        The default is 'rss'. May be repeated.
 
---server.port P         Serve on this port (default 80, until I think
-                        of a better one).
+--rss.verify            Verify RSS files.
 
---server.private f      The certificate private key can be found in the
-                        file f.
-
---server.public f       The certificate public key can be found in the
-                        file f.
+--rss.version v         Presume this version of RSS files. Valid values
+						are 0.91, 0.92 and 2.0. The default is 2.0.
 
 
 Shadow switches
@@ -1282,13 +1392,18 @@ resolved, bad content removed, and duplicated content consolidated.
 --shadow.note cmd       Add cmd to censorship bluelist; cmd is
                         discussed below.
 
---shadow.root dir       Where to write the shadow site.
+--shadow.replace XXX    When a value is to be replaced, replace it with
+						XXX. Censorship is discussed below.
+
+--shadow.root dir       Where to write the shadow site. Subdirectories
+						will be created as appropriate.
 
 --shadow.space          Leave excess/repeated spaces and blank lines in
                         the shadowed files untidily untouched.
 
---shadow.ssi            Do NOT resolve Server Side Includes when
-                        shadowing, even if --general.ssi is set.
+--shadow.ssi            Resolve Server Side Includes when shadowing.
+						The antiswitch, shadow.no-ssi defeats
+						--general.ssi.
 
 --shadow.update         Only examine files that have changed since the
 -u                      last time ssc ran. This is incompatible with
@@ -1300,6 +1415,7 @@ resolved, bad content removed, and duplicated content consolidated.
                         shadow of virtual directory 'v' to directory
                         'd'. 'v' must match a directory set up using
                         --site.virtual.
+
 
 Site switches
 You will probably need to set some of these switches. For example, if
@@ -1330,13 +1446,26 @@ your website is www.example.com, then you should say so using the
                         example:
                             --site.virtual virtual=D:\actual
 
+
+SMIL switches
+SMIL switches control validation of smil files.
+
+--smil.extension x      Files with extension x are SMIL files.
+                        The default is 'smil'. May be repeated.
+
+--smil.verify           Verify SMIL files.
+
+--smil.version v        Presume this version of SMIL files. Valid values
+						are 1.0, 2.0, 2.1, 3.0. The default is 1.0.
+
+
 Spell switches
 These control spell checking. SSC doesn't actually spell check itself,
 it uses spell checking facilities on the host system, so your results
 may vary.
 
---spell.accept XXX      XXX is a correct spelling of a word (or a list
-                        of words) in all languages.
+--spell.accept XXX      XXX is a correct spelling of a word in all
+						languages. May be repeated.
 
 --spell.cased           Nitpick correctly spelt but wrongly cased
                         words.
@@ -1362,7 +1491,7 @@ may vary.
                         apply to all languages. For example:
                             --spell.list villages.txt,en-IE
                             --spell.list dorfer.txt,de
-                            --spell.list letzstied.txt
+                            --spell.list letztied.txt
 
 --spell.path PATH       Unix only. Path to spelling executable.
                         Hunspell or a compatible program is expected.
@@ -1372,6 +1501,34 @@ may vary.
 
 
 SSI switches
+--ssi.datetime x        The SSI date environment variables should return X.
+
+--ssi.docargs x         If the SSI document-args variable is requested,
+                        return this string (default: blank).
+
+--ssi.echomsg x         Set the default SSI echo message.
+
+--ssi.errmsg x          Set the default SSI error message.
+
+--ssi.exec-run          If an SSI EXEC element is encountered, obey it.
+                        This is dangerous when processing a site you do
+                        not control. By default, this is set to false.
+
+--ssi.exec-text x       If an SSI EXEC element is encountered when they
+                        are not processed, return this text.
+
+--ssc.last-mod x		The SSI last modification time environment
+						variable should return this value.
+
+--ssi.querystring x     If the SSI document_args variable is requested,
+                        return this string (default: blank).
+
+--ssi.tmefmt x          Set the initial value of SSI TIMEFMT to this
+                        string (default: blank).
+
+--ssi.username x        If the SSI user_name variable is requested,
+                        return this string (default: blank).
+
 --ssi.verify            Process Server Side Includes (SSIs). See the
                         Apache mod_include documents for general
                         guidance.
@@ -1409,32 +1566,6 @@ SSI switches
                         Processing SSIs may cause changed line
                         numbers to be mentioned when an issue is
                         reported.
-
---ssi.echomsg x         Set the default SSI echo message.
-
---ssi.errmsg x          Set the default SSI error message.
-
---ssi.exec-run          If an SSI EXEC element is encountered, obey it.
-                        This is dangerous when processing a site you do
-                        not control. By default, this is set to false.
-
---ssi.exec-text x       If an SSI EXEC element is encountered when they
-                        are not processed, return this text.
-
---ssi.docargs x         If the SSI document-args variable is requested,
-                        return this string (default: blank).
-
---ssi.querystring x     If the SSI document_args variable is requested,
-                        return this string (default: blank).
-
---ssi.tmefmt x          Set the initial value of SSI TIMEFMT to this
-                        string (default: blank).
-
---ssi.username x        If the SSI query_string_unescaped variable is
-                        requested, return this string (default: blank).
-
---ssi.username x        If the SSI user_name variable is requested,
-                        return this string (default: blank).
 
 
 Stats switches
@@ -1484,6 +1615,9 @@ of output.
 --stats.custom-property Output custom property report, which lists all
                         named custom property definitions encountered.
 
+--stats.custom-selector Output custom selector report, which lists all
+                        named custom selector definitions encountered.
+
 --stats.definition      Output definitions report, so you can verify
                         the same terms have the same definitions across
                         the site.
@@ -1503,6 +1637,9 @@ of output.
 
 --stats.font-family     Output font family report, which lists all font
                         families named across the site.
+
+--stats.function        Output function report, which lists all
+						functions across the site.
 
 --stats.highlight       Output highlight report.
 
@@ -1547,6 +1684,9 @@ of output.
 
 --stats.palette         Output palette report, which reports all named
                         CSS palettes encountered.
+
+--stats.parameters      Output parameters report, which reports
+						parameter information.
 
 --stats.property        Output ontology property count report, as an
                         addendum to --stats.ontology.
@@ -1699,6 +1839,7 @@ data types. Start with the --validation switch, and go on from there.
                         XXX. For a list of possible values of XXX, use
                         the command line switch --validation.
 
+
 VTT switches
 These switches control validation of WebVTT files. Note the version of
 WebVTT against which files are checked will be derived from the version
@@ -1722,7 +1863,7 @@ ATTRIBUTE,element,attribute,value
 considers attribute of element with the given value
 
 ELEMENT,element,value
-considers the text contained within <ELEMENT> and </ELEMENT> of the
+considers the text contained between <ELEMENT> and </ELEMENT> of the
 given value
 
 MICROFORMAT,type,property,value
@@ -1744,7 +1885,7 @@ suppressed. (This is like a black list.)
 
 When a value is suppressed, the blue list is consulted. If it contains
 a value for the element, that value is inserted in place of the
-suppressed value, otherwise nothing is substituted. This is why a
+suppressed value, otherwise nothing is substituted. This list is why a
 green/red/blue list is not a white/black/??? list.
 
 For example

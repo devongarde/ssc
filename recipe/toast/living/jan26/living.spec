@@ -1,4 +1,4 @@
--Y 1 -f ../toast/living/jan26/living.conf
+-Y 1 -7 dec25 -f ../toast/living/jan26/living.conf
 
 PASS ../toast/living/jan26/1.10.1.html
 8 url_not_found

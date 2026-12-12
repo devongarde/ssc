@@ -1,6 +1,6 @@
 cmake_minimum_required (VERSION 3.24)
 set (FULLNAME "Static-Site-Checker")
-set (VER 0.2.37)
+set (VER 0.2.38)
 project (ssc VERSION ${VER} DESCRIPTION ${FULLNAME} LANGUAGES CXX HOMEPAGE_URL "https://dylanharris.org/ssc/")
 message (NOTICE "preparing " ${FULLNAME} " ${VER}" )
 
@@ -61,8 +61,9 @@ set (XAPP2 ${XAPP}.app)
 set (TOASTERS ${S}/test/ssc-test.cpp ${H}/main/version.h ${H}/feedback/nitnames.h ${S}/feedback/nitnames.cpp)
 
 set (HEATERS
-        ${H}/attribute/attr.h ${H}/attribute/attr_state.h ${H}/attribute/attribute.h ${H}/attribute/attribute_classes.h ${H}/attribute/attributes.h
-            ${H}/attribute/avm.h ${H}/attribute/avm_data.h ${H}/attribute/namespace.h
+        ${H}/attribute/attr.h ${H}/attribute/attr_state.h ${H}/attribute/attribute.h ${H}/attribute/attribute_classes.h
+			${H}/attribute/attribute_constructor.h ${H}/attribute/attributes.h ${H}/attribute/avm.h ${H}/attribute/avm_data.h
+			${H}/attribute/namespace.h
         ${H}/base/base.h ${H}/base/reldef.h ${H}/base/sz.h ${H}/base/type_base.h ${H}/base/type_case.h ${H}/base/type_core.h ${H}/base/type_master.h
         ${H}/compound/compound.h ${H}/compound/type_all_of.h ${H}/compound/type_one_of.h ${H}/compound/type_some_of.h ${H}/compound/type_compound.h
             ${H}/compound/type_compounded.h ${H}/compound/type_csses.h ${H}/compound/type_fn.h ${H}/compound/type_httpequivs.h
@@ -73,8 +74,8 @@ set (HEATERS
         ${H}/css/arguments.h ${H}/css/css.h ${H}/css/css_attribute.h ${H}/css/css_class.h ${H}/css/css_element.h ${H}/css/css_parse.h ${H}/css/css_pre.h
             ${H}/css/css_state.h ${H}/css/decoration.h ${H}/css/descriptor.h ${H}/css/descriptor_classes.h ${H}/css/descriptors.h ${H}/css/distilled.h
             ${H}/css/ffv.h ${H}/css/ffvs.h ${H}/css/flags.h ${H}/css/fn.h ${H}/css/global.h ${H}/css/group.h ${H}/css/id.h ${H}/css/media.h
-            ${H}/css/medium.h ${H}/css/property.h ${H}/css/properties.h ${H}/css/property_classes.h ${H}/css/rule.h ${H}/css/rules.h
-            ${H}/css/selector.h ${H}/css/selectors.h ${H}/css/statement.h ${H}/css/statements.h ${H}/css/typed_property.h ${H}/css/value.h
+            ${H}/css/medium.h ${H}/css/property.h ${H}/css/properties.h ${H}/css/property_classes.h ${H}/css/property_constructor.h ${H}/css/rule.h
+			${H}/css/rules.h ${H}/css/selector.h ${H}/css/selectors.h ${H}/css/statement.h ${H}/css/statements.h ${H}/css/typed_property.h ${H}/css/value.h
             ${H}/css/value_types.h ${H}/css/weight.h  
         ${H}/element/elem.h ${H}/element/element.h ${H}/element/element_attribute.h ${H}/element/element_classes.h ${H}/element/parentage.h
             ${H}/element/state.h
@@ -119,24 +120,34 @@ set (HEATERS
             ${H}/webpage/id.h ${H}/webpage/page.h ${H}/webpage/q.h ${H}/webpage/required.h ${H}/webpage/root.h ${H}/webpage/vtt.h
     )
 set (SAUCE
-        ${S}/attribute/attr.cpp ${S}/attribute/attr_state.cpp ${S}/attribute/attribute_constructor.cpp ${S}/attribute/attribute.cpp
+        ${S}/attribute/attr.cpp ${S}/attribute/attr_state.cpp ${S}/attribute/attribute_constructor.cpp ${S}/attribute/attribute_constructor_1.cpp
+		    ${S}/attribute/attribute_constructor_2.cpp ${S}/attribute/attribute_constructor_3.cpp ${S}/attribute/attribute_constructor_4.cpp
+		    ${S}/attribute/attribute_constructor_5.cpp ${S}/attribute/attribute_constructor_6.cpp ${S}/attribute/attribute_constructor_7.cpp
+		    ${S}/attribute/attribute_constructor_8.cpp ${S}/attribute/attribute_constructor_9.cpp ${S}/attribute/attribute_constructor_10.cpp
+		    ${S}/attribute/attribute_constructor_11.cpp ${S}/attribute/attribute_constructor_12.cpp ${S}/attribute/attribute.cpp
             ${S}/attribute/attributes.cpp ${S}/attribute/avm.cpp ${S}/attribute/avm_data_a.cpp ${S}/attribute/avm_data_b.cpp ${S}/attribute/avm_data_c.cpp
             ${S}/attribute/avm_data_d.cpp ${S}/attribute/avm_data_e.cpp ${S}/attribute/avm_data_f1.cpp ${S}/attribute/avm_data_f2.cpp
-            ${S}/attribute/avm_data_g.cpp ${S}/attribute/avm_data_h.cpp
-            ${S}/attribute/avm_data_i.cpp ${S}/attribute/avm_data_k.cpp ${S}/attribute/avm_data_l.cpp ${S}/attribute/avm_data_m1.cpp
-            ${S}/attribute/avm_data_m2.cpp ${S}/attribute/avm_data_n.cpp ${S}/attribute/avm_data_o.cpp ${S}/attribute/avm_data_p.cpp
-            ${S}/attribute/avm_data_q.cpp ${S}/attribute/avm_data_r.cpp ${S}/attribute/avm_data_s.cpp ${S}/attribute/avm_data_t1.cpp
-            ${S}/attribute/avm_data_t2.cpp ${S}/attribute/avm_data_u.cpp ${S}/attribute/avm_data_v.cpp ${S}/attribute/avm_data_w.cpp
-            ${S}/attribute/avm_data_x.cpp ${S}/attribute/avm_data_rdf.cpp ${S}/attribute/namespace.cpp
+            ${S}/attribute/avm_data_g.cpp ${S}/attribute/avm_data_h.cpp ${S}/attribute/avm_data_i.cpp ${S}/attribute/avm_data_k.cpp
+			${S}/attribute/avm_data_l.cpp ${S}/attribute/avm_data_m1.cpp ${S}/attribute/avm_data_m2.cpp ${S}/attribute/avm_data_n.cpp
+			${S}/attribute/avm_data_o.cpp ${S}/attribute/avm_data_p.cpp ${S}/attribute/avm_data_q.cpp ${S}/attribute/avm_data_r.cpp
+			${S}/attribute/avm_data_s.cpp ${S}/attribute/avm_data_t1.cpp ${S}/attribute/avm_data_t2.cpp ${S}/attribute/avm_data_u.cpp
+			${S}/attribute/avm_data_v.cpp ${S}/attribute/avm_data_w.cpp ${S}/attribute/avm_data_x.cpp ${S}/attribute/avm_data_rdf.cpp
+			${S}/attribute/namespace.cpp
         ${S}/base/type_base.cpp ${S}/base/type_case.cpp ${S}/base/type_core.cpp ${S}/base/type_master.cpp
         ${S}/coop/fred.cpp ${S}/coop/kew.cpp ${S}/coop/knickers.cpp ${S}/coop/lox.cpp ${S}/coop/tls.cpp
         ${S}/compound/type_csses.cpp ${S}/compound/type_mimes.cpp ${S}/compound/type_van.cpp ${S}/compound/type_varied.cpp
         ${S}/css/arguments.cpp ${S}/css/css.cpp ${S}/css/css_attribute.cpp ${S}/css/css_class.cpp ${S}/css/css_element.cpp ${S}/css/css_id.cpp
             ${S}/css/css_parse.cpp ${S}/css/css_state.cpp ${S}/css/decoration.cpp ${S}/css/descriptor.cpp ${S}/css/descriptor_constructor.cpp
             ${S}/css/descriptors.cpp ${S}/css/distilled.cpp ${S}/css/ffv.cpp ${S}/css/ffvs.cpp ${S}/css/fn.cpp ${S}/css/global.cpp ${S}/css/group.cpp
-            ${S}/css/media.cpp ${S}/css/medium.cpp ${S}/css/property.cpp ${S}/css/properties.cpp ${S}/css/property_constructor.cpp ${S}/css/rule.cpp
-            ${S}/css/rules.cpp ${S}/css/selector.cpp ${S}/css/selectors.cpp ${S}/css/statement.cpp ${S}/css/statements.cpp ${S}/css/typed_property.cpp
-            ${S}/css/value.cpp ${S}/css/value2.cpp ${S}/css/value_types_0_1.cpp ${S}/css/value_types_2_9.cpp ${S}/css/value_types_a_1.cpp
+            ${S}/css/media.cpp ${S}/css/medium.cpp ${S}/css/property.cpp ${S}/css/properties.cpp ${S}/css/property_constructor.cpp
+			${S}/css/property_constructor_1.cpp ${S}/css/property_constructor_2.cpp ${S}/css/property_constructor_3.cpp ${S}/css/property_constructor_4.cpp
+			${S}/css/property_constructor_5.cpp ${S}/css/property_constructor_6.cpp ${S}/css/property_constructor_7.cpp ${S}/css/property_constructor_8.cpp
+			${S}/css/property_constructor_9.cpp ${S}/css/property_constructor_10.cpp ${S}/css/property_constructor_11.cpp ${S}/css/property_constructor_12.cpp
+			${S}/css/property_constructor_13.cpp ${S}/css/property_constructor_14.cpp ${S}/css/property_constructor_15.cpp ${S}/css/property_constructor_16.cpp
+			${S}/css/property_constructor_17.cpp ${S}/css/property_constructor_18.cpp ${S}/css/property_constructor_19.cpp ${S}/css/property_constructor_20.cpp
+			${S}/css/property_constructor_21.cpp ${S}/css/property_constructor_22.cpp ${S}/css/property_constructor_23.cpp ${S}/css/rule.cpp
+            ${S}/css/rules.cpp ${S}/css/selector.cpp ${S}/css/selectors.cpp ${S}/css/statement.cpp ${S}/css/statements.cpp
+			${S}/css/typed_property.cpp ${S}/css/value.cpp ${S}/css/value_types_0_1.cpp ${S}/css/value_types_2_9.cpp ${S}/css/value_types_a_1.cpp
             ${S}/css/value_types_a_2.cpp ${S}/css/value_types_a_3.cpp ${S}/css/value_types_a_4.cpp ${S}/css/value_types_a_5.cpp ${S}/css/value_types_b_1.cpp
 			${S}/css/value_types_b_2.cpp ${S}/css/value_types_c_1.cpp ${S}/css/value_types_c_2.cpp ${S}/css/value_types_c_3.cpp ${S}/css/value_types_c_4.cpp
             ${S}/css/value_types_c_5.cpp ${S}/css/value_types_c_6.cpp ${S}/css/value_types_css_a_1.cpp ${S}/css/value_types_css_a_2.cpp ${S}/css/value_types_css_a_3.cpp
@@ -149,18 +160,18 @@ set (SAUCE
 			${S}/css/value_types_css_m_1.cpp ${S}/css/value_types_css_m_2.cpp ${S}/css/value_types_css_n_o.cpp ${S}/css/value_types_css_p_1.cpp
 			${S}/css/value_types_css_p_q.cpp ${S}/css/value_types_css_r_1.cpp ${S}/css/value_types_css_r_2.cpp ${S}/css/value_types_css_s_1.cpp
 			${S}/css/value_types_css_s_2.cpp ${S}/css/value_types_css_s_3.cpp ${S}/css/value_types_css_t_1.cpp ${S}/css/value_types_css_t_2.cpp
-			${S}/css/value_types_css_t_3.cpp ${S}/css/value_types_css_t_4.cpp ${S}/css/value_types_css_t_5.cpp ${S}/css/value_types_css_u.cpp
-			${S}/css/value_types_css_v.cpp ${S}/css/value_types_css_w_z.cpp ${S}/css/value_types_d_1.cpp ${S}/css/value_types_d_2.cpp ${S}/css/value_types_d_3.cpp
-			${S}/css/value_types_e.cpp ${S}/css/value_types_f_1.cpp ${S}/css/value_types_f_2.cpp ${S}/css/value_types_f_3.cpp ${S}/css/value_types_g.cpp
-            ${S}/css/value_types_h.cpp ${S}/css/value_types_i_1.cpp ${S}/css/value_types_i_2.cpp ${S}/css/value_types_i_3.cpp ${S}/css/value_types_j_k.cpp
+			${S}/css/value_types_css_t_3.cpp ${S}/css/value_types_css_t_4.cpp ${S}/css/value_types_css_t_5.cpp ${S}/css/value_types_css_u.cpp ${S}/css/value_types_css_v.cpp
+			${S}/css/value_types_css_w_z.cpp ${S}/css/value_types_d_1.cpp ${S}/css/value_types_d_2.cpp ${S}/css/value_types_d_3.cpp ${S}/css/value_types_e_1.cpp
+			${S}/css/value_types_e_2.cpp ${S}/css/value_types_f_1.cpp ${S}/css/value_types_f_2.cpp ${S}/css/value_types_f_3.cpp ${S}/css/value_types_g.cpp
+            ${S}/css/value_types_h.cpp ${S}/css/value_types_i_1.cpp ${S}/css/value_types_i_2.cpp ${S}/css/value_types_i_3.cpp ${S}/css/value_types_i_4.cpp ${S}/css/value_types_j_k.cpp
 			${S}/css/value_types_l_1.cpp ${S}/css/value_types_l_2.cpp ${S}/css/value_types_l_3.cpp ${S}/css/value_types_m_1.cpp ${S}/css/value_types_m_2.cpp
 			${S}/css/value_types_m_3.cpp ${S}/css/value_types_m_4.cpp ${S}/css/value_types_m_5.cpp ${S}/css/value_types_m_6.cpp ${S}/css/value_types_n.cpp
-            ${S}/css/value_types_o.cpp ${S}/css/value_types_p_1.cpp ${S}/css/value_types_p_2.cpp ${S}/css/value_types_p_3.cpp ${S}/css/value_types_p_4.cpp
-			${S}/css/value_types_r_1.cpp ${S}/css/value_types_r_2.cpp ${S}/css/value_types_r_3.cpp ${S}/css/value_types_r_4.cpp ${S}/css/value_types_r_5.cpp
-			${S}/css/value_types_r_6.cpp ${S}/css/value_types_s_1.cpp ${S}/css/value_types_s_2.cpp ${S}/css/value_types_s_3.cpp ${S}/css/value_types_s_4.cpp
-			${S}/css/value_types_s_5.cpp ${S}/css/value_types_s_6.cpp ${S}/css/value_types_s_7.cpp ${S}/css/value_types_t_1.cpp ${S}/css/value_types_t_2.cpp
-			${S}/css/value_types_u_1.cpp ${S}/css/value_types_u_2.cpp ${S}/css/value_types_v_1.cpp ${S}/css/value_types_v_2.cpp ${S}/css/value_types_w.cpp
-			${S}/css/value_types_x_1.cpp ${S}/css/value_types_x_2.cpp ${S}/css/value_types_y_z.cpp ${S}/css/weight.cpp 
+            ${S}/css/value_types_o_1.cpp ${S}/css/value_types_o_2.cpp ${S}/css/value_types_p_1.cpp ${S}/css/value_types_p_2.cpp ${S}/css/value_types_p_3.cpp
+			${S}/css/value_types_p_4.cpp ${S}/css/value_types_p_5.cpp ${S}/css/value_types_r_1.cpp ${S}/css/value_types_r_2.cpp ${S}/css/value_types_r_3.cpp ${S}/css/value_types_r_4.cpp
+			${S}/css/value_types_r_5.cpp ${S}/css/value_types_r_6.cpp ${S}/css/value_types_s_1.cpp ${S}/css/value_types_s_2.cpp ${S}/css/value_types_s_3.cpp
+			${S}/css/value_types_s_4.cpp ${S}/css/value_types_s_5.cpp ${S}/css/value_types_s_6.cpp ${S}/css/value_types_s_7.cpp ${S}/css/value_types_t_1.cpp
+			${S}/css/value_types_t_2.cpp ${S}/css/value_types_u_1.cpp ${S}/css/value_types_u_2.cpp ${S}/css/value_types_v_1.cpp ${S}/css/value_types_v_2.cpp
+			${S}/css/value_types_w.cpp ${S}/css/value_types_x_1.cpp ${S}/css/value_types_x_2.cpp ${S}/css/value_types_y_z.cpp ${S}/css/weight.cpp 
         ${S}/element/elem.cpp ${S}/element/element.cpp ${S}/element/element_abcd.cpp ${S}/element/element_aria.cpp ${S}/element/element_attributes.cpp
             ${S}/element/element_classes.cpp ${S}/element/element_efghi.cpp ${S}/element/element_examine.cpp ${S}/element/element_input.cpp
             ${S}/element/element_jkl.cpp ${S}/element/element_microdata.cpp ${S}/element/element_microformats.cpp ${S}/element/element_mno.cpp
@@ -242,15 +253,17 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "OpenBSD")
     set (NOX "1")
     set (NOICU "1")
     set (Boost_USE_STATIC_LIBS ON)
-    if (${CMAKE_SYSTEM_VERSION} VERSION_GREATER "7.9")
-        message (WARNING "ssc has only been tested against OpenBSD versions 6.9 to 7.9")
+    if (${CMAKE_SYSTEM_VERSION} VERSION_GREATER "8.0")
+        message (WARNING "ssc has only been tested against OpenBSD versions 6.9 to 8.0")
         set (TARGET_OS ${CMAKE_SYSTEM_NAME})
         set (CDEF_PROD ${CDEF_PROD} OMG)
         set (NJ "1")
         set (NS "1")
     elseif (${CMAKE_SYSTEM_VERSION} VERSION_GREATER_EQUAL "7.0")
+        set (TARGET_OS ${CMAKE_SYSTEM_NAME})
         set (CDEF_PROD ${CDEF_PROD} HUNSPELL) 
     elseif (${CMAKE_SYSTEM_VERSION} MATCHES "6.9")
+        set (TARGET_OS ${CMAKE_SYSTEM_NAME})
         set (BV "1.70")
         set (CDEF_PROD ${CDEF_PROD} HUNSPELL) 
         set (NJ "1")
@@ -292,6 +305,7 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
     set (DOCU "${DD}/../share/doc/ssc")
     set (INC ${INCS} "/usr/include/" "/usr/local/include/" "/usr/include/x86_64-linux-gnu/")
     set (LD ${LIBS} "/usr/lib64/")
+	set (ROOTCERTS "/etc/ssl/certs/ca-certificates.crt")
     if (${LSB_RELEASE_ID_SHORT} MATCHES "Fedora")
         set (Boost_USE_STATIC_LIBS OFF)
         message ("Boost (it'll find 'em if you're lucky) libraries")
@@ -311,11 +325,11 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
     set (MC ${CMAKE_BINARY_DIR}/${XAPP2}/Contents)
     set (Boost_USE_STATIC_LIBS ON)
     set (NOX "0")
+	set (ROOTCERTS "/etc/ssl/cert.pem")
     if (${CMAKE_SYSTEM} MATCHES "Darwin-27")
         set (TARGET_OS "GG")
         set (CDEF_PROD ${CDEF_PROD} CLEAN_SHAREDPTR_ARRAY ORDERED)
         set (BV "1.89")
-        set (NO_BOO_SYS "1")
         if (${ARCHITECTURE} MATCHES "x86_64")
             set (NJ "1")
         endif ()
@@ -324,7 +338,6 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
         set (TARGET_OS "Tahoe")
         set (CDEF_PROD ${CDEF_PROD} CLEAN_SHAREDPTR_ARRAY ORDERED)
         set (BV "1.89") # CMake on MacOS Tacky annoyingly barfs on old versions of boost::system
-        set (NO_BOO_SYS "1")
         if (${ARCHITECTURE} MATCHES "x86_64")
             set (NJ "1")
         endif ()
@@ -409,15 +422,9 @@ set (Boost_USE_MULTI_THREADED ON)
 set (Boost_USE_DEBUG_LIBS OFF)
 set (Boost_USE_DEBUG_RUNTIME OFF)
 
-if (${NO_BOO_SYS} MATCHES "1")
-    set (BOOLIB atomic chrono container date_time filesystem json log program_options regex thread)
-    find_package (Boost CONFIG ${BV} REQUIRED COMPONENTS ${BOOLIB})
-    set (LLPROD ${LLPROD} Boost::chrono Boost::date_time Boost::json Boost::program_options Boost::regex Boost::thread)
-else ()
-    set (BOOLIB atomic chrono container date_time filesystem json log program_options regex system thread)
-    find_package (Boost CONFIG ${BV} REQUIRED COMPONENTS system ${BOOLIB})
-    set (LLPROD ${LLPROD} Boost::chrono Boost::date_time Boost::json Boost::program_options Boost::regex Boost::system Boost::thread)
-endif ()
+set (BOOLIB atomic chrono container date_time filesystem json log program_options regex thread)
+find_package (Boost CONFIG ${BV} REQUIRED COMPONENTS ${BOOLIB})
+set (LLPROD ${LLPROD} Boost::chrono Boost::date_time Boost::json Boost::program_options Boost::regex Boost::thread)
 
 set (LLALL ${LLALL} Boost::filesystem pthread)
 
@@ -468,12 +475,19 @@ if (DEFINED NO_GSL)
   set (CDEF_PROD ${CDEF_PROD} NO_GSL)
 endif ()
 
+if (DEFINED ROOTCERTS)
+    set (CDEF_ALL ${CDEF_ALL} ROOTCERTS="${ROOTCERTS}")
+endif ()
+
 if (DEFINED SIGNING)
+  set (CDEF_ALL ${CDEF_ALL} SIGNING)
+endif ()
+
+if (DEFINED SIGNING OR DEFINED ROOTCERTS)
   find_package (libreSSL REQUIRED)
   message (VERBOSE "libreSSL " ${LIBRESSL_VERSION})
   set (INC ${INC} ${LIBRESSL_INCLUDE_DIR})
-  set (LLALL ${LLALL} ${LIBRESSL_CRYPTO_LIBRARY})
-  set (CDEF_ALL ${CDEF_ALL} SIGNING)
+  set (LLALL ${LLALL} ${LIBRESSL_CRYPTO_LIBRARY} ${LIBRESSL_SSL_LIBRARY} ${LIBRESSL_TLS_LIBRARY})
 endif ()
 
 if (${CMAKE_BUILD_TYPE} MATCHES "Debug")

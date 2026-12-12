@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -361,6 +361,7 @@ const char* str_name [] =
     res += saybe (table, category_.at (ec_mql), "Media Query");
     res += saybe (table, category_.at (ec_namespace), "Namespace");
     res += saybe (table, category_.at (ec_naughty), "Naughty");
+    res += saybe (table, category_.at (ec_ontology), "Ontology");
     res += saybe (table, category_.at (ec_page), "Page");
     res += saybe (table, category_.at (ec_parser), "Parser");
     res += saybe (table, category_.at (ec_program), "Program");
@@ -370,7 +371,6 @@ const char* str_name [] =
     res += saybe (table, category_.at (ec_rsl), "RSL");
     res += saybe (table, category_.at (ec_rss), "RSS");
     res += saybe (table, category_.at (ec_rudeness), "Rudeness");
-    res += saybe (table, category_.at (ec_schema), "Schema");
     res += saybe (table, category_.at (ec_security), "Security");
     res += saybe (table, category_.at (ec_shadow), "Shadow");
     res += saybe (table, category_.at (ec_signing), "Signing");

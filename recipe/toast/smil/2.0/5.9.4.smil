@@ -1,0 +1,37 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <layout>
+    <regPoint id="midPoint" top="50%" left="50%" regAlign="center" />
+    <regPoint id="topMargin" top="10" left="15" regAlign="topLeft" />
+    <region id="a" ...="" />
+    <region id="b" ...="" />
+  </layout>
+
+  <ref region="a" src="rtsp://..." dur="2s" regPoint="midPoint" />
+  <ref region="b" src="http://..." dur="2s"
+  regPoint="midPoint" regAlign="bottomRight"/>
+  <ref region="a" src="http://..." dur="2s" regPoint="topMargin" />
+  <ref region="b" src="http://..." dur="2s"
+  regPoint="topMargin" regAlign="center"/>
+
+  <layout>
+    <regPoint id="middle" top="50%" left="50%" regAlign="center" />
+    <region id="a" ...="" />
+  </layout>
+  ...
+  <seq>
+    <ref region="a" src="rtsp://..." dur="2s" regPoint="middle"
+    regAlign="bottomRight"/>
+    <ref region="a" src="http://..." dur="2s" regPoint="middle"
+    regAlign="bottomLeft"/>
+    <ref region="a" src="http://..." dur="2s" regPoint="middle"
+    regAlign="topLeft"/>
+    <ref region="a" src="http://..." dur="2s" regPoint="middle"
+    regAlign="topRight"/>
+  </seq>
+
+</body>
+</smil>

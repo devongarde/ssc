@@ -1,4 +1,4 @@
--Y 1 -f ../toast/css/3-paint-api/css.conf
+-Y 1 -7 dec25 -f ../toast/css/3-paint-api/css.conf
 
 PASS ../toast/css/3-paint-api/css-5.html
 2 naughty_lang

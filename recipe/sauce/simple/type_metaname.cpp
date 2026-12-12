@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -947,9 +947,9 @@ struct symbol_entry < html_version, e_metaname > metaname_symbol_table [] =
 
    { { HTML_JUL26, 0, 0, H2_CSS_FONT_5 }, { HTML_UNDEF }, MN_TEXT_SCALE, mn_text_scale },
 
-   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "base", mn_base },
-   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "pics-label", mn_pics_label },
-   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "title", mn_title },
+   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "base", mn_base },
+   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "pics-label", mn_pics_label },
+   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "title", mn_title },
 
    { { HTML_4_0 }, { HTML_UNDEF }, "og:audio", mn_og_audio },      // url
    { { HTML_4_0 }, { HTML_UNDEF }, "og:determiner", mn_og_determiner },  // a word
@@ -1108,7 +1108,7 @@ void validate_metaname_content (nitpick& nits, const html_version& v, const bool
             break;
         case mn_keywords :
             if (stts)
-            {   vstr_t s (split_by_charset (content, ","));
+            {   vstr_t s (split_by_comma (content));
                 for (auto ss : s)
                 {   ::std::string sss (trim_the_lot_off (ss));
                     if (! sss.empty ()) p.mark_meta (mn, sss); } }

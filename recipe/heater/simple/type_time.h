@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,8 @@ bool verify_time_5 (nitpick& nits, const html_version& v, const ::std::string& s
 bool verify_absolute (nitpick& nits, const html_version& v, const ::std::string& s);
 bool verify_duration (nitpick& nits, const html_version& v, const ::std::string& s);
 bool verify_svg_duration (nitpick& nits, const html_version& v, const ::std::string& s);
-bool verify_smil_duration (nitpick& nits, const html_version& v, const ::std::string& s);
+bool verify_smil_1_clock (nitpick& nits, const html_version& v, const ::std::string& s);
+bool verify_smil_23_clock (nitpick& nits, const html_version& v, const ::std::string& s);
 bool verify_day (nitpick& nits, const html_version& v, const ::std::string& s);
 bool verify_http_time (nitpick& nits, const html_version& v, const ::std::string& s);
 bool verify_month (nitpick& nits, const html_version& v, const ::std::string& s);
@@ -45,6 +46,11 @@ e_nit verify_english_month_name (nitpick& nits, const html_version& v, const ::s
 bool verify_rfc822_zone (nitpick& nits, const html_version& v, const ::std::string& s);
 bool verify_rfc822 (nitpick& nits, const html_version& v, const ::std::string& s, bool longyear);
 time_t string_to_time (nitpick& nits, const ::std::string& s);
+
+inline bool verify_smil_clock (nitpick& nits, const html_version& v, const ::std::string& s)
+{   if (v.smil () && (v.smil_version () == smv_1_0))
+        return verify_smil_1_clock (nits, v, s);
+    return verify_smil_23_clock (nits, v, s); }
 
 template < > struct type_master < t_datetime_4 > : tidy_string < t_datetime_4 >
 {   using tidy_string < t_datetime_4 > :: tidy_string;
@@ -96,6 +102,9 @@ template < > struct type_master < t_duration > : public tidy_string < t_duration
     void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
     {   tidy_string < t_duration > :: set_value (nits, v, s);
         if (! tidy_string < t_duration > :: good ()) return;
+        if (v.smil ())
+        {   nitpick nuts;
+            if (test_value < t_percent > (nuts, v, s)) return; }
         if (! verify_duration (nits, v, tidy_string < t_duration > :: get_string ()))
             tidy_string < t_duration > :: status (s_invalid); } };
 
@@ -227,6 +236,16 @@ template < > struct type_master < t_smilclock > : public tidy_string < t_smilclo
     void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
     {   tidy_string < t_smilclock > :: set_value (nits, v, s);
         if (! tidy_string < t_smilclock > :: good ()) return;
-        if (! verify_smil_duration (nits, v, tidy_string < t_smilclock > :: get_string ()))
+        if (! verify_smil_clock (nits, v, tidy_string < t_smilclock > :: get_string ()))
             tidy_string < t_smilclock > :: status (s_invalid); } };
 
+template < > struct type_master < t_mediatime > : public tidy_string < t_mediatime >
+{   using tidy_string < t_mediatime > :: tidy_string;
+    void set_value (nitpick& nits, const html_version& v, const ::std::string& s)
+    {   tidy_string < t_mediatime > :: set_value (nits, v, s);
+        if (! tidy_string < t_mediatime > :: good ()) return;
+        if (v.smil ())
+        {   if ((v.smil_version () > smv_1_0) && test_value < t_percent > (nits, v, s)) return;
+            if (test_value < t_smilclock > (nits, v, s)) return; }
+        else if (test_value < t_svg_duration > (nits, v, s)) return;
+        tidy_string < t_mediatime > :: status (s_invalid); } };

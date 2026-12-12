@@ -1,0 +1,10 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language"
+xmlns:transition="http://www.w3.org/2001/SMIL20/BasicTransitions"
+xmlns:layout="http://www.w3.org/2001/SMIL20/HierarchicalLayout"
+systemRequired="transition+layout" >
+<head>
+</head>
+<body>
+
+</body>
+</smil>

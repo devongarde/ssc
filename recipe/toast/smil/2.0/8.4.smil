@@ -1,0 +1,85 @@
+<?xml version="1.0" ?>
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <head>
+    <meta id="meta-smil1.0-a" name="Publisher" content="W3C" />
+    <meta id="meta-smil1.0-b" name="Date" content="1999-10-12" />
+    <meta id="meta-smil1.0-c" name="Rights" content="Copyright 1999 John Smith" />
+    <meta id="meta-smil1.0-d" http-equiv="Expires" content=" 31 Dec 2001 12:00:00 GMT"/>
+    <metadata id="meta-rdf">
+      <rdf:RDF
+      xmlns:rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      xmlns:rdfs = "http://www.w3.org/TR/1999/PR-rdf-schema-19990303#"
+      xmlns:dc = "http://purl.org/metadata/dublin_core#"
+      xmlns:smilmetadata = "http://www.example.org/AudioVideo/.../smil-ns#" >
+        <!-- Metadata about the SMIL presentation -->
+        <rdf:Description about="http://www.example.com/meta.smi"
+        dc:Title="An Introduction to the Resource Description Framework"
+        dc:Description="The Resource Description Framework (RDF) enables the encoding, exchange and reuse of s"
+        dc:Publisher="W3C"
+        dc:Date="1999-10-12"
+        dc:Rights="Copyright 1999 John Smith"
+        dc:Format="text/smil" >
+          <dc:Creator>
+            <rdf:Seq ID="CreatorsAlphabeticalBySurname">
+              <rdf:li>Mary Andrew</rdf:li>
+              <rdf:li>Jacky Crystal</rdf:li>
+            </rdf:Seq>
+          </dc:Creator>
+          <smilmetadata:ListOfVideoUsed>
+            <rdf:Seq ID="VideoAlphabeticalByFormatname">
+              <rdf:li resource="http://www.example.com/videos/meta-1999.mpg"/>
+              <rdf:li resource="http://www.example.com/videos/meta2-1999.mpg"/>
+            </rdf:Seq>
+          </smilmetadata:ListOfVideoUsed>
+          <smilmetadata:Access LevelAccessibilityGuidelines="AAA"/>
+        </rdf:Description>
+        <!-- Metadata about the video -->
+        <rdf:Description about="http://www.example.com/videos/meta-1999.mpg"
+        dc:Title="RDF part one"
+        dc:Creator="John Smith"
+        dc:Subject="Metadata,RDF"
+        dc:Description="RDF basic functionalities"
+        dc:Publisher="W3C Press Service"
+        dc:Format="video/mpg"
+        dc:Language="en"
+        dc:Date="1999-10-12"
+        smilmetadata:Duration="60 secs"
+        smilmetadata:VideoCodec="MPEG2" >
+          <smilmetadata:ContainsSequences>
+            <rdf:Seq ID="ChronologicalSequences">
+              <rdf:li resource="http://www.example.com/videos/meta-1999.mpg#scene1"/>
+              <rdf:li resource="http://www.example.com/videos/meta-1999.mpg#scene2"/>
+            </rdf:Seq>
+          </smilmetadata:ContainsSequences>
+        </rdf:Description>
+        <!-- Metadata about a scene of the video -->
+        <rdf:Description about="#scene1"
+        dc:Title="RDF intro"
+        dc:Description="Introduction to RDF functionalities"
+        dc:Language="en"
+        smilmetadata:Duration="30 secs"
+        smilmetadata:Presenter="David Jones" >
+          <smilmetadata:ContainsShots>
+            <rdf:Seq ID="ChronologicalShots">
+              <rdf:li>Panorama-shot</rdf:li>
+              <rdf:li>Closeup-shot</rdf:li>
+            </rdf:Seq>
+          </smilmetadata:ContainsShots>
+        </rdf:Description>
+      </rdf:RDF>
+    </metadata>
+    <!-- SMIL presentation -->
+    <layout>
+      <region id="a" top="5" />
+    </layout>
+  </head>
+  <body>
+    <seq>
+      <video region="a" src="/videos/meta-1999.mpg" >
+        <area id="scene1" begin="0s" end ="30s"/>
+        <area id="scene2" begin="30s" end ="60s"/>
+      </video>
+      <video region="a" src="/videos/meta2-1999.mpg"/>
+    </seq>
+  </body>
+</smil>

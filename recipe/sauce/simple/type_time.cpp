@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -791,16 +791,35 @@ e_nit verify_svg_duration (const ::std::string& str) noexcept
                 return nit_svg_duration;
     return nit_free; }
 
-e_nit verify_smil_duration (const ::std::string& str) noexcept
+e_nit verify_smil_1_clock (const ::std::string& str) noexcept
 {   ::std::string::const_iterator i = str.cbegin ();
     ::std::string::const_iterator e = str.cend ();
-    const int len = GSL_NARROW_CAST < int > (str.length ());
-    int  h = 0, mn = 0, s = 0, ms = 0, c = 0;
+    int  h = 0, mn = 0, s = 0, ms = 0;
+    int64_t s64 = 0;
     if (verify_svg_duration (e, i, h, mn, s, ms) != nit_free)
         if (verify_svg_duration (e, i, mn, s, ms) != nit_free)
-            if (grab_digits < int > (e, i, len, 0, true, c) != nit_free)
+            if (verify_svg_duration (e, i, s64, ms) != nit_free)
                 return nit_smil_clock;
     return nit_free; }
+
+e_nit verify_smil_23_clock (const ::std::string& str)
+{   const ::std::string s (trim_the_lot_off (str));
+    if (! s.empty ())
+    {   if (::std::isdigit (s.at (0)))
+            return verify_smil_1_clock (s);
+        const int len = GSL_NARROW_CAST < int > (s.length ());
+        if (len > 4)
+        {   if (compare_no_case (s.substr (0, 4), "npt="))
+                return verify_smil_1_clock (s.substr (5));
+            if (compare_no_case (s.substr (0, 5), "smpte"))
+            {   if (::std::isdigit (s.at (5)))
+                    return verify_smil_1_clock (s.substr (5));
+                if ((len > 5) && (s.at (5) == '-'))
+                {   if ((len > 8) && (s.substr (6, 2) == "25"))
+                        return verify_smil_1_clock (s.substr (8));
+                    if ((len > 13) && (s.substr (6, 7) == "30-drop"))
+                        return verify_smil_1_clock (s.substr (13)); } } } }
+    return nit_smil_clock; }
 
 e_nit verify_coarse_time_tz (const ::std::string& str) noexcept
 {   ::std::string::const_iterator i = str.cbegin ();
@@ -955,10 +974,16 @@ bool verify_svg_duration (nitpick& nits, const html_version& , const ::std::stri
     nits.pick (n, ed_svg_1_1, "19.2.8.1 Clock values", es_error, ec_type, quote (s), " is an invalid duration");
     return false; }
 
-bool verify_smil_duration (nitpick& nits, const html_version& , const ::std::string& s)
-{   const e_nit n = verify_smil_duration (s);
+bool verify_smil_1_clock (nitpick& nits, const html_version& , const ::std::string& s)
+{   const e_nit n = verify_smil_1_clock (s);
     if (n == nit_free) return true;
     nits.pick (n, ed_smil_1, "4.2.1 The par Element Attribute Values", es_error, ec_type, quote (s), " is an invalid smil clock value");
+    return false; }
+
+bool verify_smil_23_clock (nitpick& nits, const html_version& , const ::std::string& s)
+{   const e_nit n = verify_smil_23_clock (s);
+    if (n == nit_free) return true;
+    nits.pick (n, ed_smil_2_0, "4.4.2 Elements and Attributes", es_error, ec_type, quote (s), " is an invalid smil clock value");
     return false; }
 
 time_t string_to_time (nitpick& nits, const ::std::string& s)
@@ -1004,20 +1029,4 @@ bool verify_rfc822 (nitpick& nits, const html_version& , const ::std::string& s,
             break;
         default :
             break; }
-    return true; }
-
-// ******************************** note to self: effing well sort this out. FFS.  ********************************
-bool test_animation_timing (nitpick& , const html_version& , const ::std::string& , const bool )
-{   // 19.2.8 Attributes to control the timing of the animation
-//    ::std::string ss (trim_the_lot_off (s));
-//    if (ss.empty ())
-//        nits.pick (nit_empty, es_error, ec_type, "times should not be empty");
-//    else
-//    {  ::std::string::size_type pos = ss.find ('.');
-//        ::std::string id_value;
-//        if (pos != ::std::string::npos)
-//        {   id_value = ss.substr (0, pos);
-//            ss.substr (pos); }
-//    }
-//    PRESUME (false, __FILE__, __LINE__);
     return true; }

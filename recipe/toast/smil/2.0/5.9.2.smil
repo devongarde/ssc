@@ -1,0 +1,25 @@
+<smil>
+<head>
+
+  <layout>
+    ...
+    <region id="d" ...="" fit ="fill" />
+    ...
+  </layout>
+
+</head>
+<body>
+
+  <layout>
+    ...
+    <region id="d" ...="" />
+    ...
+  </layout>
+
+  <ref id="a" ...="" region="d" top="5%" left="3" />
+
+  <ref src="..." ...="" region="d" fit="hidden"
+  top="5%" left="3" bottom="10%" right="15%" />
+
+</body>
+</smil>

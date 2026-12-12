@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/function/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/function/mdn.conf
 
 PASS ../toast/mdn/function/index.html
 2 naughty_lang
@@ -385,7 +385,7 @@ PASS ../toast/mdn/function/type.html
 
 PASS ../toast/mdn/function/url.html
 2 naughty_lang
-5 naughty_page bad_import reputation reputation http_error css_namespace
+5 naughty_page bad_import reputation reputation css_namespace
 
 PASS ../toast/mdn/function/var.html
 2 naughty_lang

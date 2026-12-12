@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -276,7 +276,7 @@ void vtt_t::process_cue_payloads (const int x, const ::std::string::const_iterat
     {   space = split_by_space (::std::string (f, t));
         if (space.empty ())
             lines_.at (x).nits_.pick (nit_vtt_cue, ed_vtt, "4.2.2. WebVTT caption or subtitle cue text", es_error, ec_vtt, "'< ?? >'");
-        else dotty = split_by_charset (space.at (0), ".");
+        else dotty = split_by_spot (space.at (0));
         if (dotty.at (0).empty ())
             lines_.at (x).nits_.pick (nit_vtt_cue, ed_vtt, "4.2.2. WebVTT caption or subtitle cue text", es_error, ec_vtt, "malformed cue span");
         else tkn = examine_value < t_vtt_token > (lines_.at (x).nits_, v_, dotty.at (0)); }

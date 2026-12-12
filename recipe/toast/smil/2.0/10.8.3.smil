@@ -1,0 +1,42 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par>
+    <excl>
+      <par id="p1">
+        ...
+      </par>
+      <par id="p2">
+        ...
+      </par>
+    </excl>
+    <a href="p1">
+      <img src="Button1.jpg"/>
+    </a>
+    <a href="p2">
+      <img src="Button2.jpg"/>
+    </a>
+  </par>
+
+  <par>
+    <excl>
+      <par begin="btn1.activateEvent">
+        ...
+      </par>
+      <par begin="btn2.activateEvent">
+        ...
+      </par>
+    </excl>
+    <img id="btn1" src="..." />
+    <img id="btn2" src="..." />
+  </par>
+
+  <excl>
+    <ref id="a" begin="0s" ...="" />
+    <ref id="b" begin="5s" ...="" />
+  </excl>
+
+</body>
+</smil>

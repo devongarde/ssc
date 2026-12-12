@@ -8,7 +8,7 @@ PASS ../toast/HTML/3.2/html32.html
 32 missing_close
 33 missing_close
 34 missing_close
-35 inserted_missing_closure
+35 inserted_missing_closure inserted_missing_closure inserted_missing_closure
 38 missing_close
 39 missing_close
 40 inserted_missing_closure

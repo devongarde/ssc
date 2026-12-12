@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -137,7 +137,7 @@ template < > struct type_master < t_mimelist > : public string_value < t_mimelis
     {   if ((v == html_2) && ! context.rfc_1867 ())
             nits.pick (nit_rfc_1867, es_error, ec_type, "ACCEPT in ", v.report (), " requires RFC 1867, which has been disabled");
         else if (! s.empty ())
-        {   vstr_t ms = split_by_charset (s, ",");
+        {   vstr_t ms = split_by_comma (s);
             for (auto m : ms)
             {   enum_n < t_mime, e_mimetype > tm;
                 tm.set_value (nits, v, m);

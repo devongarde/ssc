@@ -1,6 +1,6 @@
 ﻿/*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -139,6 +139,22 @@ struct symbol_entry < html_version, e_alignplus > alignplus_symbol_table [] =
     { { HTML_PLUS }, { HTML_PLUS }, "justify", ap_justify },
     { { HTML_PLUS }, { HTML_PLUS }, "left", ap_left },
     { { HTML_PLUS }, { HTML_PLUS }, "right", ap_right } };
+
+struct symbol_entry < html_version, e_analysis > analysis_symbol_table [] =
+{   { { HTML_TAGS }, { HTML_UNDEF }, "default", anal_default },
+    { { HTML_TAGS }, { HTML_UNDEF }, "original", anal_original },
+    { { HTML_TAGS }, { HTML_UNDEF }, "aug25", anal_aug25 },
+    { { HTML_TAGS }, { HTML_UNDEF }, "dec25", anal_dec25 },
+    { { HTML_TAGS }, { HTML_UNDEF }, "nov26", anal_nov26 } };
+
+struct symbol_entry < html_version, e_anim_timing > anim_timing_symbol_table [] =
+{   { { HTML_TAGS }, { HTML_UNDEF }, "accessKey", eat_accesskey },
+    { { HTML_TAGS }, { HTML_UNDEF }, "begin", eat_begin },
+    { { HTML_TAGS }, { HTML_UNDEF }, "end", eat_end },
+    { { HTML_TAGS }, { HTML_UNDEF }, "indefinite", eat_indefinite },
+    { { HTML_TAGS }, { HTML_UNDEF }, "marker", eat_marker },
+    { { HTML_TAGS }, { HTML_UNDEF }, "repeat", eat_repeat },
+    { { HTML_TAGS }, { HTML_UNDEF }, "wallclock", eat_wallclock } };
 
 struct symbol_entry < html_version, e_aria_current > aria_current_symbol_table [] =
 {   { { HTML_ARIA_1_1 }, { HTML_UNDEF }, "date", acu_date },
@@ -441,6 +457,21 @@ struct symbol_entry < html_version, e_copy > copy_symbol_table [] =
     { { HTML_TAGS }, { HTML_UNDEF }, "all", c_copy },
     { { HTML_TAGS }, { HTML_UNDEF }, "dedu", c_deduplicate },
     { { HTML_TAGS }, { HTML_UNDEF }, "report", c_rpt } };
+
+struct symbol_entry < html_version, e_cpu > cpu_symbol_table [] =
+{   { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "alpha", cpu_alpha },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "arm", cpu_arm },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "arm32", cpu_arm32 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "arm64", cpu_arm64 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "hppa", cpu_hppa },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "m68k", cpu_m68k },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "mips", cpu_mips },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "ppc", cpu_ppc },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "rs6000", cpu_rs6000 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "vax", cpu_vax },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "x86", cpu_x86 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "x64", cpu_x64 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "unknown", cpu_unknown } };
 
 struct symbol_entry < html_version, e_cr_fileproperty > cr_fileproperty_symbol_table [] =
 {   { { HTML_CROISSANT_0_2 }, { HTML_UNDEF }, "content", crfp_content },
@@ -3094,6 +3125,27 @@ struct symbol_entry < html_version, e_enterkeyhint > enterkeyhint_symbol_table [
     { { HTML_JUL20 }, { HTML_UNDEF }, "search", ekh_search },
     { { HTML_JUL20 }, { HTML_UNDEF }, "send", ekh_send } };
 
+struct symbol_entry < html_version, e_environment > environment_symbol_table [] =
+{   { { HTML_TAGS }, { HTML_UNDEF }, ENV_ARGS, env_args },
+    { { HTML_TAGS }, { HTML_UNDEF }, AUTH_TYPE, env_auth_type },
+    { { HTML_TAGS }, { HTML_UNDEF }, ENV_CONFIG, env_config },
+    { { HTML_TAGS }, { HTML_UNDEF }, CONTENT_LENGTH, env_content_length },
+    { { HTML_TAGS }, { HTML_UNDEF }, CONTENT_TYPE, env_content_type },
+    { { HTML_TAGS }, { HTML_UNDEF }, GATEWAY_INTERFACE, env_gateway_interface },
+    { { HTML_TAGS }, { HTML_UNDEF }, HTTP_ACCEPT, env_http_accept },
+    { { HTML_TAGS }, { HTML_UNDEF }, PATH_INFO, env_path_info },
+    { { HTML_TAGS }, { HTML_UNDEF }, PATH_TRANSLATED, env_path_translated },
+    { { HTML_TAGS }, { HTML_UNDEF }, QUERY_STRING, env_query_string },
+    { { HTML_TAGS }, { HTML_UNDEF }, REMOTE_ADDR, env_remote_addr },
+    { { HTML_TAGS }, { HTML_UNDEF }, REMOTE_HOST, env_remote_host },
+    { { HTML_TAGS }, { HTML_UNDEF }, REMOTE_USER, env_remote_user },
+    { { HTML_TAGS }, { HTML_UNDEF }, REQUEST_METHOD, env_request_method },
+    { { HTML_TAGS }, { HTML_UNDEF }, SCRIPT_NAME, env_script_name },
+    { { HTML_TAGS }, { HTML_UNDEF }, SERVER_NAME, env_server_name },
+    { { HTML_TAGS }, { HTML_UNDEF }, SERVER_PORT, env_server_port },
+    { { HTML_TAGS }, { HTML_UNDEF }, SERVER_PROTOCOL, env_server_protocol },
+    { { HTML_TAGS }, { HTML_UNDEF }, SERVER_SOFTWARE, env_server_software } };
+
 struct symbol_entry < html_version, e_evt_action > evt_action_symbol_table [] =
 {   { { HTML_ADOBE }, { HTML_UNDEF }, "converted", evt_converted },
     { { HTML_ADOBE }, { HTML_UNDEF }, "copied", evt_copied },
@@ -3127,10 +3179,11 @@ struct symbol_entry < html_version, e_filter_in > filter_in_symbol_table [] =
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, "StrokePaint", fi_strokepaint } };
 
 struct symbol_entry < html_version, e_fit > fit_symbol_table [] =
-{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "hidden", fit_hidden },
-    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "meet", fit_meet },
-    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "scroll", fit_scroll },
-    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "slice", fit_slice } };
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "fill", fit_fill },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "hidden", fit_hidden },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "meet", fit_meet },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "scroll", fit_scroll },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "slice", fit_slice } };
 
 struct symbol_entry < html_version, e_font_enum > font_enum_symbol_table [] =
 {   { { HTML_SVG10, 0, HE_SVG, H2_CSS_2 | H2_CSS_FONT_3 }, { HTML_UNDEF }, "caption",  fe_caption },
@@ -4807,7 +4860,7 @@ struct symbol_entry < html_version, e_namespace > namespace_symbol_table [] =
     { { HTML_SEP25 }, { HTML_UNDEF }, "rsl", ns_rsl },
     { { XHTML_1_0 }, { HTML_UNDEF }, "rss", ns_rss },
     { { XHTML_1_0 }, { HTML_UNDEF }, "saxon", ns_saxon },
-    { { XHTML_1_0 }, { HTML_UNDEF }, "smil", ns_smil },
+    { { XHTML_1_0 }, { HTML_UNDEF }, "smil", ns_smil_1 },
     { { XHTML_1_0 }, { HTML_UNDEF }, "smpte", ns_smpte },
     { { HTML_SPDX10 }, { HTML_UNDEF }, "spdx", ns_spdx },
     { { XHTML_1_0 }, { HTML_UNDEF }, "svg", ns_svg },
@@ -4954,6 +5007,7 @@ struct symbol_entry < html_version, e_nit_macro > nit_macro_symbol_table [] =
     { { HTML_TAGS }, { HTML_UNDEF }, "context-custom-elements", nm_context_custom_elements },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-dc", nm_context_dc },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-efficient", nm_context_efficient },
+    { { HTML_TAGS }, { HTML_UNDEF }, "context-environment-process", nm_context_env_proc },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-example", nm_context_example },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-excl-def-excl", nm_context_excl_def_excl },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-expand", nm_context_expand },
@@ -4962,6 +5016,7 @@ struct symbol_entry < html_version, e_nit_macro > nit_macro_symbol_table [] =
     { { HTML_TAGS }, { HTML_UNDEF }, "context-extensions", nm_context_extensions },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-ext-css", nm_context_ext_css },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-extra", nm_context_extra },
+    { { HTML_TAGS }, { HTML_UNDEF }, "context-extra-certs", nm_context_extra_certs },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-foaf", nm_context_foaf },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-force-version", nm_context_force_version },
     { { HTML_TAGS }, { HTML_UNDEF }, "context-forward", nm_context_forward },
@@ -5328,6 +5383,46 @@ struct symbol_entry < html_version, e_ogtype > ogtype_symbol_table [] =
     { { HTML_OG_2012 }, { HTML_UNDEF }, "video.tv_show", og_videotvshow },
     { { HTML_OG_2012 }, { HTML_UNDEF }, "video.other", og_videoother },
     { { HTML_OG_2010 }, { HTML_UNDEF }, "website", og_website } };
+
+struct symbol_entry < html_version, e_operatingsystem > operatingsystem_symbol_table [] =
+{   { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "aix", os_aix },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "android", os_android },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "beos", os_beos },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bsdi", os_bsdi },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "dgux", os_dgux },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "freebsd", os_freebsd },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "hpux", os_hpux },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "ios", os_ios }, 
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "irix", os_irix },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "linux", os_linux },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "macos", os_macos },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "ncr", os_ncr },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "nec", os_nec },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "netbsd", os_netbsd },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "nextstep", os_nextstep },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "nto", os_nto },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "openbsd", os_openbsd },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "openvms", os_openvms },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "os2", os_os2 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "osf", os_osf },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "osx", os_osx }, 
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "palmos", os_palmos },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "qnx", os_qnx },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "sinix", os_sinix },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "rhapsody", os_rhapsody },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "sco", os_sco },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "solaris", os_solaris },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "sonly", os_sonly },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "sunos", os_sunos },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "unix", os_unix }, 
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "unixware", os_unixware },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "win16", os_win16 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "win32", os_win32 },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "win9x", os_win9x },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "windows", os_windows }, 
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "wince", os_wince },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "winnt", os_winnt },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "unknown", os_unknown } };
 
 struct symbol_entry < html_version, e_output_template > output_template_symbol_table [] =
 {   { { HTML_TAGS }, { HTML_UNDEF }, NIT_HTML, eot_html },
@@ -6146,6 +6241,17 @@ struct symbol_entry < html_version, e_referrer > referrer_symbol_table [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, "strict-origin-when-cross-origin", rf_strictcross },
     { { HTML_UNDEF }, { HTML_UNDEF }, "unsafe-url", rf_unsafe } };
 
+struct symbol_entry < html_version, e_regalign > regalign_symbol_table [] =
+{   { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "ebottomLeft", erg_bottomleft },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomMid", erg_bottommid },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomRight", erg_bottomright },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "center", erg_centre },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "midLeft", erg_midleft },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "midRight", erg_midright },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeft", erg_topleft },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topMid", erg_topmid },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topRight", erg_topright } };
+
 struct symbol_entry < html_version, e_rendering_in_tents > rendering_in_tents_symbol_table [] =
 {   { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, "auto", ri_auto },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, "perceptual", ri_perceptual },
@@ -6392,9 +6498,31 @@ struct symbol_entry < html_version, e_smil_version > smil_version_symbol_table [
     { { HTML_UNDEF }, { HTML_UNDEF }, "3.0", smv_3_0 },
     { { HTML_UNDEF }, { HTML_UNDEF }, "3", smv_3_0 } };
 
+struct symbol_entry < html_version, e_smilclipmetric > smilclipmetric_symbol_table [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "marker", scm_marker },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "npt", scm_npt },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "smpte", scm_smpte },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "smpte-25", scm_smpte_25 },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "smpte-30-drop", scm_smpte_30_drop } };
+
+struct symbol_entry < html_version, e_smilevent > smilevent_symbol_table [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "activateEvent", ese_activateevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "beginEvent", ese_beginevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "endEvent", ese_endevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "focusInEvent", ese_focusinevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "focusOutEvent", ese_focusoutevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "inBoundsEvent", ese_inboundsevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "outOfBoundsEvent", ese_outofboundsevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "topLayerCloseEvent", ese_toplayercloseevent },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "topLayerOpenEvent", ese_toplayeropenevent } };
+
 struct symbol_entry < html_version, e_smilfill > smilfill_symbol_table [] =
-{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "freeze", smfi_freeze },
-    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, "remove", smfi_remove } };
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "auto", smfi_auto },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "default", smfi_default },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "freeze", smfi_freeze },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "hold", smfi_hold },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, "remove", smfi_remove },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "transition", smfi_transition } };
 
 struct symbol_entry < html_version, e_speculationrules > speculationrules_symbol_table [] =
 {   { { HTML_DEC25, 0, HE_EXPERIMENTAL }, { HTML_UNDEF }, "eagerness", spc_eagerness },
@@ -6708,6 +6836,15 @@ struct symbol_entry < html_version, e_text_rendering > text_rendering_symbol_tab
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, "optimizeLegibility", tr_optimiselegibility },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, "geometricPrecision", tr_geometricprecision },
     { { HTML_SVG10, 0, HE_SVG_1 }, { HTML_UNDEF }, "inherit", tr_inherit } };
+
+struct symbol_entry < html_version, e_timeaction > timeaction_symbol_table [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "class", tia_class },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "display", tia_display },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "intrinsic", tia_intrinsic },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "none", tia_none },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "style", tia_style },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, "visibility", tia_visibility } };
+
 
 struct symbol_entry < html_version, e_tld > tld_symbol_table [] =
 {   { { HTML_TAGS }, { HTML_UNDEF }, "aaa", tld_aaa },
@@ -8167,6 +8304,151 @@ struct symbol_entry < html_version, e_transform_fn > transform_fn_symbol_table [
     { { HTML_SVG10, 0, HE_SVG | HE_MINARGS (1) | HE_MAXARGS (1) }, { HTML_UNDEF }, "skewX", tr_skewx },
     { { HTML_SVG10, 0, HE_SVG | HE_MINARGS (1) | HE_MAXARGS (1) }, { HTML_UNDEF }, "skewY", tr_skewy } };
 
+struct symbol_entry < html_version, e_transition_subtype > transition_subtype_symbol_table [] =
+{   { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottom", ts_bottom, ns_default, TT_FANWIPE | TT_SALOONDOORWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomCenter", ts_bottomcentre, ns_default, TT_BOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomLeft", ts_bottomleft, ns_default,TT_BOXWIPE  },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomLeftClockwise", ts_bottomleftclockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomLeftcounterClockwise", ts_bottomleftanticlockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomLeftDiagonal", ts_bottomleftdiagonal, ns_default, TT_SNAKEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomRight", ts_bottomright, ns_default, TT_BOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomRightClockwise", ts_bottomrightclockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomRightCounterClockwise", ts_bottomrightanticlockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bottomRightDiagonal", ts_bottomrightdiagonal, ns_default, TT_SNAKEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "centerRight", ts_centreright, ns_default, TT_FANWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "centerTop", ts_centretop, ns_default, TT_FANWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "circle", ts_circle, ns_default, TT_ELLIPSEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseBottom", ts_clockwisebottom, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseBottomLeft", ts_clockwisebottomleft, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseBottomRight", ts_clockwisebottomright, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseLeft", ts_clockwiseleft, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseNine", ts_clockwisenine, ns_default, TT_CLOCKWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseRight", ts_clockwiseright, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseSix", ts_clockwisesix, ns_default, TT_CLOCKWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseThree", ts_clockwisethree, ns_default, TT_CLOCKWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseTop", ts_clockwisetop, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseTopLeft", ts_clockwisetopleft, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseTopRight", ts_clockwisetopright, ns_default, TT_SINGLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockwiseTwelve", ts_clockwisetwelve, ns_default, TT_CLOCKWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "cornersIn", ts_cornersin, ns_default, TT_FOURBOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "cornersOut", ts_cornersout, ns_default, TT_FOURBOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "crossFade", ts_crossfade, ns_default, TT_FADE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "diagonalBottomLeft", ts_diagonalbottomleft, ns_default,TT_BARNDOORWIPE  },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "diagonalBottomLeftOpposite", ts_diagonalbottomleftopposite, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "diagonalTopLeft", ts_diagonaltopleft, ns_default, TT_BARNDOORWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "diagonalTopLeftOpposite", ts_diagonaltopleftopposite, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "diamond", ts_diamond, ns_default, TT_IRISWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "doubleBarnDoor", ts_doublebarndoor, ns_default, TT_MISCDIAGONALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "doubleDiamond", ts_doublediamond, ns_default, TT_MISCDIAGONALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "down", ts_down, ns_default, TT_VEEWIPE | TT_BARNVEEWIPE | TT_TRIANGLEWIPE | TT_ARROWHEADWIPE | TT_PENTAGONWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fadeFromColor", ts_fadefromcolour, ns_default, TT_FADE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fadeToColor", ts_fadetocolour, ns_default, TT_FADE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fanInHorizontal", ts_faninhorizontal, ns_default, TT_DOUBLEFANWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fanInVertical", ts_faninvertical, ns_default, TT_DOUBLEFANWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fanOutHorizontal", ts_fanouthorizontal, ns_default, TT_DOUBLEFANWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fanOutVertical", ts_fanoutvertical, ns_default, TT_DOUBLEFANWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fivePoint", ts_fivepoint, ns_default, TT_STARWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fourBlade", ts_fourblade, ns_default, TT_PINWHEELWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fourBoxHorizontal", ts_fourboxhorizontal, ns_default, TT_BOXSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fourBoxVertical", ts_fourboxvertical, ns_default, TT_BOXSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fourPoint", ts_fourpoint, ns_default, TT_STARWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fromBottom", ts_frombottom, ns_default, TT_PUSHWIPE | TT_SLIDEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fromLeft", ts_fromleft, ns_default, TT_PUSHWIPE | TT_SLIDEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fromRight", ts_fromright, ns_default, TT_PUSHWIPE | TT_SLIDEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fromTop", ts_fromtop, ns_default, TT_PUSHWIPE | TT_SLIDEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "heart", ts_heart, ns_default, TT_MISCSHAPEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontal", ts_horizontal, ns_default,
+                                         TT_BARNDOORWIPE | TT_BOWTIEWIPE | TT_BARNZIGZAGWIPE | TT_HEXAGONWIPE | TT_ELLIPSEWIPE | TT_EYEWIPE | TT_ROUNDRECTWIPE | TT_WINDSHIELDWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontalLeft", ts_horizontalleft, ns_default, TT_WATERFALLWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontalLeftSame", ts_horizontalleftsame, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontalRight", ts_horizontalright, ns_default, TT_WATERFALLWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontalRightSame", ts_horizontalrightsame, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontalTopLeftOpposite", ts_horizontaltopleftopposite, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "horizontalTopRightOpposite", ts_horizontaltoprightopposite, ns_default,TT_PARALLELSNAKESWIPE  },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "keyhole", ts_keyhole, ns_default, TT_MISCSHAPEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "left", ts_left, ns_default, TT_VEEWIPE | TT_BARNVEEWIPE | TT_TRIANGLEWIPE | TT_ARROWHEADWIPE | TT_FANWIPE | TT_SALOONDOORWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "leftCenter", ts_leftcentre, ns_default, TT_BOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "leftToRight", ts_lefttoright, ns_default, TT_BARWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "oppositeHorizontal", ts_oppositehorizontal, ns_default, TT_DOUBLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "oppositeVertical", ts_oppositevertical, ns_default, TT_DOUBLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "parallelDiagonal", ts_paralleldiagonal, ns_default, TT_DOUBLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "parallelDiagonalBottomLeft", ts_paralleldiagonalbottomleft, ns_default, TT_DOUBLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "parallelDiagonalTopLeft", ts_paralleldiagonaltopleft, ns_default, TT_DOUBLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "parallelVertical", ts_parallelvertical, ns_default, TT_DOUBLESWEEPWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "rectangle", ts_rectangle, ns_default, TT_IRISWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "right", ts_right, ns_default,
+                                         TT_VEEWIPE | TT_BARNVEEWIPE | TT_TRIANGLEWIPE | TT_ARROWHEADWIPE | TT_FANWIPE | TT_SALOONDOORWIPE | TT_WINDSHIELDWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "rightCenter", ts_rightcentre, ns_default, TT_BOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "sixPoint", ts_sixpoint, ns_default, TT_STARWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "top", ts_top, ns_default, TT_FANWIPE | TT_SALOONDOORWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topCenter", ts_topcentre, ns_default, TT_BOXWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeft", ts_topleft, ns_default, TT_BOXWIPE | TT_DIAGONALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeftClockwise", ts_topleftclockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeftCounterClockwise", ts_topleftanticlockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeftDiagonal", ts_topleftdiagonal, ns_default, TT_SNAKEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeftHorizontal", ts_toplefthorizontal, ns_default, TT_SNAKEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topLeftVertical", ts_topleftvertical, ns_default, TT_SNAKEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topRight", ts_topright, ns_default, TT_BOXWIPE | TT_DIAGONALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topRightClockwise", ts_toprightclockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topRightCounterClockwise", ts_toprightanticlockwise, ns_default, TT_SPIRALWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topRightDiagonal", ts_toprightdiagonal, ns_default, TT_SNAKEWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "topToBottom", ts_toptobottom, ns_default, TT_BARWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "twoBladeHorizontal", ts_twobladehorizontal, ns_default, TT_PINWHEELWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "twoBladeVertical", ts_twobladevertical, ns_default, TT_PINWHEELWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "twoBoxBottom", ts_twoboxbottom, ns_default, TT_BOXSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "twoBoxLeft", ts_twoboxleft, ns_default, TT_BOXSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "twoBoxRight", ts_twoboxright, ns_default, TT_BOXSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "twoBoxTop", ts_twoboxtop, ns_default, TT_BOXSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "up", ts_up, ns_default, TT_VEEWIPE | TT_BARNVEEWIPE | TT_TRIANGLEWIPE | TT_ARROWHEADWIPE | TT_PENTAGONWIPE | TT_WINDSHIELDWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "vertical", ts_vertical, ns_default,
+                                         TT_BARNDOORWIPE | TT_BOWTIEWIPE | TT_BARNZIGZAGWIPE | TT_HEXAGONWIPE | TT_ELLIPSEWIPE | TT_EYEWIPE | TT_ROUNDRECTWIPE | TT_WINDSHIELDWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "verticalBottomLeftOpposite", ts_verticalbottomleftopposite, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "verticalBottomSame", ts_verticalbottomsame, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "verticalLeft", ts_verticalleft, ns_default, TT_WATERFALLWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "verticalRight", ts_verticalright, ns_default, TT_WATERFALLWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "verticalTopLeftOpposite", ts_verticaltopleftopposite, ns_default, TT_PARALLELSNAKESWIPE },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "verticalTopSame", ts_verticaltopsame, ns_default, TT_PARALLELSNAKESWIPE } };
+
+struct symbol_entry < html_version, e_transition_type > transition_type_symbol_table [] =
+{   { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "arrowHeadWipe", tt_arrowheadwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "arseWipe", tt_arsewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "barnDoorWipe", tt_barndoorwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "barnVeeWipe", tt_barnveewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "barnZigZagWipe", tt_barnzigzagwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "barWipe", tt_barwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "bowTieWipe", tt_bowtiewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "boxSnakesWipe", tt_boxsnakeswipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "boxWipe", tt_boxwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "clockWipe", tt_clockwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "diagonalWipe", tt_diagonalwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "doubleFanWipe", tt_doublefanwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "doubleSweepWipe", tt_doublesweepwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "ellipseWipe", tt_ellipsewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "eyeWipe", tt_eyewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fade", tt_fade },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fanWipe", tt_fanwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "fourBoxWipe", tt_fourboxwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "hexagonWipe", tt_hexagonwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "irisWipe", tt_iriswipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "miscDiagonalWipe", tt_miscdiagonalwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "miscShapeWipe", tt_miscshapewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "parallelSnakesWipe", tt_parallelsnakeswipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "pentagonWipe", tt_pentagonwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "pinWheelWipe", tt_pinwheelwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "pushWipe", tt_pushwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "roundRectWipe", tt_roundrectwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "saloonDoorWipe", tt_saloondoorwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "singleSweepWipe", tt_singlesweepwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "slideWipe", tt_slidewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "snakeWipe", tt_snakewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "spiralWipe", tt_spiralwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "starWipe", tt_starwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "triangleWipe", tt_trianglewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "veeWipe", tt_veewipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "waterfallWipe", tt_waterfallwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "windshieldWipe", tt_windshieldwipe },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, "zigZagWipe", tt_zigzagwipe } };
+
 struct symbol_entry < html_version, e_turbulence_type > turbulence_type_symbol_table [] =
 {   { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, "fractalNoise", tu_fractal_noise },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, "turbulence", tu_turbulence } };
@@ -8433,6 +8715,22 @@ struct symbol_entry < html_version, e_writingmode > writingmode_symbol_table [] 
     { { HTML_SVG20, 0, HE_SVG_2, H2_CSS_SVG_2, H3_CSS_WRITING }, { HTML_UNDEF }, "vertical-rl", wm_vrl },
     { { HTML_SVG10, 0, HE_SVG_10_11_20 | HE_SVG_DEPR_20, H2_CSS_SVG_1 }, { HTML_UNDEF }, "inherit", wm_inherit } };
 
+struct symbol_entry < html_version, e_xlinktype > xlinktype_symbol_table [] =
+{   { { HTML_XLINK10 }, { HTML_UNDEF }, "arc", xlt_arc },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "extended", xlt_extended },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "locator", xlt_locator },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "none", xlt_none },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "resource", xlt_resource },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "simple", xlt_simple },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "title", xlt_title } };
+
+struct symbol_entry < html_version, e_xlshow > xlshow_symbol_table [] =
+{   { { HTML_XLINK10 }, { HTML_UNDEF }, "embed", xl_embed },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "new", xl_new },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "none", xl_none },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "other", xl_other },
+    { { HTML_XLINK10 }, { HTML_UNDEF }, "replace", xl_replace } };
+
 struct symbol_entry < html_version, e_xmlns > xmlns_symbol_table [] =
 {   { { HTML_4_0 }, { HTML_UNDEF }, NSL_ATOM, x_atom },
     { { HTML_4_0 }, { HTML_UNDEF }, NSLS_ATOM, x_atom },
@@ -8502,6 +8800,8 @@ struct symbol_entry < html_version, e_xmlns > xmlns_symbol_table [] =
     { { HTML_4_0 }, { HTML_UNDEF }, HTTPS_W3 "/ns/rdfa#", x_rdfa },
     { { HTML_4_0 }, { HTML_UNDEF }, HTTP_W3 "/2000/01/rdf-schema#", x_rdfs },
     { { HTML_4_0 }, { HTML_UNDEF }, HTTPS_W3 "/2000/01/rdf-schema#", x_rdfs },
+    { { HTML_4_0 }, { HTML_UNDEF }, HTTP_W3 "/TR/1999/PR-rdf-schema-19990303#", x_rdfs }, // SMIL
+    { { HTML_4_0 }, { HTML_UNDEF }, HTTPS_W3 "/TR/1999/PR-rdf-schema-19990303#", x_rdfs }, // SMIL
     { { HTML_4_0 }, { HTML_UNDEF }, NSLS_RSL, x_rsl },
     { { HTML_4_0 }, { HTML_UNDEF }, NSL_RSS, x_rss },
     { { HTML_4_0 }, { HTML_UNDEF }, NSLS_RSS, x_rss },
@@ -8561,10 +8861,191 @@ struct symbol_entry < html_version, e_xmlns > xmlns_symbol_table [] =
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS_W3 "/2001/XMLSchema-datatypes", x_dt },
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_W3 "/2001/08/xquery-operators", x_xf },
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS_W3 "/2001/08/xquery-operators", x_xf },
-    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_W3 "/2001/SMIL20", x_smil },
-    { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS_W3 "/2001/SMIL20", x_smil },
-    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_W3 "/TR/REC-smil", x_smil },
-    { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS_W3 "/TR/REC-smil", x_smil },
+
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_10, x_smil_1 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS_SMIL_10, x_smil_1 },
+
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20, x_smil_20 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "AccessKeyTiming", x_smil_20 }, // AccessKeyTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "AudioLayout", x_smil_20 }, // AudioLayout
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicAnimation", x_smil_20 }, // BasicAnimation
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicContentControl", x_smil_20 }, // BasicContentControl
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicInlineTiming", x_smil_20 }, // BasicInlineTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicLayout", x_smil_20 }, // BasicLayout
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicLinking", x_smil_20 }, // BasicLinking
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicMedia", x_smil_20 }, // BasicMedia
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicTimeContainers", x_smil_20 }, // BasicTimeContainers
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BasicTransitions", x_smil_20 }, // BasicTransitions
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "BrushMedia", x_smil_20 }, // BrushMedia
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "CustomTestAttributes", x_smil_20 }, // CustomTestAttributes
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "DeprecatedFeatures", x_smil_20 }, // CustomTestAttributes
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "EventTiming", x_smil_20 }, // EventTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "ExclTimeContainers", x_smil_20 }, // ExclTimeContainers
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "FillDefault", x_smil_20 }, // FillDefault
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "HierarchicalLayout", x_smil_20 }, // HierarchicalLayout
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "HostLanguage", x_smil_20 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "InlineTransitions", x_smil_20 }, // InlineTransitions
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "IntegrationSet", x_smil_20 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "Language", x_smil_20 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "LinkingAttributes", x_smil_20 }, // LinkingAttributes
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MediaAccessibility", x_smil_20 }, // MediaAccessibility
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MediaClipMarkers", x_smil_20 }, // MediaClipMarkers
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MediaClipping", x_smil_20 }, // MediaClipping
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MediaDescription", x_smil_20 }, // MediaDescription
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MediaMarkerTiming", x_smil_20 }, // MediaMarkerTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MediaParam", x_smil_20 }, // MediaParam
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "Metainformation", x_smil_20 }, // Metainformation
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MinMaxTiming", x_smil_20 }, // MinMaxTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MultiArcTiming", x_smil_20 }, // MultiArcTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "MultiWindowLayout", x_smil_20 }, // MultiWindowLayout
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "NestedTimeContainers", x_smil_20 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "ObjectLinking", x_smil_20 }, // ObjectLinking
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "PrefetchControl", x_smil_20 }, // PrefetchControl
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "RepeatTiming", x_smil_20 }, // RepeatTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "RepeatValueTiming", x_smil_20 }, // RepeatValueTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "RestartDefault", x_smil_20 }, // RestartDefault
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "RestartTiming", x_smil_20 }, // RestartTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "SkipContentControl", x_smil_20 }, // SkipContentControl
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "SplineAnimation", x_smil_20 }, // SplineAnimation
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "Structure", x_smil_20 }, // Structure
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "SyncbaseTiming", x_smil_20 }, // SyncbaseTiming
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "SyncBehavior", x_smil_20 }, // SyncBehavior
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "SyncBehaviorDefault", x_smil_20 }, // SyncBehaviorDefault
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "SyncMaster", x_smil_20 }, // SyncMaster
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "TimeContainerAttributes", x_smil_20 }, // TimeContainerAttributes
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "TimeManipulations", x_smil_20 }, // TimeManipulations
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "TransitionModifiers", x_smil_20 }, // TransitionModifiers
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_20 "WallclockTiming", x_smil_20 }, // WallclockTiming
+
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21, x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "AccessKeyTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "AudioLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BackgroundTilingLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "AlignmentLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicAnimation", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicContentControl", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicInlineTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicExclTimeContainers", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicLinking", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicMedia", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicPriorityClassContainers", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicTimeContainers", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BasicTransitions", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "BrushMedia", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "CustomTestAttributes", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "ExtendedMobile", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "FillDefault", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "FullScreenTransitionEffects", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "HostLanguage", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "InlineTransitions", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "IntegrationSet", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "Language", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "LinkingAttributes", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MediaAccessibility", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MediaClipMarkers", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MediaClipping", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MediaDescription", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MediaMarkerTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MediaParam", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "Metainformation", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MinMaxTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "Mobile", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MultiArcTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "MultiWindowLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "NestedTimeContainers", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "ObjectLinking", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "OverrideLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "PrefetchControl", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "RepeatTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "RepeatValueTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "RestartDefault", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "RestartTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SkipContentControl", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SMIL10DeprecatedFeatures", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SMIL20DeprecatedFeatures", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SplineAnimation", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "Structure", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SubRegionLayout", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SyncbaseTiming", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SyncBehavior", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SyncBehaviorDefault", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "SyncMaster", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "TimeContainerAttributes", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "TimeManipulations", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "TransitionModifiers", x_smil_21 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_21 "WallclockTiming", x_smil_21 },
+
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30, x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "AccessKeyTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "AudioLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BackgroundTilingLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "AlignmentLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicAnimation", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicContentControl", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicInlineTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicExclTimeContainers", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicLinking", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicMedia", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicPriorityClassContainers", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicText", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicTimeContainers", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BasicTransitions", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "BrushMedia", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "CustomTestAttributes", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "DOMTimingMethods", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "EventTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "FillDefault", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "FullScreenTransitionEffects", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "HostLanguage", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "Identity", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "InlineTransitions", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "IntegrationSet", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "LinkingAttributes", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaAccessibility", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaClipMarkers", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaClipping", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaDescription", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaMarkerTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaOpacity", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaPanZoom", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaParam", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MediaRenderAttributes", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "Metainformation", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MinMaxTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MultiArcTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "MultiWindowLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "NestedTimeContainers", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "ObjectLinking", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "OverrideLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "PrefetchControl", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "RepeatTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "RepeatValueTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "RequiredContentControl", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "RestartDefault", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "RestartTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SkipContentControl", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SMIL10DeprecatedFeatures", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SMIL20DeprecatedFeatures", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SplineAnimation", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "StateTest", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "StateInterpolation", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "StateSubmission", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "Structure", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "StructureLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SubRegionLayout", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SyncbaseTiming", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SyncBehavior", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SyncBehaviorDefault", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "SyncMaster", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "TextMotion", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "TextStyling", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "TimeContainerAttributes", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "TimeManipulations", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "TransitionModifiers", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "UserState", x_smil_3 },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP_SMIL_30 "WallclockTiming", x_smil_3 },
 
     // https://metacpan.org/pod/XML::CommonNS
     { { XHTML_2_0 }, { HTML_UNDEF }, HTTP_W3 "/2006/06/xhtml", x_xhtml_2 },
@@ -8573,6 +9054,8 @@ struct symbol_entry < html_version, e_xmlns > xmlns_symbol_table [] =
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS_W3 "/2001/xml-events", x_xmlevents },
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTP PURL_ORG "/dc/elements/1.1/", x_dc },
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS PURL_ORG "/dc/elements/1.1/", x_dc },
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTP PURL_ORG "/metadata/dublin_core#", x_dc }, // SMIL
+    { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS PURL_ORG "/metadata/dublin_core#", x_dc }, // SMIL
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTP PURL_ORG "/vocab/relationship/", x_rel },
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTPS PURL_ORG "/vocab/relationship/", x_rel },
     { { XHTML_1_0 }, { HTML_UNDEF }, HTTP PURL_ORG "/net/rssmodules/blogcomments/", x_comments },
@@ -8795,6 +9278,8 @@ void enum_init (nitpick& nits)
     INIT_ENUM (align3);
     INIT_ENUM (alignment_baseline);
     INIT_ENUM (alignplus);
+    INIT_ENUM (analysis);
+    INIT_ENUM (anim_timing);
     INIT_ENUM (aria_current);
     INIT_ENUM (aria_popup);
     INIT_ENUM (as);
@@ -8817,6 +9302,7 @@ void enum_init (nitpick& nits)
     INIT_ENUM (command2);
     INIT_ENUM (container_condition);
     INIT_ENUM (copy);
+    INIT_ENUM (cpu);
     INIT_ENUM (cr_fileproperty);
     INIT_ENUM (crossout);
     INIT_ENUM (crs_whitebalance);
@@ -8963,9 +9449,11 @@ void enum_init (nitpick& nits)
     INIT_ENUM (display_align);
     INIT_ENUM (dominantbaseline);
     INIT_ENUM (enterkeyhint);
+    INIT_ENUM (environment);
     INIT_ENUM (evt_action);
     INIT_ENUM (figalign);
     INIT_ENUM (filter_in);
+    INIT_ENUM (fit);
     INIT_ENUM (font_enum);
     INIT_ENUM (fontname);
     INIT_ENUM (font_variant_2);
@@ -9070,6 +9558,7 @@ void enum_init (nitpick& nits)
     INIT_ENUM (recipe_special);
     INIT_ENUM (recipe_time);
     INIT_ENUM (referrer);
+    INIT_ENUM (regalign);
     INIT_ENUM (rendering_in_tents);
     INIT_FIXED_ENUM (report, rcb_max);
     INIT_ENUM (rfc822_zone);
@@ -9091,6 +9580,8 @@ void enum_init (nitpick& nits)
     INIT_ENUM (shape_rendering);
     INIT_ENUM (smei);
     INIT_ENUM (smil_version);
+    INIT_ENUM (smilclipmetric);
+    INIT_ENUM (smilevent);
     INIT_ENUM (smilfill);
     INIT_ENUM (speculationrules);
     INIT_ENUM (ssi);
@@ -9119,10 +9610,13 @@ void enum_init (nitpick& nits)
     INIT_ENUM (tblri);
     INIT_ENUM (text_decoration);
     INIT_ENUM (text_rendering);
+    INIT_ENUM (timeaction);
     INIT_ENUM (tld);
     INIT_ENUM (transform_anim);
     INIT_ENUM (transformbehaviour);
     INIT_ENUM (transform_fn);
+    INIT_ENUM (transition_subtype);
+    INIT_ENUM (transition_type);
     INIT_ENUM (turbulence_type);
     INIT_ENUM (unicode_bidi);
     INIT_ENUM (unit);
@@ -9144,6 +9638,8 @@ void enum_init (nitpick& nits)
     INIT_ENUM (weekday_english_short);
     INIT_ENUM (whitespace);
     INIT_ENUM (writingmode);
+    INIT_ENUM (xlinktype);
+    INIT_ENUM (xlshow);
     INIT_ENUM (xmlns);
     INIT_ENUM (xmpdm_audio_channel);
     INIT_ENUM (xmpdm_audio_sample);
@@ -9207,6 +9703,8 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (align3);
         RETURN_SIZE (alignment_baseline);
         RETURN_SIZE (alignplus);
+        RETURN_SIZE (analysis);
+        RETURN_SIZE (anim_timing);
         RETURN_SIZE (aria_current);
         RETURN_SIZE (aria_popup);
         RETURN_SIZE (as);
@@ -9229,6 +9727,7 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (command2);
         RETURN_SIZE (container_condition);
         RETURN_SIZE (copy);
+        RETURN_SIZE (cpu);
         RETURN_SIZE (cr_fileproperty);
         RETURN_SIZE (crossout);
         RETURN_SIZE (crs_whitebalance);
@@ -9374,9 +9873,11 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (display_align);
         RETURN_SIZE (dominantbaseline);
         RETURN_SIZE (enterkeyhint);
+        RETURN_SIZE (environment);
         RETURN_SIZE (evt_action);
         RETURN_SIZE (figalign);
         RETURN_SIZE (filter_in);
+        RETURN_SIZE (fit);
         RETURN_SIZE (font_enum);
         RETURN_SIZE (fontname);
         RETURN_SIZE (font_variant_2);
@@ -9481,6 +9982,7 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (recipe_special);
         RETURN_SIZE (recipe_time);
         RETURN_SIZE (referrer);
+        RETURN_SIZE (regalign);
         RETURN_SIZE (rendering_in_tents);
         RETURN_SIZE (rfc822_zone);
         case t_report : return rcb_max;
@@ -9502,6 +10004,8 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (shape_rendering);
         RETURN_SIZE (smei);
         RETURN_SIZE (smil_version);
+        RETURN_SIZE (smilclipmetric);
+        RETURN_SIZE (smilevent);
         RETURN_SIZE (smilfill);
         RETURN_SIZE (speculationrules);
         RETURN_SIZE (ssi);
@@ -9530,10 +10034,13 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (tblri);
         RETURN_SIZE (text_decoration);
         RETURN_SIZE (text_rendering);
+        RETURN_SIZE (timeaction);
         RETURN_SIZE (tld);
         RETURN_SIZE (transform_anim);
         RETURN_SIZE (transformbehaviour);
         RETURN_SIZE (transform_fn);
+        RETURN_SIZE (transition_subtype);
+        RETURN_SIZE (transition_type);
         RETURN_SIZE (turbulence_type);
         RETURN_SIZE (unicode_bidi);
         RETURN_SIZE (unit);
@@ -9555,6 +10062,8 @@ void enum_init (nitpick& nits)
         RETURN_SIZE (weekday_english_short);
         RETURN_SIZE (whitespace);
         RETURN_SIZE (writingmode);
+        RETURN_SIZE (xlinktype);
+        RETURN_SIZE (xlshow);
         RETURN_SIZE (xmlns);
         RETURN_SIZE (xmpdm_audio_channel);
         RETURN_SIZE (xmpdm_audio_sample);

@@ -1,4 +1,4 @@
--Y 1 -f ../toast/type/rsl/rsl.conf
+-Y 1 -7 dec25 -f ../toast/type/rsl/rsl.conf
 
 PASS ../toast/type/rsl/catalogue.rss
 2 rss_missing_child

@@ -1,0 +1,12 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <switch>
+    <audio src="non-baseline-format-object" />
+    <audio src="baseline-format-object" />
+  </switch>
+
+</body>
+</smil>

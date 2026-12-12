@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -154,16 +154,6 @@ public:
     {   stats_.mark_meta (mn, val); }
     void dcl (const e_id_category cid, const ::std::string& s, const ::std::size_t n = 1)
     {   stats_.dcl (cid, s, n); }
-/*    void dcl_class (const ::std::string& s, const ::std::size_t n = 1)
-    {   stats_.dcl_class (s, n); }
-    void dcl_custom_prop (const ::std::string& s, const ::std::size_t n = 1)
-    {   stats_.dcl_custom_prop (s, n); }
-    void dcl_id (const ::std::string& s, const ::std::size_t n = 1)
-    {   stats_.dcl_id (s, n); }
-    void dcl_element_class (const ::std::string& s, const ::std::size_t n = 1)
-    {   stats_.dcl_element_class (s, n); }
-    void dcl_element_id (const ::std::string& s, const ::std::size_t n = 1)
-    {   stats_.dcl_element_id (s, n); } */
     void mark_font (const ::std::string& s, const ::std::size_t n = 1)
     {   stats_.mark_font (s, n); }
     void mark_str (const e_gsstr gst, const ::std::string& s)

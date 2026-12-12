@@ -1,7 +1,7 @@
 USAGE NOTES
 static site checker
 https://dylanharris.org/ssc/
-(c) 2020-2026 Dylan Harris
+(c) 2020-2027 Dylan Harris
 
 
 Running SSC
@@ -348,7 +348,7 @@ root=~/www/live
 file=~/www/live.ndx
 ignore=inc
 info=
-msg=arts & ego (c) 1978-2026 dylan harris
+msg=arts & ego (c) 1978-2027 dylan harris
 
 [site]
 domain=dylanharris.org

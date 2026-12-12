@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -639,9 +639,15 @@ property_name namtab [] =
     { "dataType", s_croissant, cp_datatype, },
     { "delimiter", s_croissant, cp_delimiter, },
     { "distribution", s_croissant, cp_distribution, },
+    { "environment", s_croissant, cp_environment, },
     { "equivalentProperty", s_croissant, cp_equivalentproperty, },
+    { "evaluationedSolution", s_croissant, cp_evaluatedsolution, },
+    { "evaluation", s_croissant, cp_evaluation, },
+    { "evaluationResults", s_croissant, cp_evaluationresults, },
     { "examples", s_croissant, cp_examples, },
     { "excludes", s_croissant, cp_excludes, },
+    { "execution", s_croissant, cp_execution, },
+    { "expectedMetric", s_croissant, cp_expectedmetric },
     { "extract", s_croissant, cp_extract, },
     { "field", s_croissant, cp_field, },
     { "fileExtension", s_croissant, cp_fileextension, },
@@ -649,14 +655,19 @@ property_name namtab [] =
     { "fileProperty", s_croissant, cp_fileproperty, },
     { "fileSet", s_croissant, cp_fileset, },
     { "format", s_croissant, cp_format, },
+    { "implementation", s_croissant, cp_implementation, },
     { "includes", s_croissant, cp_includes, },
+    { "input", s_croissant, cp_input, },
     { "isArray", s_croissant, cp_isarray, },
     { "isEnumeration", s_croissant, cp_isenumeration },
     { "isLiveDataset", s_croissant, cp_islivedataset, },
     { "jsonPath", s_croissant, cp_jsonpath, },
     { "jsonQuery", s_croissant, cp_jsonquery, },
     { "key", s_croissant, cp_key, },
+    { "lowerIsBetter", s_croissant, cp_lowerisbetter },
     { "md5", s_croissant, cp_md5, },
+    { "metric", s_croissant, cp_metric, },
+    { "output", s_croissant, cp_output, },
     { "parentField", s_croissant, cp_parentfield, },
     { "path", s_croissant, cp_path, },
     { "readLines", s_croissant, cp_readlines, },
@@ -666,10 +677,13 @@ property_name namtab [] =
     { "repeated", s_croissant, cp_repeated, },
     { "replace", s_croissant, cp_replace, },
     { "samplingRate", s_croissant, cp_samplingrate, },
+    { "schema", s_croissant, cp_schema, },
     { "sdVersion", s_croissant, cp_sdversion, },
     { "separator", s_croissant, cp_separator, },
     { "source", s_croissant, cp_source, },
     { "subField", s_croissant, cp_subfield, },
+    { "subTask", s_croissant, cp_subtask, },
+    { "tests", s_croissant, cp_tests, },
     { "transform", s_croissant, cp_transform, },
     { "unArchive", s_croissant, cp_unarchive, },
     { "value", s_croissant, cp_value, },

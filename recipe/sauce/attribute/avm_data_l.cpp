@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -47,8 +47,9 @@ hav_t havt_laplacian [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_layout [] =
-{   { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_layout, a_type, EP_SMIL },
-    SMIL_ATTRIBUTES (elem_layout),
+{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_layout, a_type, EP_SMIL },
+    SMIL_20_COMMON (elem_layout),
+    SMIL_20_CONTROL (elem_layout),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_layer [] =

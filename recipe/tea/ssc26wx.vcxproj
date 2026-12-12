@@ -40,6 +40,7 @@
     <ClInclude Include="..\heater\attribute\attribute.h" />
     <ClInclude Include="..\heater\attribute\attributes.h" />
     <ClInclude Include="..\heater\attribute\attribute_classes.h" />
+    <ClInclude Include="..\heater\attribute\attribute_constructor.h" />
     <ClInclude Include="..\heater\attribute\attr_state.h" />
     <ClInclude Include="..\heater\attribute\avm.h" />
     <ClInclude Include="..\heater\attribute\avm_data.h" />
@@ -102,6 +103,7 @@
     <ClInclude Include="..\heater\css\properties.h" />
     <ClInclude Include="..\heater\css\property.h" />
     <ClInclude Include="..\heater\css\property_classes.h" />
+    <ClInclude Include="..\heater\css\property_constructor.h" />
     <ClInclude Include="..\heater\css\rule.h" />
     <ClInclude Include="..\heater\css\rules.h" />
     <ClInclude Include="..\heater\css\selector.h" />
@@ -332,180 +334,52 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_1.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_10.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_11.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_12.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_2.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_3.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_4.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_5.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_6.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_7.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_8.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_9.cpp" />
     <ClCompile Include="..\sauce\attribute\attr_state.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_a.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_b.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_c.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_e.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_f1.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_f2.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_g.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_h.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_i.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_d.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_k.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_l.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_m1.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_m2.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_n.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_o.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_p.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_q.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_r.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_rdf.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_s.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_t1.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_t2.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_u.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_v.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_w.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_x.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
+    <ClCompile Include="..\sauce\attribute\avm.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_a.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_b.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_c.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_d.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_e.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_f1.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_f2.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_g.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_h.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_i.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_k.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_l.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_m1.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_m2.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_n.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_o.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_p.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_q.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_r.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_rdf.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_s.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_t1.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_t2.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_u.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_v.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_w.cpp" />
+    <ClCompile Include="..\sauce\attribute\avm_data_x.cpp" />
     <ClCompile Include="..\sauce\attribute\namespace.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
@@ -712,12 +586,30 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\property_constructor.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_1.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_10.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_11.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_12.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_13.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_14.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_15.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_16.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_17.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_18.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_19.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_2.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_20.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_21.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_22.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_23.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_3.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_4.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_5.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_6.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_7.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_8.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_9.cpp" />
     <ClCompile Include="..\sauce\css\rule.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
@@ -761,7 +653,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value.cpp" />
-    <ClCompile Include="..\sauce\css\value2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_0_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_2_9.cpp" />
     <ClCompile Include="..\sauce\css\value_types_a_1.cpp" />
@@ -827,7 +718,8 @@
     <ClCompile Include="..\sauce\css\value_types_d_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_d_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_d_3.cpp" />
-    <ClCompile Include="..\sauce\css\value_types_e.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_e_1.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_e_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_f_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_f_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_f_3.cpp" />
@@ -836,6 +728,7 @@
     <ClCompile Include="..\sauce\css\value_types_i_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_i_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_i_3.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_i_4.cpp" />
     <ClCompile Include="..\sauce\css\value_types_j_k.cpp" />
     <ClCompile Include="..\sauce\css\value_types_l_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_l_2.cpp" />
@@ -847,11 +740,13 @@
     <ClCompile Include="..\sauce\css\value_types_m_5.cpp" />
     <ClCompile Include="..\sauce\css\value_types_m_6.cpp" />
     <ClCompile Include="..\sauce\css\value_types_n.cpp" />
-    <ClCompile Include="..\sauce\css\value_types_o.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_o_1.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_o_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_3.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_4.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_p_5.cpp" />
     <ClCompile Include="..\sauce\css\value_types_r_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_r_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_r_3.cpp" />
@@ -14895,7 +14790,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
@@ -14950,7 +14845,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
@@ -15013,7 +14908,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
       <Profile>false</Profile>
@@ -15081,7 +14976,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
       <Profile>true</Profile>
@@ -15143,7 +15038,7 @@
       <SubSystem>Windows</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalOptions>/PDBCOMPRESS /pdbpagesize:8192 %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
@@ -15183,7 +15078,7 @@
       <SubSystem>Windows</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalOptions>/PDBCOMPRESS /pdbpagesize:8192 %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
@@ -15221,7 +15116,7 @@
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <SubSystem>Windows</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>
@@ -15263,7 +15158,7 @@
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <SubSystem>Windows</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -72,9 +72,11 @@ parentage parent_table [] =
     { { HTML_SVG11, 0, HE_SVG_11 }, { HTML_UNDEF }, elem_a, elem_altglyphdef },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_a, elem_animation, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_a, elem_audio, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_a, elem_brush, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_clippath },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_colour_profile },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_cursor },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_a, elem_excl, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_filter },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_font },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_font_face },
@@ -86,6 +88,7 @@ parentage parent_table [] =
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_mask },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_a, elem_par, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_pattern },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_a, elem_priorityclass, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_a, elem_ref, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_a, elem_script },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_a, elem_seq, EP_SMIL },
@@ -137,6 +140,7 @@ parentage parent_table [] =
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_altglyphdef, elem_glyphref },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_altglyphdef, elem_altglyphitem },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_altglyphitem, elem_glyphref },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_animation, elem_area, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animation, elem_discard },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animation, elem_handler },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animation, elem_switch },
@@ -144,6 +148,7 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animate, elem_handler },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_animate, elem_script },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animate, elem_switch },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_animate, elem_transitionfilter, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_animate, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animatecolour, elem_handler },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animatecolour, elem_switch },
@@ -158,6 +163,7 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_animatetransform, elem_switch },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_animatetransform, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_animation, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_animation, elem_param, EP_SMIL },
     { { HTML_MATH2, 0, 0, H2_MATH_2_3_4 }, { HTML_UNDEF }, elem_annotation_xml, elem_undefined },
     { { HTML_3_2 }, { HTML_JUN22 }, elem_applet, elem_param },
     { { HTML_3_2 }, { HTML_3_2 }, elem_applet, elem_undefined, 0, EF_32_TEXTIN },
@@ -244,9 +250,11 @@ parentage parent_table [] =
     { { HTML_ATOM }, { HTML_UNDEF }, elem_atom_summary, elem_div },
     { { HTML_ATOM }, { HTML_UNDEF }, elem_atom_title, elem_div },
     { { HTML_3_0 }, { HTML_3_0 }, elem_au, elem_undefined, 0, EF_3_TEXTIN },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_audio, elem_area, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_audio, elem_anchor, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_audio, elem_discard },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_audio, elem_handler },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_audio, elem_param, EP_SMIL },
     { { HTML_JUL10, 0, HE_NOT_SVG_12 }, { HTML_UNDEF }, elem_audio, elem_track },
     { { HTML_JUL07, 0, HE_NOT_SVG_12 }, { HTML_UNDEF }, elem_audio, elem_source },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_audio, elem_switch },
@@ -287,9 +295,10 @@ parentage parent_table [] =
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_animation, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_audio, EP_SMIL },
     { { HTML_3_0 }, { HTML_3_0 }, elem_body, elem_banner },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_body, elem_brush, EP_SMIL },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_body, elem_del },
     { { HTML_2_0 }, { HTML_2_0 }, elem_body, elem_dl },
-    { { HTML_1_0 }, { HTML_PLUS }, elem_body, elem_faux_char },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_body, elem_excl, EP_SMIL },
     { { HTML_1_0 }, { HTML_PLUS }, elem_body, elem_faux_code },
     { { HTML_1_0 }, { HTML_PLUS }, elem_body, elem_faux_text },
     { { HTML_2_0 }, { HTML_2_0 }, elem_body, elem_hr },
@@ -298,12 +307,15 @@ parentage parent_table [] =
     { { XHTML_1_0 }, { XHTML_2_0 }, elem_body, elem_math },
     { { HTML_2_0 }, { HTML_2_0 }, elem_body, elem_p },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_par, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_body, elem_priorityclass, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_body, elem_rect, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_ref, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_seq, EP_SMIL },
     { { HTML_3_0 }, { HTML_3_0 }, elem_body, elem_spot },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_switch, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_text, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_textstream, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_body, elem_transition, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_body, elem_video, EP_SMIL },
     { { HTML_1_0 }, { HTML_1_0 }, elem_body, elem_undefined, 0, EF_EMPH | EF_HEAD | EF_PRE | EF_BODY | EF_LL },
     { { HTML_PLUS }, { HTML_PLUS }, elem_body, elem_undefined, 0, EF_HEAD | EF_BLOK | EF_LIST | EF_PARA | EF_TEXT | EF_MISC | EF_EMPH },
@@ -323,6 +335,9 @@ parentage parent_table [] =
     { { HTML_3_0 }, { HTML_3_0 }, elem_bq, elem_form },
     { { HTML_3_0 }, { HTML_3_0 }, elem_bq, elem_credit },
     { { HTML_3_0 }, { HTML_3_0 }, elem_bq, elem_undefined, 0, EF_3_BODYIN },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_brush, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_brush, elem_area, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_brush, elem_param, EP_SMIL },
     { { HTML_3_0 }, { HTML_3_0 }, elem_bt, elem_undefined, 0, EF_3_MATHIN },
     { { HTML_4_0 }, { HTML_UNDEF }, elem_button, elem_a, DENY },
     { { XHTML_1_0 }, { HTML_UNDEF }, elem_button, elem_button, DENY },
@@ -401,9 +416,10 @@ parentage parent_table [] =
     { { HTML_JUL05 }, { HTML_DEC05 }, elem_commandset, elem_commandset },
     { { HTML_MATH2, 0, 0, H2_MATH_2_3_4 }, { HTML_UNDEF }, elem_condition, elem_undefined, 0, EF_M_CONTENTEXPR },
     { { XHTML_1_0 }, { HTML_UNDEF }, elem_condition, elem_undefined, 0, EF_M_CONTENTEXPR },
-    { { HTML_SVG10, 0, HE_SVG_10_11_FULL }, { HTML_UNDEF }, elem_cursor, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_3_0 }, { HTML_3_0 }, elem_credit, elem_undefined, 0, EF_3_TEXTIN },
+    { { HTML_SVG10, 0, HE_SVG_10_11_FULL }, { HTML_UNDEF }, elem_cursor, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_TAGS }, { HTML_UNDEF }, elem_custom, elem_undefined },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_customattributes, elem_customtest },
     { { HTML_MATH2, 0, 0, H2_MATH_2_3_4 }, { HTML_UNDEF }, elem_csymbol, elem_mglyph },
     { { XHTML_1_0 }, { HTML_UNDEF }, elem_csymbol, elem_undefined, 0, EF_M_PRESINCONTENT },
     { { HTML_JAN12 }, { HTML_UNDEF }, elem_data, elem_undefined, 0, EF_5_PHRASE },
@@ -537,12 +553,22 @@ parentage parent_table [] =
     { { HTML_4_0 }, { XHTML_1_1 }, elem_em, elem_undefined, 0, EF_4_INLINE },
     { { XHTML_2_0 }, { XHTML_2_0 }, elem_em, elem_undefined, 0, EF_X2_TEXT },
     { { HTML_JAN05 }, { HTML_UNDEF }, elem_em, elem_undefined, 0, EF_5_PHRASE },
-    { { HTML_GML }, { HTML_UNDEF }, elem_gml_envelope, elem_gml_lowercorner },
-    { { HTML_GML }, { HTML_UNDEF }, elem_gml_envelope, elem_gml_uppercorner },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_a, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_animation, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_audio, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_brush, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_img, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_par, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_priorityclass, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_ref, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_seq, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_switch, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_text, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_textstream, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_excl, elem_video, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_extensiondefs, elem_script },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_extensiondefs, elem_elementdef },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_extensiondefs, elem_defs },
-    { { HTML_GML }, { HTML_UNDEF }, elem_gml_exterior, elem_gml_linearring },
     { { HTML_1_0, HV_NOTPLUS }, { HTML_UNDEF }, elem_faux_document, elem_html },
     { { HTML_ATOM }, { HTML_UNDEF }, elem_faux_document, elem_atom_feed },
     { { HTML_RDF10 }, { HTML_UNDEF }, elem_faux_document, elem_rdf_rdf },
@@ -797,6 +823,10 @@ parentage parent_table [] =
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_g, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_DESC | EF_SVG_SHAPE | EF_SVG_PSGRAD | EF_SVG_STR },
     { { HTML_GEO }, { HTML_UNDEF }, elem_geo_point, elem_geo_lat },
     { { HTML_GEO }, { HTML_UNDEF }, elem_geo_point, elem_geo_long },
+    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_envelope },
+    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_linestring },
+    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_point },
+    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_polygon },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_glyph, elem_a },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_glyph, elem_altglyph },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_glyph, elem_clippath },
@@ -819,8 +849,13 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_glyph, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_SVG11, 0, HE_SVG_11 }, { HTML_UNDEF }, elem_glyphref, elem_glyphref },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_glyphref, elem_altglyphitem },
+    { { HTML_GML }, { HTML_UNDEF }, elem_gml_envelope, elem_gml_lowercorner },
+    { { HTML_GML }, { HTML_UNDEF }, elem_gml_envelope, elem_gml_uppercorner },
+    { { HTML_GML }, { HTML_UNDEF }, elem_gml_exterior, elem_gml_linearring },
     { { HTML_GML }, { HTML_UNDEF }, elem_gml_linearring, elem_gml_poslist },
     { { HTML_GML }, { HTML_UNDEF }, elem_gml_linestring, elem_gml_poslist },
+    { { HTML_GML }, { HTML_UNDEF }, elem_gml_point, elem_gml_pos },
+    { { HTML_GML }, { HTML_UNDEF }, elem_gml_polygon, elem_gml_exterior },
     { { XHTML_2_0 }, { XHTML_2_0 }, elem_h, elem_undefined, 0, EF_X2_TEXT },
     { { HTML_PLUS }, { HTML_PLUS }, elem_h1, elem_undefined, 0, EF_EMPH },
     { { HTML_2_0 }, { HTML_2_0 }, elem_h1, elem_undefined, 0, EF_TEXT | EF_PHRASE | EF_FONT },
@@ -866,7 +901,10 @@ parentage parent_table [] =
     { { XHTML_2_0 }, { XHTML_2_0 }, elem_head, elem_listener },
     { { HTML_3_0 }, { HTML_3_0 }, elem_head, elem_range },
     { { HTML_JAN05 }, { HTML_OCT07 }, elem_head, elem_noscript, DENY },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_head, elem_meta, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_head, elem_metadata, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_head, elem_switch, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_head, elem_transition, EP_SMIL },
     { { HTML_1_0 }, { HTML_UNDEF }, elem_head, elem_undefined, 0, EF_METADATA },
     { { HTML_JAN05 }, { HTML_UNDEF }, elem_header, elem_footer, DENY },
     { { HTML_JAN05 }, { HTML_UNDEF }, elem_header, elem_header, DENY },
@@ -917,7 +955,10 @@ parentage parent_table [] =
     { { HTML_PLUS }, { HTML_PLUS }, elem_image, elem_undefined, 0, EF_TEXT | EF_MISC | EF_EMPH },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_image, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_DESC },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_img, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_img, elem_area, EP_SMIL },
     { { XHTML_2_0 }, { XHTML_2_0 }, elem_img, elem_caption },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_img, elem_param, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_img, elem_transitionfilter, EP_SMIL },
     { { XHTML_2_0 }, { XHTML_2_0 }, elem_img, elem_undefined, 0, EF_X2_TEXT },
     { { HTML_3_0 }, { HTML_3_0 }, elem_ins, elem_undefined, 0, EF_3_TEXTIN },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_ins, elem_undefined, 0, EF_4_FLOW },
@@ -939,7 +980,9 @@ parentage parent_table [] =
     { { XHTML_1_0 }, { HTML_UNDEF }, elem_lambda, elem_undefined, 0, EF_M_CONTENTEXPR },
     { { HTML_3_0 }, { HTML_UNDEF }, elem_lang, elem_undefined, 0, EF_3_TEXTIN },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_layout, elem_region, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_layout, elem_regpoint, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_layout, elem_root_layout, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_layout, elem_toplayout, EP_SMIL },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_legend, elem_undefined, 0, EF_4_INLINE },
     { { HTML_JAN05 }, { HTML_UNDEF }, elem_legend, elem_undefined, 0, EF_5_PHRASE },
     { { HTML_5_2, HV_W3 }, { HTML_5_3 }, elem_legend, elem_undefined, 0, EF_HEAD },
@@ -1078,6 +1121,7 @@ parentage parent_table [] =
     { { HTML_JAN05 }, { HTML_DEC05 }, elem_menulabel, elem_undefined, 0, EF_5_FLOW },
     { { HTML_MATH1 }, { HTML_UNDEF }, elem_merror, elem_undefined, 0, EF_M_PRESEXPR },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_metadata, elem_undefined },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_metadata, elem_rdf_rdf, EP_SMIL },
     { { HTML_JUL06 }, { HTML_UNDEF }, elem_meter, elem_meter, DENY },
     { { HTML_JUL06 }, { HTML_UNDEF }, elem_meter, elem_undefined, 0, EF_5_PHRASE },
     { { HTML_MATH1, 0, 0, H2_MATHML }, { HTML_UNDEF }, elem_mfenced, elem_undefined, 0, EF_M_PRESEXPR },
@@ -1281,17 +1325,20 @@ parentage parent_table [] =
     { { HTML_JAN05 }, { HTML_UNDEF }, elem_p, elem_undefined, 0, EF_5_PHRASE },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_page, elem_undefined, 0, EF_SVG_GRAPH },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_pageset, elem_page },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_a, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_animation, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_audio, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_img, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_par, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_ref, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_seq, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_switch, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_text, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_textstream, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, elem_video, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_a, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_animation, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_audio, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_par, elem_brush, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_par, elem_excl, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_img, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_par, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_par, elem_priorityclass, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_ref, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_seq, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_switch, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_text, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_textstream, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, elem_video, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_pattern, elem_a },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_pattern, elem_altglyphdef },
     { { HTML_SVG20, 0, HE_SVG_20 }, { HTML_UNDEF }, elem_pattern, elem_audio },
@@ -1334,7 +1381,6 @@ parentage parent_table [] =
     { { HTML_JUL14, HV_NOT50 }, { HTML_UNDEF }, elem_picture, elem_script },
     { { HTML_JUL14, HV_NOT50 }, { HTML_UNDEF }, elem_picture, elem_template },
     { { HTML_TAGS }, { HTML_UNDEF }, elem_plaintext, elem_undefined },
-    { { HTML_GML }, { HTML_UNDEF }, elem_gml_point, elem_gml_pos },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_polyline, elem_clippath },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_polyline, elem_discard },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_polyline, elem_handler },
@@ -1355,7 +1401,6 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_polygon, elem_switch },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_polygon, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_DESC },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_polygon, elem_undefined, 0, EF_SVG_PSGRAD },
-    { { HTML_GML }, { HTML_UNDEF }, elem_gml_polygon, elem_gml_exterior },
     { { HTML_1_0 }, { HTML_2_0 }, elem_pre, elem_a },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_pre, elem_applet, DENY },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_pre, elem_basefont, DENY },
@@ -1382,6 +1427,19 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, elem_switch },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_PLUS }, { HTML_PLUS }, elem_printed, elem_undefined, 0, EF_TEXT | EF_MISC | EF_EMPH },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_a, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_animation, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_audio, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_brush, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_img, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_par, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_priorityclass, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_ref, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_seq, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_switch, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_text, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_textstream, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, elem_video, EP_SMIL },
     { { HTML_JUL06 }, { HTML_UNDEF }, elem_progress, elem_progress, DENY },
     { { HTML_JUL06 }, { HTML_UNDEF }, elem_progress, elem_undefined, 0, EF_5_PHRASE },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_prototype, elem_undefined },
@@ -1434,6 +1492,7 @@ parentage parent_table [] =
     { { HTML_RDF10, 0, HE_RDF }, { HTML_UNDEF }, elem_rdf_rdf, elem_undefined, 0, EF_RDF },
     { { HTML_RDF10, 0, HE_RDF }, { HTML_UNDEF }, elem_rdf_resource, elem_undefined },
     { { HTML_RDF10, 0, HE_RDF }, { HTML_UNDEF }, elem_rdf_seq, elem_undefined, 0, EF_RDF },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL }, { HTML_UNDEF }, elem_rect, elem_animate, EP_SMIL },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_rect, elem_clippath },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_rect, elem_discard },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_rect, elem_handler },
@@ -1444,7 +1503,10 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_rect, elem_switch },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_rect, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_DESC },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_rect, elem_undefined, 0, EF_SVG_PSGRAD },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_ref, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_ref, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_ref, elem_area, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_ref, elem_param, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_region, elem_region, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_refcontent, elem_undefined, 0, EF_SVG_DESC },
     { { XHTML_1_0 }, { HTML_UNDEF }, elem_reln, elem_undefined, 0, EF_M_CONTENTEXPR },
     { { HTML_PLUS }, { HTML_PLUS }, elem_removed, elem_undefined, 0, EF_TEXT | EF_MISC | EF_EMPH },
@@ -1625,17 +1687,20 @@ parentage parent_table [] =
     { { HTML_MATH1 }, { HTML_UNDEF }, elem_semantics, elem_annotation },
     { { HTML_MATH1 }, { HTML_UNDEF }, elem_semantics, elem_annotation_xml },
     { { HTML_MATH1 }, { HTML_UNDEF }, elem_semantics, elem_undefined, 0, EF_M_CONTENTEXPR },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_a, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_animation, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_audio, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_img, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_par, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_ref, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_seq, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_switch, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_text, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_textstream, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, elem_video, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_a, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_animation, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_audio, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_seq, elem_brush, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_seq, elem_excl, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_img, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_par, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_seq, elem_priorityclass, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_ref, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_seq, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_switch, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_text, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_textstream, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, elem_video, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_set, elem_handler },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_set, elem_script },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_set, elem_switch },
@@ -1727,29 +1792,32 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12_20 }, { HTML_UNDEF }, elem_svg, elem_video },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_svg, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_DESC | EF_SVG_SHAPE | EF_SVG_PSGRAD | EF_SVG_STR },
     { { HTML_SVG11, 0, HE_SVG_11_2 }, { HTML_UNDEF }, elem_switch, elem_a },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_a, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_animation, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_a, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_animation, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12_20 }, { HTML_UNDEF }, elem_switch, elem_audio },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_audio, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_audio, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_switch, elem_brush, EP_SMIL },
     { { HTML_SVG20, 0, HE_SVG_20 }, { HTML_UNDEF }, elem_switch, elem_canvas },
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_switch, elem_foreignobject },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_switch, elem_g },
     { { HTML_SVG20, 0, HE_SVG_20 }, { HTML_UNDEF }, elem_switch, elem_iframe },
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_switch, elem_image },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_img, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_layout, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_par, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_ref, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_seq, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_switch, elem_excl, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_img, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_layout, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_par, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_switch, elem_priorityclass, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_ref, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_seq, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_switch, elem_svg },
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_switch, elem_switch },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_switch, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_switch, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_switch, elem_text },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_text, EP_SMIL },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_textstream, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_switch, elem_use },
     { { HTML_SVG12, 0, HE_SVG_12_20 }, { HTML_UNDEF }, elem_switch, elem_video },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_switch, elem_video, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_switch, elem_video, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_switch, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_DESC | EF_SVG_SHAPE },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_switch, elem_undefined, 0, EF_SVG_ANIM | EF_SVG_SHAPE },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_switch, elem_undefined },
@@ -1831,12 +1899,14 @@ parentage parent_table [] =
     { { HTML_JAN17 }, { HTML_UNDEF }, elem_template, elem_undefined },
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_text, elem_a },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_text, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_text, elem_area, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_text, elem_xa },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, elem_clippath },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_text, elem_discard },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_text, elem_handler },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, elem_marker },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, elem_mask },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_text, elem_param, EP_SMIL },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, elem_script },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_text, elem_style },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_text, elem_switch },
@@ -1866,6 +1936,8 @@ parentage parent_table [] =
     { { HTML_SVG10, 0, HE_SVG_10_11_2 }, { HTML_UNDEF }, elem_textpath, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_textpath, elem_undefined, 0, EF_SVG_PSGRAD },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_textstream, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_textstream, elem_area, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_textstream, elem_param, EP_SMIL },
     { { HTML_2_0 }, { HTML_UNDEF }, elem_tfoot, elem_tr },
     { { HTML_JUL13 }, { HTML_UNDEF }, elem_tfoot, elem_undefined, 0, EF_5_SCRIPT },
     { { HTML_JAN05 }, { HTML_UNDEF }, elem_th, elem_footer, DENY },
@@ -1888,12 +1960,15 @@ parentage parent_table [] =
     { { HTML_PLUS }, { HTML_PLUS }, elem_title, elem_undefined, 0, EF_EMPH },
     { { HTML_SVG11, 0, HE_SVG_11_2 }, { HTML_UNDEF }, elem_title, elem_undefined },
     { { XHTML_2_0 }, { XHTML_2_0 }, elem_title, elem_undefined, 0, EF_X2_TEXT },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_toplayout, elem_region, EP_SMIL },
     { { HTML_2_0 }, { HTML_UNDEF }, elem_tr, elem_tr, DENY },
     { { HTML_2_0 }, { HTML_UNDEF }, elem_tr, elem_td },
     { { HTML_2_0 }, { HTML_UNDEF }, elem_tr, elem_th },
     { { HTML_JUL13 }, { HTML_UNDEF }, elem_tr, elem_undefined, 0, EF_5_SCRIPT },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_JUN22 }, elem_transformer, elem_param },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transformer, elem_undefined, 0, EF_SVG_DESC },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, elem_param, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, elem_param, EP_SMIL },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_tref, elem_animate },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_tref, elem_animatecolour },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_tref, elem_set },
@@ -1965,50 +2040,51 @@ parentage parent_table [] =
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_vectoreffect, elem_veunion },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_vepath, elem_vepathref },
     { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_video, elem_anchor, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_video, elem_area, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, elem_discard },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, elem_handler },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_video, elem_param, EP_SMIL },
     { { HTML_JUL07, 0, HE_NOT_SVG_12 }, { HTML_UNDEF }, elem_video, elem_source },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, elem_switch },
     { { HTML_JUL10, 0, HE_NOT_SVG_12 }, { HTML_UNDEF }, elem_video, elem_track },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_video, elem_transitionfilter, EP_SMIL },
     { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_video, elem_undefined, 0, EF_SVG_DESC | EF_SVG_ANIM },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_view, elem_script },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_view, elem_style },
     { { HTML_SVG10, 0, HE_SVG_10_11 }, { HTML_UNDEF }, elem_view, elem_undefined, 0, EF_SVG_DESC },
     { { HTML_SVG20, 0, HE_SVG_2 }, { HTML_UNDEF }, elem_view, elem_undefined, 0, EF_SVG_DESC | EF_SVG_ANIM },
-    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_envelope },
-    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_linestring },
-    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_point },
-    { { HTML_GEORSS }, { HTML_UNDEF }, elem_georss_where, elem_gml_polygon },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_xa, elem_loc },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_xa, elem_undefined, EP_SVG_12_TRANS },
-
-    /*
- elem_gml_envelope, elem_gml_exterior, elem_gml_linearring, elem_gml_lowercorner, elem_gml_linestring, elem_gml_point,
-        elem_gml_pos, elem_gml_poslist, elem_gml_polygon, elem_gml_uppercorner   
-    */
-
     { { HTML_3_2 }, { HTML_UNDEF }, elem_undefined, elem_area, DENY },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_undefined, elem_animate, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_undefined, elem_animatecolour, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_undefined, elem_animatemotion, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_undefined, elem_customattributes, EP_SMIL },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_document, DENY },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_asp },
+    { { XHTML_1_0 }, { HTML_UNDEF }, elem_undefined, elem_faux_cdata, EP_SIMPLE },
+    { { HTML_1_0 }, { HTML_UNDEF }, elem_undefined, elem_faux_char, EP_SIMPLE },
+    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_char, EF_LIT | EF_LL | EF_BODY },
+    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_char, DENY },
+    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_code, EF_LIT | EF_LL | EF_BODY },
+    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_code, DENY },
+    { { HTML_1_0 }, { HTML_UNDEF }, elem_undefined, elem_faux_code, EP_SIMPLE },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_comment },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_doctype, DENY },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_php },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_question },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_ssi },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_stylesheet },
-    { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_whitespace },
-    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_char, EF_LIT | EF_LL | EF_BODY },
-    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_char, DENY },
-    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_code, EF_LIT | EF_LL | EF_BODY },
-    { { HTML_1_0 }, { HTML_1_0 }, elem_undefined, elem_faux_code, DENY },
     { { HTML_TAGS }, { HTML_1_0 }, elem_undefined, elem_faux_text, EF_LIT | EF_LL | EF_BODY },
     { { HTML_TAGS }, { HTML_1_0 }, elem_undefined, elem_faux_text, DENY },
     { { HTML_PLUS }, { HTML_PLUS }, elem_undefined, elem_faux_text, EF_TEXT | EF_MISC | EF_EMPH | EF_PARA | EF_LIST | EF_BLOK | EF_TABLE | EF_MATH },
-    { { XHTML_1_0 }, { HTML_UNDEF }, elem_undefined, elem_faux_cdata, EP_SIMPLE },
-    { { HTML_1_0 }, { HTML_UNDEF }, elem_undefined, elem_faux_char, EP_SIMPLE },
-    { { HTML_1_0 }, { HTML_UNDEF }, elem_undefined, elem_faux_code, EP_SIMPLE },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_text, EP_SIMPLE },
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_whitespace },
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_faux_xml },
     { { HTML_TAGS }, { HTML_UNDEF }, elem_undefined, elem_html },
+    { { HTML_4_0 }, { HTML_UNDEF }, elem_undefined, elem_noindex },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_undefined, elem_prefetch, EP_SMIL },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_undefined, elem_set, EP_SMIL },
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_undefined, elem_undefined } };
 
 typedef ::std::multimap < uint64_t, parentage > parentage_t;
@@ -2031,39 +2107,37 @@ void parentage_init (nitpick& nits)
 #endif // _MSC_VER
 
 bool is_permitted_parent_child (nitpick& nits, const html_version& v, const elem& self, const e_element seek, const elem& parent)
-{   parentage_t::const_iterator i = parents.find (parent_key (parent.get (), seek));
-    if (i != parents.cend ())
-        for ( ; (i != parents.cend ()) && (i -> second.parent_ == parent); ++i)
-            if (i -> second.child_ == seek)
-                if (does_apply < html_version > (v, i -> second.first_, i -> second.last_))
-                    if ((i -> second.categories_ == 0) || ((self.categories () & i -> second.categories_) != 0) || ((i -> second.categories_ & H2_MATH_C) != 0))
-                        if (    (! i -> second.first_.has_math_not_core ()) ||
-                                ((i -> second.first_.ext () & self.first ().ext () & context.html_ver ().ext ()) != 0) ||
-                                ((i -> second.first_.ext2 () & self.first ().ext2 () & context.html_ver ().ext2 ()) != 0))
-                        {   if (i -> second.flags_ == 0) return true;
-                            if ((i -> second.flags_ & DENY) != 0)
-                            {   nits.pick (nit_wrong_parent, es_error, ec_element, "<", parent.name (), "> cannot have a child <", self.name (), "> element"); return false; }
-                            if (! parent.is_unclosed (v)) return true;
-                            if ((i -> second.first_ > html_tags) || i -> second.last_.known ())
-                                nits.pick (nit_wrong_parent, es_error, ec_element, "<", self.name (), "> does not go inside <", parent.name (), "> in ", v.report ());
-                            else nits.pick (nit_wrong_parent, es_error, ec_element, "<", self.name (), "> does not go inside <", parent.name (), ">");
-                            break; }
+{   const auto range = parents.equal_range (parent_key (parent.get (), seek));
+    for (parentage_t::const_iterator i = range.first; i != range.second; ++i)
+        if (i -> second.child_ == seek)
+            if (does_apply < html_version > (v, i -> second.first_, i -> second.last_))
+                if ((i -> second.categories_ == 0) || ((self.categories () & i -> second.categories_) != 0) || ((i -> second.categories_ & H2_MATH_C) != 0))
+                    if (    (! i -> second.first_.has_math_not_core ()) ||
+                            ((i -> second.first_.ext () & self.first ().ext () & context.html_ver ().ext ()) != 0) ||
+                            ((i -> second.first_.ext2 () & self.first ().ext2 () & context.html_ver ().ext2 ()) != 0))
+                    {   if (i -> second.flags_ == 0) return true;
+                        if ((i -> second.flags_ & DENY) != 0)
+                        {   nits.pick (nit_wrong_parent, es_error, ec_element, "<", parent.name (), "> cannot have a child <", self.name (), "> element"); return false; }
+                        if (! parent.is_unclosed (v)) return true;
+                        if ((i -> second.first_ > html_tags) || i -> second.last_.known ())
+                            nits.pick (nit_wrong_parent, es_error, ec_element, "<", self.name (), "> does not go inside <", parent.name (), "> in ", v.report ());
+                        else nits.pick (nit_wrong_parent, es_error, ec_element, "<", self.name (), "> does not go inside <", parent.name (), ">");
+                        break; }
     return false; }
 
 bool is_permitted_parent_child (const html_version& v, const elem& self, const e_element seek, const elem& parent)
-{   parentage_t::const_iterator i = parents.find (parent_key (parent.get (), seek));
-    if (i != parents.cend ())
-        for ( ; (i != parents.cend ()) && (i -> second.parent_ == parent); ++i)
-            if (i -> second.child_ == seek)
-                if (does_apply < html_version > (v, i -> second.first_, i -> second.last_))
-                    if ((i -> second.categories_ == 0) || ((self.categories () & i -> second.categories_) != 0) || ((i -> second.categories_ & H2_MATH_C) != 0))
-                        if (    (! i -> second.first_.has_math_not_core ()) ||
-                                ((i -> second.first_.ext () & self.first ().ext () & context.html_ver ().ext ()) != 0) ||
-                                ((i -> second.first_.ext2 () & self.first ().ext2 () & context.html_ver ().ext2 ()) != 0))
-                        {   if (i -> second.flags_ == 0) return true;
-                            if ((i -> second.flags_ & DENY) != 0) return false;
-                            if (! parent.is_unclosed (v)) return true;
-                            break; }
+{   const auto range = parents.equal_range (parent_key (parent.get (), seek));
+    for (parentage_t::const_iterator i = range.first; i != range.second; ++i)
+        if (i -> second.child_ == seek)
+            if (does_apply < html_version > (v, i -> second.first_, i -> second.last_))
+                if ((i -> second.categories_ == 0) || ((self.categories () & i -> second.categories_) != 0) || ((i -> second.categories_ & H2_MATH_C) != 0))
+                    if (    (! i -> second.first_.has_math_not_core ()) ||
+                            ((i -> second.first_.ext () & self.first ().ext () & context.html_ver ().ext ()) != 0) ||
+                            ((i -> second.first_.ext2 () & self.first ().ext2 () & context.html_ver ().ext2 ()) != 0))
+                    {   if (i -> second.flags_ == 0) return true;
+                        if ((i -> second.flags_ & DENY) != 0) return false;
+                        if (! parent.is_unclosed (v)) return true;
+                        break; }
     return false; }
 
 bool is_permitted_parent (nitpick& nits, const html_version& v, const elem& self, const elem& parent)
@@ -2332,6 +2406,10 @@ e_element default_parent (const html_version& v, const elem& self, const elem& c
         case elem_animate :
         case elem_animatecolour :
         case elem_animatemotion :
+        case elem_prefetch :
+        case elem_transitionfilter :
+            if (v.smil ()) return elem_body;
+            return elem_svg;
         case elem_animatetransform :
         case elem_animation :
         case elem_circle :
@@ -2350,11 +2428,8 @@ e_element default_parent (const html_version& v, const elem& self, const elem& c
         case elem_pageset :
         case elem_polyline :
         case elem_polygon :
-        case elem_prefetch :
-        case elem_rect :
         case elem_refcontent :
         case elem_solidcolour :
-        case elem_transition :
         case elem_vectoreffect :
         case elem_view :
         case elem_use :
@@ -2466,6 +2541,10 @@ e_element default_parent (const html_version& v, const elem& self, const elem& c
             return elem_font_face;
         case elem_foreignobject :
             return elem_filter;
+        case elem_gml_pos :
+            return elem_gml_point;
+        case elem_gml_poslist :
+            return elem_gml_linestring;
         case elem_handler :
             return elem_use;
         case elem_image :
@@ -2603,10 +2682,6 @@ e_element default_parent (const html_version& v, const elem& self, const elem& c
         case elem_param :
             if (v.is_3 ()) return elem_applet;
             return elem_object;
-        case elem_gml_pos :
-            return elem_gml_point;
-        case elem_gml_poslist :
-            return elem_gml_linestring;
         case elem_prototype :
         case elem_traitdef :
         case elem_transformer :
@@ -2629,8 +2704,14 @@ e_element default_parent (const html_version& v, const elem& self, const elem& c
         case elem_rdf_parsetype :
         case elem_rdf_resource :
             return elem_rdf_rdf;
+        case elem_rect :
+        case elem_transition :
+            if (v.smil ()) return elem_body;
+            return elem_svg;
         case elem_region :
+        case elem_regpoint :
         case elem_root_layout :
+        case elem_toplayout :
             return elem_layout;
         case elem_rsl_amount :
         case elem_rsl_custom :

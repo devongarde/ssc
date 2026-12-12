@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -141,23 +141,14 @@ hav_t havt_separator [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_seq [] =
-{   { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_abstract, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_author, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_begin, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_copyright, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_dur, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_end, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_region, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_repeat, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_bitrate, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_captions, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_language, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_overdub_or_caption, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_required, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_screen_depth, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_system_screen_size, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_title, EP_SMIL },
-    SMIL_ATTRIBUTES (elem_seq),
+{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, a_endsync, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_seq, a_repeat, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, elem_seq, a_title, EP_SMIL },
+    SMIL_1_MOPART (elem_seq),
+    SMIL_20_CONTROL (elem_seq),
+    SMIL_20_MEDXTRA (elem_seq),
+    SMIL_20_TIMING (elem_seq),
+    SMIL_20_COMMON (elem_seq),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_set [] =
@@ -166,6 +157,12 @@ hav_t havt_set [] =
     { { HTML_SVG10, 0, HE_SVG }, { HTML_UNDEF }, elem_set, a_to },
     { { HTML_MATH2, 0, 0, H2_MATH_2_3_4 }, { HTML_UNDEF }, elem_set, a_type },
     MATH3_STANDARD_ATTRIBUTES (elem_set),
+    SMIL_20_MED (elem_set),
+    SMIL_20_MEDXTRA (elem_set),
+    SMIL_20_CONTROL (elem_set),
+    SMIL_20_ANIM (elem_set),
+    SMIL_20_TIMING (elem_set),
+    SMIL_20_COMMON (elem_set),
     SVG_ANIMATION_ATTRIBUTE_ATTRIBUTES (elem_set),
     SVG_ANIMATION_EVENT_ATTRIBUTES (elem_set),
     SVG_ANIMATION_TIMING_ATTRIBUTES (elem_set),
@@ -212,7 +209,9 @@ hav_t havt_small [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_smil [] =
-{   SMIL_ATTRIBUTES (elem_smil),
+{   { { XHTML_1_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_smil, a_xmlns },
+    SMIL_20_COMMON (elem_smil),
+    SMIL_20_CONTROL_PURE (elem_smil),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_solidcolour [] =
@@ -375,6 +374,7 @@ hav_t havt_switch [] =
     SVG_HTML_ATTRIBUTES (elem_switch),
     SVG_LANGSPACE_ATTRIBUTES_10 (elem_switch),
     SVG_PRESENTATION_ATTRIBUTES (elem_switch),
+    SMIL_20_CONTROL_PURE (elem_switch),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_symbol [] =

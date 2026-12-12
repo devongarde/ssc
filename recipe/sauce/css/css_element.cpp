@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -219,9 +219,9 @@ void css_element::parse (arguments& args, const int from, const int to, const bo
                 if (context.html_ver ().css_version () == css_1)
                     nits.pick (nit_css_version, es_error, ec_css, quote (wo), ": [...] requires CSS 2.0 or better");
                 else
-                {   if (context.print_profile ())
+                {   if (context.print_profile () && (context.analysis () >= anal_nov26))
                         nits.pick (nit_print_profile, ed_print_profile, "3. Selectors", es_warning, ec_css, "Attribute selectors may be ignored when printing");   
-                    if (context.tv_profile ())
+                    if (context.tv_profile () && (context.analysis () >= anal_nov26))
                         nits.pick (nit_profile, es_warning, ec_css, "Attribute selectors may be ignored by the CSS TV profile");   
                     decore_.emplace_back (args, b); }
                 i =  next_non_whitespace (args.t_, i, to);

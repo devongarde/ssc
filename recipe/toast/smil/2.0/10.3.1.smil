@@ -1,0 +1,175 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par>
+    <video id="vid" begin="-5s" dur="10s" src="movie.mpg" />
+    <audio begin="vid.begin+2s" dur="8s" src="sound.au" />
+  </par>
+
+  <ref begin="foo.activateEvent-8s" dur="3s" repeatCount="10" ...=""/>
+
+  <par>
+    <audio src="song1.au" begin="5s" dur="4s" />
+  </par>
+
+      <par>
+        <audio id="song1" src="song1.au" />
+        <img src="img1.jpg" begin="song1.begin+2s" />
+      </par>
+
+        <text id="show" ...="" />
+        <img begin="show.activateEvent" dur="3.5s" ...="" />
+
+
+    <video dur="media" end="click" src="movie.mpg" ...=""/>
+
+  <audio src="foo.au" dur="2s" repeatDur="10s"
+  end="foo.end" ...=""/>
+
+  <par>
+    <audio src="music.au" dur="20s" end="10s" ...="" />
+  </par>
+
+    <par>
+      <audio src="music.au" begin="gobtn.activateEvent" repeatDur="indefinite"
+      end="30s" ...="" />
+      <img src="foo.jpg" dur="40s" ...="" />
+    </par>
+
+    <img src="image.jpg" end="click" />
+
+    <seq>
+      <video dur="5s" repeatCount="3" end="activateEvent; next.activateEvent" ...=""/>
+      <video dur="5s" repeatCount="3" end="activateEvent; next.activateEvent" ...=""/>
+      <video dur="5s" repeatCount="3" end="activateEvent; next.activateEvent" ...=""/>
+      <video dur="5s" repeatCount="3" end="activateEvent; next.activateEvent" ...=""/>
+      <video dur="5s" repeatCount="3" end="activateEvent; next.activateEvent" ...=""/>
+    </seq>
+
+  <par >
+    <video id="video_of_15s" max="10s"...=""/>
+  </par>
+
+<par >
+  <video id="video_of_15s" repeatDur="indefinite" end="activateEvent" min="10s"...=""/>
+</par>
+
+<par end="foo.activateEvent" min="12s" >
+  <video id="video_of_15s" ...=""/>
+  <video id="video_of_10s" ...=""/>
+</par>
+
+<par endsync="first" min="12s" fill="freeze" >
+  <video id="video_of_15s" end="click" ...="">
+    <video id="video_of_10s" ...=""/>
+  </par>
+
+<par dur="5s" min="12s" >
+<video id="video_of_15s"/>
+<video id="video_of_10s" />
+</par>
+
+  <par>
+    <img id="img" begin="-5s" min="7s" dur="5s" ...=""/>
+  </par>
+
+  <par>
+    <img id="img" begin="-5s" min="4s" dur="2s" ...=""/>
+  </par>
+
+  <video id="foo" repeatCount="10" end="endVideo.click" ...="" />
+  <img id="endVideo" begin="foo.repeat(2)" ...=""/>
+
+  <audio src="3second_sound.au" repeatCount="0.5" />
+
+  <par dur="9s">
+    <audio src="3second_sound.au" repeatCount="100" />
+  </par>
+
+  <audio src="background.au" dur="2.5s" repeatCount="2" />
+
+  <audio src="3second_sound.au" repeatCount="2.5" />
+
+  <audio src="music.mp3" dur="2.5s" repeatDur="7s" />
+
+  <img src="foo.jpg" repeatCount="2" />
+  <img src="bar.png" dur="indefinite" repeatCount="2" />
+
+  <img src="foo.jpg" repeatDur="10s" />
+  <text src="intro.html" dur="indefinite" repeatDur="10s" />
+
+  <audio src="8second_sound.au" repeatDur="5s" />
+
+  <seq begin="5s" repeatCount="3" >
+    <img src="img1.jpg" dur="5s" />
+    <img src="img2.jpg" dur="4s" />
+    <img src="img3.jpg" dur="4s" />
+  </seq>
+
+    <par>
+      <img id="image" begin="user.activateEvent" min="7s" dur="5s"
+      restart="always" fill="freeze"...=""/>
+    </par>
+
+  <par endsync="last">
+    <video src="intro.mpg" begin= "5s" dur="30s" fill="freeze" />
+    <audio src="intro.au" begin= "2s" dur="40s"/>
+  </par>
+
+  <seq>
+    <video id="v1" fill="freeze" src...=""/>
+    <video id="v2" begin="2s" src...=""/>
+  </seq>
+
+    <img id="foo" begin="bar.activateEvent" end="bar.activateEvent"
+    restart="whenNotActive" ...="" />
+
+    <span begin="click" end="click" timeAction="class:highlight" restart="whenNotActive">
+      Click here to highlight. Click again to remove highlight.
+    </span>
+
+  <par>
+    <animation src="..." />
+    ...
+    <par id="speech" syncBehavior="canSlip" >
+      <video src="speech.mpg" syncBehavior="locked" />
+      <audio src="speech.au" syncBehavior="locked" />
+    </par>
+    ...
+  </par>
+
+  <span timeAction="visibility" begin="3s" dur="5s">
+    Show this text for a short period.
+  </span>
+
+  <ol timeContainer="seq" repeatDur="indefinite">
+    <li timeAction="display" dur="5s">
+      This is the first thing you will see.
+    </li>
+    <li timeAction="display" dur="5s">
+      You will see this second.
+    </li>
+    <li timeAction="display" dur="5s">
+      Last but not least, you will see this.
+    </li>
+  </ol>
+
+  <form ...="">
+    ...
+    <label for="select_red" begin="focus" dur="5s" timeAction="style"
+    style="color:red; font-weight:bold" >
+      Make things RED.
+    </label>
+    <input id="select_red" ...=""/>
+    <label for="select_green" begin="focus" dur="5s" timeAction="style"
+    style="color:green; font-weight:bold" >
+      Make things GREEN.
+    </label>
+    <input id="select_green" ...=""/>
+    ...
+  </form>
+
+    </body>
+</smil>

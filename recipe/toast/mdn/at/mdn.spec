@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/at/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/at/mdn.conf
 
 PASS ../toast/mdn/at/charset.html
 2 naughty_lang
@@ -31,7 +31,7 @@ PASS ../toast/mdn/at/font-feature-values.html
 
 PASS ../toast/mdn/at/font-palette-values.html
 2 naughty_lang
-5 fontname bad_import reputation http_error fontname fontname
+5 fontname bad_import reputation fontname fontname
 
 PASS ../toast/mdn/at/function.html
 2 naughty_lang

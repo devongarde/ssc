@@ -1,4 +1,4 @@
--Y 1 -f ../toast/css/5-sel/css.conf
+-Y 1 -7 dec25 -f ../toast/css/5-sel/css.conf
 
 PASS ../toast/css/5-sel/css-2.css
 5 property

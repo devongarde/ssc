@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -134,12 +134,12 @@ void element::examine_itemprop (const itemscope_ptr& itemscope, itemscope_ptr& v
                 {   if (itemscope -> note_itemprop (nits (), node_.version (), name, value, valuescope, *this)) return; }
                 else if (itemscope -> note_itemprop (nits (), node_.version (), name, value, is_link, *this)) return;
                 if (ancestral_attributes_.test (a_id))
-                    if (ancestral_attributes_.test (a_itemscope)) pick (nit_missing_itemtype, ed_jul20, "5.2.2 Items", es_comment, ec_schema, "if the ancestral ID is not referenced by an ITEMREF elsewhere, then ", quote (name), " may require an appropriate ancestral ITEMTYPE");
-                    else pick (nit_missing_itemtype, ed_jul20, "5.2.2 Items", es_info, ec_schema, "if an ancestral ID is not referenced by an ITEMREF, then ", quote (name), " requires an ancestral ITEMSCOPE, preferably with an ITEMTYPE");
-                else if (itemscope -> example ()) pick (nit_debug, es_comment, ec_schema, "with an ancestral example ITEMTYPE, am presuming the unrecognised ITEMPROP ", quote (name), " is valid");
-                else if (ancestral_attributes_.test (a_itemscope)) pick (nit_missing_itemtype, ed_jul20, "5.2.2 Items", es_comment, ec_schema, quote (name), " may require an appropriate ancestral ITEMTYPE");
-                else if (ancestral_attributes_.test (a_itemtype)) pick (nit_requires_itemscope, ed_jul20, "5.2.2 Items", es_warning, ec_schema, quote (name), " requires an appropriate ancestral ITEMSCOPE");
-                else pick (nit_requires_itemscope, ed_jul20, "5.2.2 Items", es_warning, ec_schema, quote (name), " requires an ancestral ITEMSCOPE, preferably with an ITEMTYPE"); } } }
+                    if (ancestral_attributes_.test (a_itemscope)) pick (nit_missing_itemtype, ed_jul20, "5.2.2 Items", es_comment, ec_ontology, "if the ancestral ID is not referenced by an ITEMREF elsewhere, then ", quote (name), " may require an appropriate ancestral ITEMTYPE");
+                    else pick (nit_missing_itemtype, ed_jul20, "5.2.2 Items", es_info, ec_ontology, "if an ancestral ID is not referenced by an ITEMREF, then ", quote (name), " requires an ancestral ITEMSCOPE, preferably with an ITEMTYPE");
+                else if (itemscope -> example ()) pick (nit_debug, es_comment, ec_ontology, "with an ancestral example ITEMTYPE, am presuming the unrecognised ITEMPROP ", quote (name), " is valid");
+                else if (ancestral_attributes_.test (a_itemscope)) pick (nit_missing_itemtype, ed_jul20, "5.2.2 Items", es_comment, ec_ontology, quote (name), " may require an appropriate ancestral ITEMTYPE");
+                else if (ancestral_attributes_.test (a_itemtype)) pick (nit_requires_itemscope, ed_jul20, "5.2.2 Items", es_warning, ec_ontology, quote (name), " requires an appropriate ancestral ITEMSCOPE");
+                else pick (nit_requires_itemscope, ed_jul20, "5.2.2 Items", es_warning, ec_ontology, quote (name), " requires an ancestral ITEMSCOPE, preferably with an ITEMTYPE"); } } }
 
 void element::examine_itemref (const itemscope_ptr& itemscope)
 {   if (icarus_) pick (nit_icarus, es_warning, ec_attribute, "Oh Momus, oh Icarus, why do you torment me so (with ITEMREF recursion)?");

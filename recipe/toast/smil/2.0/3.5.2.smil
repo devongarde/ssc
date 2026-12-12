@@ -1,0 +1,15 @@
+<smil>
+<head>
+</head>
+<body>
+  <rect ...="">
+    <set attributeName="stroke-width" to="5px"
+    begin="5s" dur="10s" fill="remove" />
+  </rect>
+  <text>
+    This will highlight if you mouse over it...
+    <set attributeName="class" to="highlight"
+    begin="mouseover" end="mouseout" />
+  </text>
+</body>
+</smil>

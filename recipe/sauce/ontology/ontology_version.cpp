@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -84,6 +84,8 @@ sh_t sh [] =  // latest first
     { common_tag, html_rdf_1_0_con },
     { content_schema, html_rdf_1_0 },
     { creative_commons, html_cc },
+    { croissant_1_103, html_croissant_1_103 },
+    { croissant_1_102, html_croissant_1_102 },
     { croissant_1_101, html_croissant_1_101 },
     { croissant_1_100, html_croissant_1_100 },
     { croissant_1_22, html_croissant_1_22 },
@@ -843,13 +845,21 @@ template < > bool ontology_detail < s_croissant > :: is_this_valid (const unsign
                     break; }
             break;
         case 1 :
-            return (mnr <= MAX_MINOR_CROISSANT_1) || (mnr == 100) || (mnr == 101);
+            switch (mnr)
+            {   case 100 :
+                case 101 :
+                case 102 :
+                case 103 :
+                    return true;
+                default :
+                    return (mnr <= MAX_MINOR_CROISSANT_1); }
+            break;
         default :
             break; }
     return false; }
 template < > ontology_version ontology_detail < s_croissant > :: from () noexcept { return ontology_version (s_croissant, 0, 2); }
-template < > int ontology_detail < s_croissant > :: count () noexcept { return 27; }
-template < > ontology_version ontology_detail < s_croissant > :: to () noexcept { return ontology_version (s_croissant, 1, 101); }
+template < > int ontology_detail < s_croissant > :: count () noexcept { return 29; }
+template < > ontology_version ontology_detail < s_croissant > :: to () noexcept { return ontology_version (s_croissant, 1, 103); }
 
 template < > bool ontology_detail < s_dc > :: is_this_valid (const unsigned short mjr, const unsigned short mnr, const flags_t , const flags_t ) noexcept
 {   if (mjr != 1) return false;
@@ -1407,7 +1417,7 @@ void ontology_version::init (nitpick& DEBUGONLY (nits))
 #ifdef _DEBUG
     for (int i = 1; i < s_error; ++i)
         if (mss.find (static_cast < e_ontology > (i)) == mss.cend ())
-            nits.pick ( nit_missing_ontology, es_catastrophic, ec_schema,
+            nits.pick ( nit_missing_ontology, es_catastrophic, ec_ontology,
                         "Corresponding HTML version for ontology ", i, " missing");
 #endif
     for (int i = 0; i < s_error; ++i) GSL_AT (va, i) = error_schema; }

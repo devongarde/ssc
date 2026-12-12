@@ -1,0 +1,11 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <transition id="myfire" type="superCool" subtype="fire">
+    <param name="flameLength" value="20" />
+  </transition>
+
+</body>
+</smil>

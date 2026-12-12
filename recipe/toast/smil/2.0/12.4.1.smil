@@ -1,0 +1,12 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <transition id="ftb2" type="fade" subtype="fadeToColor"
+  dur="2s" fadeColor="#000000" />
+  <transition id="star5" type="starWipe" subtype="fivePoint"
+  dur="5s" />
+
+</body>
+</smil>

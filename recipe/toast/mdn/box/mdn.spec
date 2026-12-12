@@ -1,4 +1,4 @@
--Y 1 -f ../toast/mdn/box/mdn.conf
+-Y 1 -7 dec25 -f ../toast/mdn/box/mdn.conf
 
 PASS ../toast/mdn/box/box-align.html
 2 naughty_lang

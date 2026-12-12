@@ -126,7 +126,7 @@ PASS ../toast/living/apr23/autofocus.html
 6 autofocus
 9 missing_close autofocus
 9 missing_close
-11 inserted_missing_closure
+11 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/apr23/b-1.html
 3 missing_close
@@ -1075,10 +1075,7 @@ PASS ../toast/living/apr23/intro-2.html
 99 url_not_found
 107 newline_in_string
 107 newline_in_string url_not_found
-111 data_type
-111 invalid_element_version missing_close
-111 attribute_required
-111 inserted_missing_closure
+111 data_type attribute_required attribute_required version attribute_required
 129 url_not_found
 135 use_quote_code
 138 url_not_found
@@ -1206,7 +1203,7 @@ PASS ../toast/living/apr23/links-noopener.html
 
 PASS ../toast/living/apr23/links-noreferrer.html
 10 missing_close url_not_found rel_requires_href chocolate_teapot missing_close url_not_found wrong_parent rel_requires_href chocolate_teapot wrong_parent interactive
-12 inserted_missing_closure
+12 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/apr23/links-tag2.html
 19 unrecognised_value
@@ -1669,10 +1666,7 @@ PASS ../toast/living/apr23/ssah-1.html
 27 url_not_found
 35 newline_in_string
 35 newline_in_string url_not_found
-40 data_type
-40 invalid_element_version missing_close
-40 attribute_required
-40 inserted_missing_closure
+40 data_type attribute_required attribute_required version attribute_required
 58 url_not_found
 64 use_quote_code
 67 url_not_found
@@ -1738,9 +1732,9 @@ PASS ../toast/living/apr23/strange-1.html
 PASS ../toast/living/apr23/strange-2.html
 0 title_required
 2 inserted_missing_parent missing_close naughty_lang inserted_missing_parent missing_close unrecognised_value unrecognised_value unrecognised_value unrecognised_value
-3 inserted_missing_closure inserted_missing_closure
+3 inserted_missing_closure inserted_missing_closure inserted_missing_closure
 4 inserted_missing_closure unrecognised_value
-5 inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
+5 inserted_missing_closure inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
 
 PASS ../toast/living/apr23/strange-3.html
 0 title_required

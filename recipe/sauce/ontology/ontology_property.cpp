@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -666,13 +666,28 @@ property_gen gentab [] =
     { { s_croissant, 1, 1 }, { s_croissant, 1, 100 }, s_croissant, cp_delimiter, t_ontology, sch_url },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_distribution, t_ontology, cr_fileobject },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_distribution, t_ontology, cr_fileset },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_environment, t_ontology, sch_creativework },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_environment, t_ontology, sch_softwareapplication },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_environment, t_ontology, sch_url },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_environment, t_url },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_equivalentproperty, t_ontology, sch_url },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_equivalentproperty, t_url },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_evaluatedsolution, t_ontology, cr_tasksolution },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_evaluation, t_ontology, cr_evaluationspec },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_evaluation, t_ontology, cr_evaluationtask },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_evaluationresults, t_ontology, cr_evaluationresult },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_examples, t_ontology, rdf_json },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_examples, t_json },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_excludes, t_ontology, sch_text },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_excludes, t_text },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 21 }, s_croissant, cp_excludes, t_wildcard },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_execution, t_ontology, cr_executionspec },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_execution, t_ontology, cr_executioninfo },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_expectedmetric, t_ontology, cr_metricspec },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_expectedmetric, t_ontology, sch_text },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_expectedmetric, t_ontology, sch_url },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_expectedmetric, t_url },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_expectedmetric, t_text },
     { { s_croissant, 1, 100 }, { 0, 0 }, s_croissant, cp_extract, t_ontology, cr_extract },
     { { s_croissant, 0, 3 }, { s_croissant, 1, 12 }, s_croissant, cp_extract, t_ontology, sch_text },
     { { s_croissant, 0, 30 }, { s_croissant, 1, 12 }, s_croissant, cp_extract, t_text },
@@ -687,9 +702,16 @@ property_gen gentab [] =
     { { s_croissant, 1, 1 }, { 0, 0 }, s_croissant, cp_format, t_ontology, cr_format },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 0 }, s_croissant, cp_format, t_ontology, sch_text },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 0 }, s_croissant, cp_format, t_text },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_implementation, t_ontology, cr_implementationspec },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_implementation, t_ontology, sch_softwareapplication },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_implementation, t_ontology, sch_softwaresourcecode },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_includes, t_ontology, sch_text },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_includes, t_text },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 21 }, s_croissant, cp_includes, t_wildcard },
+//    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_input, t_ontology, cr_dataset },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_input, t_ontology, cr_inputspec },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_input, t_ontology, sch_dataset },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_input, t_ontology, sch_url },
     { { s_croissant, 1, 18 }, { s_croissant, 1, 100 }, s_croissant, cp_isarray, t_ontology, xsd_boolean },
     { { s_croissant, 1, 18 }, { s_croissant, 1, 100 }, s_croissant, cp_isarray, t_bool },
     { { s_croissant, 1, 3 }, { s_croissant, 1, 100 }, s_croissant, cp_isenumeration, t_ontology, xsd_boolean },
@@ -703,11 +725,23 @@ property_gen gentab [] =
     { { s_croissant, 1, 1 }, { 0, 0 }, s_croissant, cp_key, t_ontology, cr_field },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 0 }, s_croissant, cp_key, t_ontology, sch_text },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 0 }, s_croissant, cp_key, t_text },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_lowerisbetter, t_ontology, xsd_boolean },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_lowerisbetter, t_ontology, sch_boolean },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_lowerisbetter, t_bool },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_md5, t_ontology, xsd_string },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_md5, t_text },
+    { { s_croissant, 1, 103 }, { 0, 0 }, s_croissant, cp_metric, t_ontology, cr_metricspec },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_metric, t_ontology, sch_text },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_metric, t_ontology, xsd_string },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_metric, t_text },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_metric, t_ontology, sch_url },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_metric, t_url },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_parentfield, t_ontology, cr_field },
     { { s_croissant, 1, 3 }, { s_croissant, 1, 100 }, s_croissant, cp_path, t_ontology, xsd_string },
     { { s_croissant, 1, 3 }, { s_croissant, 1, 100 }, s_croissant, cp_path, t_text },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_output, t_ontology, cr_outputspec },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_output, t_ontology, sch_dataset },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_output, t_ontology, sch_softwaresourcecode },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_readlines, t_ontology, sch_boolean },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_readlines, t_bool },
     { { s_croissant, 1, 3 }, { 0, 0 }, s_croissant, cp_recordset, t_ontology, cr_recordset },
@@ -723,6 +757,7 @@ property_gen gentab [] =
     { { s_croissant, 1, 3 }, { s_croissant, 1, 100 }, s_croissant, cp_replace, t_text },
     { { s_croissant, 1, 18 }, { s_croissant, 1, 100 }, s_croissant, cp_samplingrate, t_ontology, xsd_integer },
     { { s_croissant, 1, 18 }, { s_croissant, 1, 100 }, s_croissant, cp_samplingrate, t_integer },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_schema, t_ontology, cr_recordset },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_sdversion, t_ontology, xsd_float },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_sdversion, t_ontology, xsd_string },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_sdversion, t_text },
@@ -737,6 +772,10 @@ property_gen gentab [] =
     { { s_croissant, 0, 2 }, { s_croissant, 1, 0 }, s_croissant, cp_source, t_ontology, xsd_string },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 0 }, s_croissant, cp_source, t_text },
     { { s_croissant, 0, 2 }, { 0, 0 }, s_croissant, cp_subfield, t_ontology, cr_field },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_subtask, t_ontology, cr_task },
+//    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_tests, t_ontology, cr_test },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_tests, t_ontology, sch_url },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_tests, t_url },
     { { s_croissant, 1, 100 }, { 0, 0 }, s_croissant, cp_transform, t_ontology, cr_transform },
     { { s_croissant, 0, 3 }, { s_croissant, 1, 12 }, s_croissant, cp_transform, t_ontology, sch_text },
     { { s_croissant, 0, 3 }, { s_croissant, 1, 12 }, s_croissant, cp_transform, t_text },
@@ -744,6 +783,11 @@ property_gen gentab [] =
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_unarchive, t_bool },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_value, t_ontology, rdf_json },
     { { s_croissant, 1, 101 }, { 0, 0 }, s_croissant, cp_value, t_json },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_value, t_ontology, sch_quantitativevalue },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_value, t_ontology, sch_text },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_value, t_ontology, sch_number },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_value, t_real },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_croissant, cp_value, t_text },
 
     // camera raw
     { { s_crs2, 1, 0 }, { 0, 0 }, s_crs2, crs2_autobightness, t_bool },
@@ -6168,6 +6212,7 @@ property_gen gentab [] =
     { { 2, 2 }, { 0, 0 }, s_schema, sp_hasoffercatalogue, t_ontology, sch_offercatalogue },
     { { 0, 99 }, { 0, 0 }, s_schema, sp_haspos, t_ontology, sch_place },
     { { 1, 90 }, { 0, 0 }, s_schema, sp_haspart, t_ontology, sch_creativework },
+    { { 30, 2 }, { 0, 0 }, s_schema, sp_haspart, t_ontology, sch_product },
     { { 29, 4 }, { 0, 0 }, s_schema, sp_hasparticipationoffer, t_ontology, sch_offer },
     { { 3, 8, 0, SV_DEPRECATED }, { 0, 0 }, s_schema, sp_hasproductreturnpolicy, t_ontology, sch_productreturnpolicy },
     { { 13, 0 }, { 0, 0 }, s_schema, sp_hasrepresentation, t_ontology, sch_propertyvalue },
@@ -6340,6 +6385,7 @@ property_gen gentab [] =
     { { 0, 95 }, { 0, 0 }, s_schema, sp_isavailablegenerally, t_bool },
     { { 3, 0 }, { 0, 0 }, s_schema, sp_isbasedon, t_ontology, sch_creativework },
     { { 3, 0 }, { 0, 0 }, s_schema, sp_isbasedon, t_ontology, sch_product },
+    { { s_croissant, 1, 102 }, { 0, 0 }, s_schema, sp_isbasedonurl, t_ontology, cr_taskproblem },
     { { 3, 0 }, { 0, 0 }, s_schema, sp_isbasedon, t_ontology, sch_url },
     { { 3, 0 }, { 0, 0 }, s_schema, sp_isbasedon, t_url },
     { { 1, 0 }, { 0, 0 }, s_schema, sp_isbasedonurl, t_ontology, sch_url },
@@ -6369,6 +6415,7 @@ property_gen gentab [] =
     { { 30, 1 }, { 0, 0 }, s_schema, sp_isoftenboughtwith, t_ontology, sch_product },
     { { 0, 10 }, { 1, 10 }, s_schema, sp_ispartof, t_ontology, sch_collectionpage },
     { { 1, 80 }, { 0, 0 }, s_schema, sp_ispartof, t_ontology, sch_creativework },
+    { { 30, 2 }, { 0, 0 }, s_schema, sp_ispartof, t_ontology, sch_product },
     { { 6, 0 }, { 0, 0 }, s_schema, sp_ispartof, t_ontology, sch_url },
     { { 6, 0 }, { 0, 0 }, s_schema, sp_ispartof, t_url },
     { { 13, 0 }, { 0, 0 }, s_schema, sp_ispartofbiochementity, t_ontology, sch_biochementity },
@@ -9266,7 +9313,7 @@ void add_note (nitpick& nits, const ontology_version& sv, const e_ontology_prope
                 case t_duration :
                 case t_just_date :
                 case t_just_time :
-                    nits.pick (nit_use_datetime, es_comment, ec_schema, "Consider using the TIME element with a correctly formatted DATETIME attribute");
+                    nits.pick (nit_use_datetime, es_comment, ec_ontology, "Consider using the TIME element with a correctly formatted DATETIME attribute");
                     return;
                 default :
                     break; } } }
@@ -9300,14 +9347,14 @@ bool is_valid_ontology_property_int (nitpick& nits, const html_version& v, const
                         url u (ohsnoes, v, value);
                         if (! u.invalid ())
                         {   if (i -> second -> from_.deprecated ())
-                                ohsnoes.pick (nit_deprecated_ontology, es_warning, ec_schema, name, " is deprecated (here)");
+                                ohsnoes.pick (nit_deprecated_ontology, es_warning, ec_ontology, name, " is deprecated (here)");
                             if (! u.is_local_reference () || u.has_args () || u.has_query () || u.empty ()) { nits.merge (ohsnoes); return true; }
                             if (! u.is_http () && ! u.is_https ()) { nits.merge (ohsnoes); return true; }
                             if (u.has_id () && (u.has_path () || u.has_file ())) { nits.merge (ohsnoes); return true; } } }
                     if (has_simple_ontology_type (flags))
                     {   nitpick nuts;
                         if (i -> second -> from_.deprecated ())
-                                nuts.pick (nit_deprecated_ontology, es_warning, ec_schema, name, " is deprecated (here)");
+                                nuts.pick (nit_deprecated_ontology, es_warning, ec_ontology, name, " is deprecated (here)");
                         if (test_value (nuts, v, get_simple_ontology_type (flags), value))
                         {   nits.merge (nuts);
                             return true; }
@@ -9320,7 +9367,7 @@ bool is_valid_ontology_property_int (nitpick& nits, const html_version& v, const
                     if (does_apply < ontology_version > (corresponding_ontology_version (i -> second -> from_.root (), v), i -> second -> from_, i -> second -> to_))
                     {   nitpick nuts;
                         if (i -> second -> from_.deprecated ())
-                            nuts.pick (nit_deprecated_ontology, es_warning, ec_schema, name, " is deprecated (here)");
+                            nuts.pick (nit_deprecated_ontology, es_warning, ec_ontology, name, " is deprecated (here)");
                         if (test_value (nuts, v, i -> second -> field_type_, value))
                         {   nits.merge (nuts);
                             return true; }
@@ -9332,7 +9379,7 @@ bool is_valid_ontology_property_int (nitpick& nits, const html_version& v, const
             msg += name + " in greater detail using ";
             if (many) msg += "one of ";
             msg += expected;
-            nuts.pick (nit_ontology_property, es_comment, ec_schema, msg);
+            nuts.pick (nit_ontology_property, es_comment, ec_ontology, msg);
             if (test_value (nuts, v, t_text, value))
             {   nits.merge (nuts);
                 return true; }
@@ -9343,7 +9390,7 @@ bool is_valid_ontology_property_int (nitpick& nits, const html_version& v, const
             if (sv.invalid ()) unfound = name + " is not a valid property of " + quote (sch::name (schema));
             else unfound = name + " is not a valid property of " + quote (sch::name (schema)) + " in " + sv.report (); } }
     if (! unfound.empty () && ! valid_type)
-        knots.pick (nit_not_ontology_property, es_error, ec_schema, unfound);
+        knots.pick (nit_not_ontology_property, es_error, ec_ontology, unfound);
     nits.merge (knots);
     add_note (nits, corresponding_ontology_version (property_root (prop), v), prop, value, is_link);
     return false; }
@@ -9358,7 +9405,7 @@ bool is_valid_ontology_property_int (nitpick& nits, const html_version& v, const
     const e_ontology o = sch::root (schema);
     const ontology_version sv (context.ontology_ver (v, o));
     if (sv.root () == s_error)
-    {   nits.pick (nit_wrong_version, es_error, ec_schema, quote (ontology_property_name (prop)), " is incompatible with ", v.report ());
+    {   nits.pick (nit_wrong_version, es_error, ec_ontology, quote (ontology_property_name (prop)), " is incompatible with ", v.report ());
         return false; }
     ::std::string ts;
     const bool verby = context.expand ();
@@ -9382,9 +9429,9 @@ bool is_valid_ontology_property_int (nitpick& nits, const html_version& v, const
     {   pn = ontology_names.get (get_property_root (prop), ONTOLOGY_CURIE) + pn;
         ts += ")"; }
     pn = quote (pn);
-    if (notprop) nits.pick (nit_bad_property, es_error, ec_schema, pn, " cannot have those value/s (", sch::name (value), ", ...) with the type/s", ts, " in scope");
-    else if (version) nits.pick (nit_bad_property, es_error, ec_schema, "In ", sv.report (), ", ", pn, " cannot have those value/s (", sch::name (value), ", ...)");
-    else nits.pick (nit_bad_property, es_error, ec_schema, pn, " cannot have those value/s (", sch::name (value), ", ...)");
+    if (notprop) nits.pick (nit_bad_property, es_error, ec_ontology, pn, " cannot have those value/s (", sch::name (value), ", ...) with the type/s", ts, " in scope");
+    else if (version) nits.pick (nit_bad_property, es_error, ec_ontology, "In ", sv.report (), ", ", pn, " cannot have those value/s (", sch::name (value), ", ...)");
+    else nits.pick (nit_bad_property, es_error, ec_ontology, pn, " cannot have those value/s (", sch::name (value), ", ...)");
     return false; }
 
 bool is_valid_ontology_property (nitpick& nits, const html_version& v, const e_ontology_type schema, const e_ontology_property prop, const e_ontology_type value)

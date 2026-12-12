@@ -1,0 +1,13 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <seq>
+    <img src="img1.jpg" />
+    <video src="vid2.mpg" />
+    <video src="vid3.mpg" />
+  </seq>
+
+</body>
+</smil>

@@ -1,0 +1,171 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par endsync="vid1">
+    <video id="vid1" ...=""/>
+    <excl dur="indefinite">
+      <par begin="englishBtn.activateEvent" >
+        <audio begin="vid1.begin" src="english.au" />
+      </par>
+      <par begin="frenchBtn.activateEvent" >
+        <audio begin="vid1.begin" src="french.au" />
+      </par>
+      <par begin="swahiliBtn.activateEvent" >
+        <audio begin="vid1.begin" src="swahili.au" />
+      </par>
+    </excl>
+  </par>
+
+  <excl dur="indefinite">
+    <audio id="song1" ...=""/>
+    <audio id="song2" ...=""/>
+    <audio id="song3" ...=""/>
+    ...
+    <audio id="songN" ...=""/>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass peers="stop">
+      <audio id="song1" ...=""/>
+      <audio id="song2" ...=""/>
+      <audio id="song3" ...=""/>
+      ...
+      <audio id="songN" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass peers="pause">
+      <audio id="song1" ...=""/>
+      <audio id="song2" ...=""/>
+      <audio id="song3" ...=""/>
+      ...
+      <audio id="songN" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass peers="pause">
+      <video id="main_video" ...=""/>
+      <audio id="scene1_description" begin="20s" dur="30s"...=""/>
+      <audio id="scene2_description" begin="2min" dur="30s" ...=""/>
+      ...
+      <audio id="sceneN_description" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass id="ads" peers="defer">
+      <video id="advert1" ...=""/>
+      <video id="advert2" ...=""/>
+    </priorityClass>
+    <priorityClass id="program" peers="stop" higher="pause">
+      <video id="program1" ...=""/>
+      <video id="program2" ...=""/>
+      <video id="program3" ...=""/>
+      <video id="program4" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass id="program" lower="defer">
+      <video id="prog1" begin="0" dur="20s" ...=""/>
+    </priorityClass>
+    <priorityClass id="alerts" peers="never">
+      Synchronized Multimedia Integration Language (SMIL 2.0) - [Second Ed... https://www.w3.org/TR/2005/REC-SMIL2-20050107/smil20.html
+      210 of 455 11/12/2020, 05:15
+      <video id="alert1" begin="5s" ...=""/>
+      <video id="alert2" begin="6s" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass peers="pause" pauseDisplay="disable">
+      <video id="video1" ...=""/>
+      <video id="video2" ...=""/>
+      <video id="video3" ...=""/>
+      ...
+      <video id="videoN" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass id="ads" peers="defer">
+      <video id="advert1" ...=""/>
+      <video id="advert2" ...=""/>
+    </priorityClass>
+    <priorityClass id="program" peers="stop" higher="pause" pauseDisplay="show">
+      <video id="program1" ...=""/>
+      <video id="program2" ...=""/>
+      <video id="program3" ...=""/>
+      <video id="program4" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <img "joe" end="10s" ...=""/>
+  <excl dur="indefinite">
+    <priorityClass peers="pause">
+      <img id="foo" end="joe.end" ...=""/>
+      <img id="bar" begin="8s" dur="5s" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl dur="indefinite">
+    <priorityClass peers="defer">
+      <img id="foo" begin="0s" dur="10s" ...=""/>
+      <img id="bar" begin="foo.click" ...=""/>
+    </priorityClass>
+  </excl>
+
+  <excl>
+    <img src="image1.jpg" begin="0s" dur="5s"/>
+    <img src="image2.jpg" begin="0s" dur="5s"/>
+    <img src="image3.jpg" begin="0s" dur="5s"/>
+  </excl>
+  <excl>
+    <img id="img1" src="image1.jpg" begin="foo.activateEvent" dur="5s"/>
+    <img id="img2" src="image2.jpg" begin="img1.begin" dur="5s"/>
+    <img id="img3" src="image3.jpg" begin="img2.begin" dur="5s"/>
+  </excl>
+
+<excl>
+<priorityClass peers="pause">
+  <img src="image1.jpg" begin="0s" dur="5s"/>
+  <img src="image2.jpg" begin="0s" dur="5s"/>
+  <img src="image3.jpg" begin="0s" dur="5s"/>
+</priorityClass>
+</excl>
+
+<excl>
+  <img src="image1.jpg" begin="0s"...=""/>
+  <img src="image2.jpg" begin="10s; image1.click"...=""/>
+  <img src="image3.jpg" begin="20s; image2.click"...=""/>
+</excl>
+
+  <video src="vid1.mpg" >
+    <animate begin="2s" dur="12s" ...=""/>
+  </video>
+
+  <video src="vid1.mpg" endsync="first" >
+    <animate begin="2s" dur="12s" ...=""/>
+  </video>
+
+  <video src="vid1.mpg" endsync="last" >
+    <set dur="8s" ...=""/>
+    <animate begin="2s" dur="12s" ...=""/>
+  </video>
+
+    <video src="vid1.mpg" endsync="all" >
+      <set dur="8s" ...=""/>
+      <animate begin="click" dur="5s" ...=""/>
+    </video>
+
+    <video src="vid1.mpg" timeContainer="seq" endsync="first" >
+      <animate dur="4s" ...=""/>
+      <animate end="click" ...=""/>
+    </video>
+
+</body>
+</smil>

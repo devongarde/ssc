@@ -1,0 +1,12 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <ref src="http://www.example.com/herbert.face">
+    <param name="mood" value="surly" valuetype="data"/>
+    <param name="accessories" value="baseball-cap,nose-ring" valuetype="data"/>
+  </ref>
+
+</body>
+</smil>

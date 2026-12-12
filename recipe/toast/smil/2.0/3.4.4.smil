@@ -1,0 +1,48 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <rect ...="">
+    <animate attributeName="width" from="50" to="100" dur="10s"/>
+  </rect>
+
+  <rect ...="">
+    <animate attributeName="width" from="50" by="25" dur="10s"/>
+  </rect>
+
+  <rect width="40"...="">
+    <animate attributeName="width" by="30" dur="10s"/>
+  </rect>
+
+  <rect width="20px"...="">
+    <animate attributeName="width" dur="5s" from="10px" to="20px"
+    accumulate="sum" repeatCount="10" />
+  </rect>
+
+  <rect width="20px"...="">
+    <animate attributeName="width" dur="5s" from="10px" to="20px"
+    accumulate="sum" additive="sum" repeatCount="10" />
+  </rect>
+
+  <rect width="40"...="">
+    <animate attributeName="width" to="100" dur="10s"/>
+  </rect>
+
+  <rect color="red"...="">
+    <animate attributeName="color" to="blue" dur="10s" calcMode="discrete"/>
+  </rect>
+
+  <rect width="40"...="">
+    <animate attributeName="width" to="100" dur="10s" repeatCount="2.5" fill="freeze"/>
+  </rect>
+
+  <foo x="0" ...="">
+    <animate id="A1" attributeName="x"
+    by="-10" dur="10s" fill="freeze" />
+    <animate id="A2" attributeName="x"
+    to="10" dur="10s" fill="freeze" />
+  </foo>
+
+</body>
+</smil>

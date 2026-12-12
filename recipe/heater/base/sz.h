@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -31,6 +31,7 @@ struct sz_2_0 { CONSTEXPR static char const* sz () { return "2.0"; } };
 struct sz_2_1 { CONSTEXPR static char const* sz () { return "2.1"; } };
 struct sz_3_0 { CONSTEXPR static char const* sz () { return "3.0"; } };
 struct sz_24 { CONSTEXPR static char const* sz () { return "24"; } };
+struct sz__plus { CONSTEXPR static char const* sz () { return "+"; } };
 struct sz__blank { CONSTEXPR static char const* sz () { return "_blank"; } };
 struct sz__parent { CONSTEXPR static char const* sz () { return "_parent"; } };
 struct sz__self { CONSTEXPR static char const* sz () { return "_self"; } };
@@ -78,7 +79,6 @@ struct sz_async { CONSTEXPR static char const* sz () { return "async"; } };
 struct sz_at { CONSTEXPR static char const* sz () { return "at"; } };
 struct sz_attr { CONSTEXPR static char const* sz () { return "attr"; } };
 struct sz_audio { CONSTEXPR static char const* sz () { return "audio"; } };
-struct sz_aug25 { CONSTEXPR static char const* sz () { return "aug25"; } };
 struct sz_auto { CONSTEXPR static char const* sz () { return "auto"; } };
 struct sz_auto_add { CONSTEXPR static char const* sz () { return "auto-add"; } };
 struct sz_auto_fill { CONSTEXPR static char const* sz () { return "auto-fill"; } };
@@ -100,6 +100,7 @@ struct sz_below { CONSTEXPR static char const* sz () { return "below"; } };
 struct sz_between { CONSTEXPR static char const* sz () { return "between"; } };
 struct sz_bevel { CONSTEXPR static char const* sz () { return "bevel"; } };
 struct sz_big { CONSTEXPR static char const* sz () { return "big"; } };
+struct sz_blend { CONSTEXPR static char const* sz () { return "blend"; } };
 struct sz_blink { CONSTEXPR static char const* sz () { return "blink"; } };
 struct sz_block { CONSTEXPR static char const* sz () { return "block"; } };
 struct sz_block_axis { CONSTEXPR static char const* sz () { return "block-axis"; } };
@@ -215,7 +216,6 @@ struct sz_dash { CONSTEXPR static char const* sz () { return "dash"; } };
 struct sz_dashed { CONSTEXPR static char const* sz () { return "dashed"; } };
 struct sz_data { CONSTEXPR static char const* sz () { return "data"; } };
 struct sz_db { CONSTEXPR static char const* sz () { return "db"; } };
-struct sz_dec25 { CONSTEXPR static char const* sz () { return "dec25"; } };
 struct sz_decimal { CONSTEXPR static char const* sz () { return "decimal"; } };
 struct sz_decimalpoint { CONSTEXPR static char const* sz () { return "decimalpoint"; } };
 struct sz_decoding { CONSTEXPR static char const* sz () { return "decoding"; } };
@@ -593,6 +593,7 @@ struct sz_origin { CONSTEXPR static char const* sz () { return "origin"; } };
 struct sz_original { CONSTEXPR static char const* sz () { return "original"; } };
 struct sz_ornaments { CONSTEXPR static char const* sz () { return "ornaments"; } };
 struct sz_other { CONSTEXPR static char const* sz () { return "other"; } };
+struct sz_out { CONSTEXPR static char const* sz () { return "out"; } };
 struct sz_out_of_stock { CONSTEXPR static char const* sz () { return "out_of_stock"; } };
 struct sz_outdoor { CONSTEXPR static char const* sz () { return "outdoor"; } };
 struct sz_outset { CONSTEXPR static char const* sz () { return "outset"; } };
@@ -626,6 +627,7 @@ struct sz_pixels { CONSTEXPR static char const* sz () { return "pixels"; } };
 struct sz_plain { CONSTEXPR static char const* sz () { return "plain"; } };
 struct sz_plaintext { CONSTEXPR static char const* sz () { return "plaintext"; } };
 struct sz_plaintext_only { CONSTEXPR static char const* sz () { return "plaintext-only"; } };
+struct sz_play { CONSTEXPR static char const* sz () { return "play"; } };
 struct sz_plus_lighter { CONSTEXPR static char const* sz () { return "plus-lighter"; } };
 struct sz_polite { CONSTEXPR static char const* sz () { return "polite"; } };
 struct sz_poly { CONSTEXPR static char const* sz () { return "poly"; } };
@@ -797,6 +799,7 @@ struct sz_straight { CONSTEXPR static char const* sz () { return "straight"; } }
 struct sz_stretch { CONSTEXPR static char const* sz () { return "stretch"; } };
 struct sz_stretch_to_fit { CONSTEXPR static char const* sz () { return "stretch-to-fit"; } };
 struct sz_strict { CONSTEXPR static char const* sz () { return "strict"; } };
+struct sz_strip { CONSTEXPR static char const* sz () { return "strip"; } };
 struct sz_stroke { CONSTEXPR static char const* sz () { return "stroke"; } };
 struct sz_stroke_box { CONSTEXPR static char const* sz () { return "stroke-box"; } };
 struct sz_stroke_opacity { CONSTEXPR static char const* sz () { return "stroke-opacity"; } };
@@ -814,6 +817,7 @@ struct sz_stylistic { CONSTEXPR static char const* sz () { return "stylistic"; }
 struct sz_sub { CONSTEXPR static char const* sz () { return "sub"; } };
 struct sz_submit { CONSTEXPR static char const* sz () { return "submit"; } };
 struct sz_subscription { CONSTEXPR static char const* sz () { return "subscription"; } };
+struct sz_subtitle { CONSTEXPR static char const* sz () { return "subtitle"; } };
 struct sz_subtract { CONSTEXPR static char const* sz () { return "subtract"; } };
 struct sz_subtractive { CONSTEXPR static char const* sz () { return "subtractive"; } };
 struct sz_sum { CONSTEXPR static char const* sz () { return "sum"; } };
@@ -903,6 +907,8 @@ struct sz_warranty { CONSTEXPR static char const* sz () { return "warranty"; } }
 struct sz_wcag2 { CONSTEXPR static char const* sz () { return "wcag2"; } };
 struct sz_webkit_discard { CONSTEXPR static char const* sz () { return "-webkit-discard"; } };
 struct sz_weight { CONSTEXPR static char const* sz () { return "weight"; } };
+struct sz_whenactive { CONSTEXPR static char const* sz () { return "whenActive"; } };
+struct sz_whendone { CONSTEXPR static char const* sz () { return "whenDone"; } };
 struct sz_whennotactive { CONSTEXPR static char const* sz () { return "whenNotActive"; } };
 struct sz_whenstarted { CONSTEXPR static char const* sz () { return "whenStarted"; } };
 struct sz_width { CONSTEXPR static char const* sz () { return "width"; } };

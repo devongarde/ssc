@@ -1,4 +1,4 @@
--Y 1 -f ../toast/other/security/security.conf
+-Y 1 -7 dec25 -f ../toast/other/security/security.conf
 
 PASS ../toast/other/security/ackn.html
 2 naughty_lang

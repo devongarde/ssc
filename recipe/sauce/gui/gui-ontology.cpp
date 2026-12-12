@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -74,7 +74,7 @@ IMPLEMENT_CLASS (ontology_t, d1_t)
         croissant_1_0, croissant_1_1, croissant_1_2, croissant_1_3, croissant_1_4,  croissant_1_5, croissant_1_6, croissant_1_7, croissant_1_8, croissant_1_9, \
             croissant_1_10, croissant_1_11, croissant_1_12, croissant_1_13, croissant_1_14, croissant_1_15, croissant_1_16, croissant_1_17, croissant_1_18, croissant_1_19, \
             croissant_1_20, croissant_1_21, croissant_1_22,  \
-        croissant_1_100, croissant_1_101, \
+        croissant_1_100, croissant_1_101, croissant_1_102, croissant_1_103, \
     creative_commons, \
     crs2_schema, \
     csvw_schema, \

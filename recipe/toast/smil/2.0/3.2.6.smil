@@ -1,0 +1,46 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <rect width="20px" ...="">
+    <animate attributeName="width" from="0px" to="10px" dur="10s"
+    additive="sum"/>
+  </rect>
+
+  <img ...="">
+    <animateMotion from="0,0" to="100,0" dur="10s" />
+    <animateMotion values="0,0; 0,5; 0,0" dur="1s"
+    repeatDur="10s" additive="sum"/>
+  </img>
+
+  <img ...="">
+    <animateMotion begin="0" dur="5s" path="[some path]"
+    additive="sum" fill="freeze" />
+    <animateMotion begin="5s" dur="5s" path="[some path]"
+    additive="sum" fill="freeze" />
+    <animateMotion begin="10s" dur="5s" path="[some path]"
+    additive="sum" fill="freeze" />
+  </img>
+
+  <img ...="">
+    <animateMotion dur="10s" repeatDur="indefinite"
+    path="[some nice path]" />
+    <mouseFollow begin="mouseover" dur="5s"
+    additive="replace" fill="remove" />
+  </img>
+
+  <img ...="">
+    <animate dur="10s" repeatDur="indefinite"
+    attributeName="top" from="20" by="10"
+    additive="replace" accumulate="sum" />
+  </img>
+
+  <img top="10" ...="" >
+    <animate dur="10s" repeatdur="indefinite"
+    attributename="top" from="20" by="10"
+    additive="sum" accumulate="sum" />
+  </img>
+
+</body>
+</smil>

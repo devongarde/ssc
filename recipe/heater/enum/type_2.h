@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -142,6 +142,9 @@ template < > struct type_master < t_auto_smooth > : two_value < t_auto_smooth, e
 template < > struct type_master < t_auto_stable > : two_value < t_auto_stable, e_auto_smooth, sz_auto, sz_stable >
 { using two_value < t_auto_stable, e_auto_smooth, sz_auto, sz_stable > :: two_value; };
 
+template < > struct type_master < t_awa > : two_value < t_awa, e_awa, sz_always, sz_whenactive >
+{ using two_value < t_awa, e_awa, sz_always, sz_whenactive > :: two_value; };
+
 template < > struct type_master < t_begin_end > : two_value < t_begin_end, e_begin_end, sz_begin, sz_end >
 { using two_value < t_begin_end, e_begin_end, sz_begin, sz_end > :: two_value; };
 
@@ -225,6 +228,9 @@ template < > struct type_master < t_css_break_box > : two_value < t_css_break_bo
 
 template < > struct type_master < t_css_content_cm_box > : two_value < t_css_content_cm_box, e_css_content_cm_box, sz_content_box, sz_margin_box >
 { using two_value < t_css_content_cm_box, e_css_content_cm_box, sz_content_box, sz_margin_box > :: two_value; };
+
+template < > struct type_master < t_defer_never > : two_value < t_defer_never, e_defer_never, sz_defer, sz_never >
+{ using two_value < t_defer_never, e_defer_never, sz_defer, sz_never > :: two_value; };
 
 template < > struct type_master < t_css_display_box > : two_value < t_css_display_box, e_css_display_box, sz_contents, sz_none >
 { using two_value < t_css_display_box, e_css_display_box, sz_contents, sz_none > :: two_value; };
@@ -331,6 +337,9 @@ template < > struct type_master < t_initialvisibility > : two_value < t_initialv
 
 template < > struct type_master < t_inline > : two_value < t_inline, e_inline, sz_inline_end, sz_inline_start >
 { using two_value < t_inline, e_inline, sz_inline_end, sz_inline_start > :: two_value; };
+
+template < > struct type_master < t_in_out > : two_value < t_in_out, e_in_out, sz_in, sz_out >
+{ using two_value < t_in_out, e_in_out, sz_in, sz_out > :: two_value; };
 
 template < > struct type_master < t_inverted_colours > : two_value < t_inverted_colours, e_inverted_colours, sz_inverted, sz_none >
 { using two_value < t_inverted_colours, e_inverted_colours, sz_inverted, sz_none > :: two_value; };
@@ -446,6 +455,9 @@ template < > struct type_master < t_normal_stretch > : two_value < t_normal_stre
 template < > struct type_master < t_notations > : two_value < t_notations, e_notations, sz_dsssl, sz_w3c >
 { using two_value < t_notations, e_notations, sz_dsssl, sz_w3c > :: two_value; };
 
+template < > struct type_master < t_nwd > : two_value < t_nwd, e_nwd, sz_never, sz_whendone >
+{ using two_value < t_nwd, e_nwd, sz_never, sz_whendone > :: two_value; };
+
 template < > struct type_master < t_onetwo > : two_value < t_onetwo, e_onetwo, sz_one, sz_two >
 { using two_value < t_onetwo, e_onetwo, sz_one, sz_two > :: two_value; };
 
@@ -458,14 +470,35 @@ template < > struct type_master < t_onoffempty > : two_value < t_onoffempty, e_o
 template < > struct type_master < t_orientation > : two_value < t_orientation, e_orientation, sz_h, sz_v >
 { using two_value < t_orientation, e_orientation, sz_h, sz_v > :: two_value; };
 
+template < > struct type_master < t_orwa > : two_value < t_orwa, e_orwa, sz_onrequest, sz_whenactive >
+{ using two_value < t_orwa, e_orwa, sz_onrequest, sz_whenactive > :: two_value; };
+
+template < > struct type_master < t_oswa > : two_value < t_oswa, e_oswa, sz_onstart, sz_whenactive >
+{ using two_value < t_oswa, e_oswa, sz_onstart, sz_whenactive > :: two_value; };
+
 template < > struct type_master < t_overlay > : two_value < t_overlay, e_overlay, sz_none, sz_top >
 { using two_value < t_overlay, e_overlay, sz_none, sz_top > :: two_value; };
+
+template < > struct type_master < t_override > : two_value < t_override, e_override, sz_hidden, sz_visible >
+{ using two_value < t_override, e_override, sz_hidden, sz_visible > :: two_value; };
+
+template < > struct type_master < t_oversub > : two_value < t_oversub, e_oversub, sz_overdub, sz_subtitle >
+{ using two_value < t_oversub, e_oversub, sz_overdub, sz_subtitle > :: two_value; };
 
 template < > struct type_master < t_over_under > : two_value < t_over_under, e_over_under, sz_over, sz_under >
 { using two_value < t_over_under, e_over_under, sz_over, sz_under > :: two_value; };
 
 template < > struct type_master < t_plainhtml > : two_value < t_plainhtml, e_plainhtml, sz_plain, sz_html >
-{ using two_value < t_plainhtml, e_plainhtml,  sz_plain, sz_html > :: two_value; };
+{ using two_value < t_plainhtml, e_plainhtml, sz_plain, sz_html > :: two_value; };
+
+template < > struct type_master < t_playpause > : two_value < t_playpause, e_playpause, sz_pause, sz_play >
+{ using two_value < t_playpause, e_playpause, sz_pause, sz_play > :: two_value; };
+
+template < > struct type_master < t_paws_stop > : two_value < t_paws_stop, e_paws_stop, sz_pause, sz_stop >
+{ using two_value < t_paws_stop, e_paws_stop, sz_pause, sz_stop > :: two_value; };
+
+template < > struct type_master < t_preservestrip > : two_value < t_preservestrip, e_preservestrip, sz_preserve, sz_strip >
+{ using two_value < t_preservestrip, e_preservestrip, sz_preserve, sz_strip > :: two_value; };
 
 template < > struct type_master < t_pri_img_orientation > : two_value < t_pri_img_orientation, e_pri_img_orientation, sz_horizontal, sz_vertical >
 { using two_value < t_pri_img_orientation, e_pri_img_orientation, sz_horizontal, sz_vertical > :: two_value; };

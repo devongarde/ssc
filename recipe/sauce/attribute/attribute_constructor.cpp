@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software:you can redistribute it and/or modify
@@ -40,23 +40,65 @@ template < > struct attribute_constructor < attr_unknown >
     static e_animation_type animation_type (const e_attribute ) noexcept { return at_none; } };
 
 attribute_v_ptr make_attribute_v_ptr (nitpick& nits, const html_version& v, element* box, const attribute_node& node)
-{   
 #ifdef LIMITED_META_COMPLEXITY
-    if (node.id () <= last_1) return attribute_constructor < ATTRIBUTES_1, attr_unknown > :: make (nits, v, box, node);
-    if (node.id () <= last_2) return attribute_constructor < ATTRIBUTES_2, attr_unknown > :: make (nits, v, box, node);
-    return attribute_constructor < ATTRIBUTES_3, attr_unknown > :: make (nits, v, box, node); 
+{   attribute_v_ptr make_attribute_v_ptr_1 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_2 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_3 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_4 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_5 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_6 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_7 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_8 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_9 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_10 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_11 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+    attribute_v_ptr make_attribute_v_ptr_12 (nitpick& nits, const html_version& v, element* box, const attribute_node& node);
+
+    if (node.id () <= last_1) return make_attribute_v_ptr_1 (nits, v, box, node);
+    if (node.id () <= last_2) return make_attribute_v_ptr_2 (nits, v, box, node);
+    if (node.id () <= last_3) return make_attribute_v_ptr_3 (nits, v, box, node);
+    if (node.id () <= last_4) return make_attribute_v_ptr_4 (nits, v, box, node);
+    if (node.id () <= last_5) return make_attribute_v_ptr_5 (nits, v, box, node);
+    if (node.id () <= last_6) return make_attribute_v_ptr_6 (nits, v, box, node);
+    if (node.id () <= last_7) return make_attribute_v_ptr_7 (nits, v, box, node);
+    if (node.id () <= last_8) return make_attribute_v_ptr_8 (nits, v, box, node);
+    if (node.id () <= last_9) return make_attribute_v_ptr_9 (nits, v, box, node);
+    if (node.id () <= last_10) return make_attribute_v_ptr_10 (nits, v, box, node);
+    if (node.id () <= last_11) return make_attribute_v_ptr_11 (nits, v, box, node);
+    return make_attribute_v_ptr_12 (nits, v, box, node); }
 #else // LIMITED_META_COMPLEXITY
-    return attribute_constructor < ATTRIBUTES_1, ATTRIBUTES_2, ATTRIBUTES_3, attr_unknown > :: make (nits, v, box, node); 
+{   return attribute_constructor <  ATTRIBUTES_1, ATTRIBUTES_2, ATTRIBUTES_3, ATTRIBUTES_4, ATTRIBUTES_5, ATTRIBUTES_6,
+                                    ATTRIBUTES_7, ATTRIBUTES_8, ATTRIBUTES_9, ATTRIBUTES_10, ATTRIBUTES_11, ATTRIBUTES_12, attr_unknown > :: make (nits, v, box, node); }
 #endif // LIMITED_META_COMPLEXITY
-}
 
 e_animation_type get_animation_type (const e_attribute ea)
-{   
 #ifdef LIMITED_META_COMPLEXITY
-    if (ea <= last_1) return attribute_constructor < ATTRIBUTES_1, attr_unknown > :: animation_type (ea);
-    if (ea <= last_2) return attribute_constructor < ATTRIBUTES_2, attr_unknown > :: animation_type (ea);
-    return attribute_constructor < ATTRIBUTES_3, attr_unknown > :: animation_type (ea); 
+{   e_animation_type get_animation_type_1 (const e_attribute ea);
+    e_animation_type get_animation_type_2 (const e_attribute ea);
+    e_animation_type get_animation_type_3 (const e_attribute ea);
+    e_animation_type get_animation_type_4 (const e_attribute ea);
+    e_animation_type get_animation_type_5 (const e_attribute ea);
+    e_animation_type get_animation_type_6 (const e_attribute ea);
+    e_animation_type get_animation_type_7 (const e_attribute ea);
+    e_animation_type get_animation_type_8 (const e_attribute ea);
+    e_animation_type get_animation_type_9 (const e_attribute ea);
+    e_animation_type get_animation_type_10 (const e_attribute ea);
+    e_animation_type get_animation_type_11 (const e_attribute ea);
+    e_animation_type get_animation_type_12 (const e_attribute ea);
+
+    if (ea <= last_1) return get_animation_type_1 (ea);
+    if (ea <= last_2) return get_animation_type_2 (ea);
+    if (ea <= last_3) return get_animation_type_3 (ea);
+    if (ea <= last_4) return get_animation_type_4 (ea);
+    if (ea <= last_5) return get_animation_type_5 (ea);
+    if (ea <= last_6) return get_animation_type_6 (ea);
+    if (ea <= last_7) return get_animation_type_7 (ea);
+    if (ea <= last_8) return get_animation_type_8 (ea);
+    if (ea <= last_9) return get_animation_type_9 (ea);
+    if (ea <= last_10) return get_animation_type_10 (ea);
+    if (ea <= last_11) return get_animation_type_11 (ea);
+    return get_animation_type_12 (ea); }
 #else // LIMITED_META_COMPLEXITY
-    return attribute_constructor < ATTRIBUTES_1, ATTRIBUTES_2, ATTRIBUTES_3, attr_unknown > :: animation_type (ea); 
+{   return attribute_constructor <  ATTRIBUTES_1, ATTRIBUTES_2, ATTRIBUTES_3, ATTRIBUTES_4, ATTRIBUTES_5, ATTRIBUTES_6,
+                                    ATTRIBUTES_7, ATTRIBUTES_8, ATTRIBUTES_9, ATTRIBUTES_10, ATTRIBUTES_11, ATTRIBUTES_12, attr_unknown > :: animation_type (ea); }
 #endif // LIMITED_META_COMPLEXITY
-}

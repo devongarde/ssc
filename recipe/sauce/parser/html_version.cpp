@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -105,7 +105,8 @@ html_ver_vt standard_html_ver =
     html_jan26,
     html_apr26,
     html_jul26,
-    html_oct26 };
+    html_oct26,
+    html_jan27 };
 
 html_version::html_version (const ::boost::gregorian::date& d)
         :   version (0, 0, HV_WHATWG, ao_html), ext_ (NOFLAGS), ext2_ (NOFLAGS), ext3_ (NOFLAGS), ext4_ (NOFLAGS), ext5_ (NOFLAGS)
@@ -374,7 +375,15 @@ void html_version::init (const unsigned short mjr)
 
 ::std::string html_version::name () const
 {   ::std::ostringstream res;
-    if (known () && xhtml ())
+    if (known () && smil ())
+    {   res << "SMIL";
+        switch (smil_version ())
+        {   case smv_1_0 : res << "-1.0"; break;
+            case smv_2_0 : res << "-2.0"; break;
+            case smv_2_1 : res << "-2.1"; break;
+            case smv_3_0 : res << "-3.0"; break;
+            default: break; } }
+    else if (known () && xhtml ())
     {   res << "XHTML";
         switch (mnr ())
         {   case 2 : res << "-1.0"; break;
@@ -387,14 +396,6 @@ void html_version::init (const unsigned short mjr)
         res << "RSL";
     else if (known () && rss ())
         res << "RSS";
-    else if (known () && smil ())
-    {   res << "SMIL";
-        switch (smil_version ())
-        {   case smv_1_0 : res << "-1.0"; break;
-            case smv_2_0 : res << "-2.0"; break;
-            case smv_2_1 : res << "-2.1"; break;
-            case smv_3_0 : res << "-3.0"; break;
-            default: break; } }
     else
     {   res << "HTML";
         if (known ())
@@ -467,34 +468,36 @@ void html_version::init (const unsigned short mjr)
 ::std::string html_version::report () const
 {   ::std::ostringstream res;
     res << name ();
-    if (any_level ()) res << "." << level ();
-    if (strict ()) res << "/Strict";
-    if (frameset ()) res << "/Frameset";
-    if (transitional ()) res << "/Transitional";
-    if (has_svg ()) res << "/SVG-" << svg_version_name ();
-    if (has_math ()) res << "/MathML-" << math_version_name ();
-    if (has_xlink ()) res << "/xLink";
-    if (has_rdfa ()) res << "/RDFa";
-    if (has_css ()) res << "/CSS-" << css_version_name ();
-    if (chrome ()) res << "/Chrome";
-    if (ie ()) res << "/IE";
-    if (konqueror ()) res << "/Konqueror";
-    if (mozilla ()) res << "/Mozilla";
-    if (netscape ()) res << "/Netscape";
-    if (opera ()) res << "/Opera";
-    if (safari ()) res << "/Safari";
-    if (w3 ()) res << "/W3";
-    if (webcomponents ()) res << "/WebComponents";
-    if (whatwg ()) res << "/WhatWG";
-    if (experimental ()) res << "/Experimental";
-    if (bespoke ()) res << "/Obscure";
-    if (any_flags (HV_DEPRECATED_MASK)) res << "/deprecated";  // not the deprecated function here
+    if (! smil ())
+    {   if (any_level ()) res << "." << level ();
+        if (strict ()) res << "/Strict";
+        if (frameset ()) res << "/Frameset";
+        if (transitional ()) res << "/Transitional";
+        if (has_svg ()) res << "/SVG-" << svg_version_name ();
+        if (has_math ()) res << "/MathML-" << math_version_name ();
+        if (has_xlink ()) res << "/xLink";
+        if (has_rdfa ()) res << "/RDFa";
+        if (has_css ()) res << "/CSS-" << css_version_name ();
+        if (chrome ()) res << "/Chrome";
+        if (ie ()) res << "/IE";
+        if (konqueror ()) res << "/Konqueror";
+        if (mozilla ()) res << "/Mozilla";
+        if (netscape ()) res << "/Netscape";
+        if (opera ()) res << "/Opera";
+        if (safari ()) res << "/Safari";
+        if (w3 ()) res << "/W3";
+        if (webcomponents ()) res << "/WebComponents";
+        if (whatwg ()) res << "/WhatWG";
+        if (experimental ()) res << "/Experimental";
+        if (bespoke ()) res << "/Obscure";
+        if (any_flags (HV_DEPRECATED_MASK)) res << "/deprecated"; } // not the deprecated function here
     return res.str (); }
 
 bool html_version::note_parsed_version (nitpick& nits, const e_nit n, const html_version& got, const ::std::string& gen)
 {   const e_css_version cv = context.css_version ();
     const e_jsonld_version jv = context.jsonld_version ();
     const e_rdf_version rv = context.rdf_version ();
+    const e_smil_version sv = context.smil_version ();
     const uint64_t cm = (context.html_ver ().ext2 () & H2_FULL_CSS_MASK);
     const uint64_t cm3 = (context.html_ver ().ext3 () & H3_FULL_CSS_MASK);
     const uint64_t cm4 = (context.html_ver ().ext4 () & (H4_FULL_CSS_MASK | H4_CSS_VER_MASK));
@@ -525,16 +528,21 @@ bool html_version::note_parsed_version (nitpick& nits, const e_nit n, const html
                 set_ext5 (H5_FULL_CSS_MASK, cm5); }
             if (jv > jsonld_none) jsonld_version (jv);
             if (rv > rdf_none) rdf_version (rv);
+            if (sv > smv_none) smil_version (sv);
             return true; }
         if (got.has_svg ())
             if (! has_svg () || (got.svg_version () >= svg_version ()))
             {   nits.pick (nit_svg, es_comment, ec_parser, "SVG recognised");
-                math_version (got.math_version ());
+                svg_version (got.svg_version ());
                 return true; }
         if (got.has_math ())
             if (! has_math ())
             {   nits.pick (nit_svg, es_comment, ec_parser, "MathML recognised");
-                svg_version (got.svg_version ());
+                math_version (got.math_version ()); }
+        if (got.smil ())
+            if (! smil ())
+            {   nits.pick (nit_svg, es_comment, ec_parser, "SMIL recognised");
+                smil_version (got.smil_version ());
                 return true; }
         nits.pick (nit_html_contradictory, es_warning, ec_parser, "contradictory ", gen, " statement encountered");
         return true; }
@@ -786,8 +794,20 @@ bool html_version::parse_doctype (nitpick& nits, const::std::string& content)
                     set_ext4 (H4_RSS);
                     return true;
                 case doc_smil_1_0 :
-                    note_parsed_version (nits, nit_smil_1_0, html_smil_1_0, "SMIL 1.0");
+                    note_parsed_version (nits, nit_smil_version, html_smil_1_0, "SMIL 1.0");
                     set_ext5 (H5_SMIL_1_0);
+                    return true;
+                case doc_smil_2_0 :
+                    note_parsed_version (nits, nit_smil_version, html_smil_1_0, "SMIL 2.0");
+                    set_ext5 (H5_SMIL_2_0);
+                    return true;
+                case doc_smil_2_1 :
+                    note_parsed_version (nits, nit_smil_version, html_smil_1_0, "SMIL 2.1");
+                    set_ext5 (H5_SMIL_2_1);
+                    return true;
+                case doc_smil_3_0 :
+                    note_parsed_version (nits, nit_smil_version, html_smil_1_0, "SMIL 3.0");
+                    set_ext5 (H5_SMIL_3_0);
                     return true;
                 case doc_sqclose :
                     break;
@@ -983,6 +1003,13 @@ e_emi math_conflict (const html_version& lhs, const html_version& rhs)
     if (is_excluded2 (lhs, rhs, MATH_MASK)) return emi_not_this_math;
     return emi_good; }
 
+e_emi smil_conflict (const html_version& lhs, const html_version& rhs)
+{   PRESUME (! lhs.is_b4_4 (), __FILE__, __LINE__);
+    PRESUME (rhs.smil (), __FILE__, __LINE__);
+    if (! lhs.smil ()) return emi_smil;
+    if (is_excluded5 (lhs, rhs, SMIL_MASK)) return emi_not_this_smil;
+    return emi_good; }
+
 e_emi svg_conflict (const html_version& lhs, const html_version& rhs)
 {   PRESUME (! lhs.is_b4_4 (), __FILE__, __LINE__);
     PRESUME (rhs.has_svg (), __FILE__, __LINE__);
@@ -1018,17 +1045,19 @@ e_emi svg_conflict (const html_version& lhs, const html_version& rhs)
 
 e_emi extension_conflict (const html_version& lhs, const html_version& rhs)
 {   if (lhs >= xhtml_1_0)
-    {   e_emi r = emi_untested, m = emi_untested, s = emi_untested;
+    {   e_emi r = emi_untested, m = emi_untested, s = emi_untested, sm = emi_untested;
+        if (rhs.smil ()) { sm = smil_conflict (lhs, rhs); if (r == emi_good) return emi_good; }
         if (rhs.has_math ()) { m = math_conflict (lhs, rhs); if (m == emi_good) return emi_good; }
         if (rhs.has_svg ()) { s = svg_conflict (lhs, rhs); if (s == emi_good) return emi_good; }
         if (rhs.has_rdfa ()) { r = rdfa_conflict (lhs, rhs); if (r == emi_good) return emi_good; }
+        if (sm != emi_untested) return sm;
         if ((s != emi_untested) && (m != emi_untested)) return emi_math_svg;
         if (m != emi_untested) return m;
         if (s != emi_untested) return s;
         if (r != emi_untested) return r; }
     return emi_good; }
 
-bool html_version::check_math_svg (nitpick& nits, const html_version& a, const ::std::string& x) const
+bool html_version::check_math_svg_etc (nitpick& nits, const html_version& a, const ::std::string& x) const
 {   switch (extension_conflict (*this, a))
     {   case emi_math :
             nits.pick (nit_math, es_error, ec_attribute, quote (x), " requires MathML"); return false;
@@ -1040,10 +1069,16 @@ bool html_version::check_math_svg (nitpick& nits, const html_version& a, const :
             nits.pick (nit_svg, es_error, ec_attribute, quote (x), " cannot be applied to SVG elements"); return false;
         case emi_not_this_svg :
             nits.pick (nit_svg, es_error, ec_attribute, quote (x), " cannot be applied to SVG elements here"); return false;
+        case emi_not_this_smil :
+            nits.pick (nit_smil, es_error, ec_attribute, quote (x), " cannot be applied to SMIL elements here"); return false;
         case emi_svg :
             nits.pick (nit_svg, es_error, ec_attribute, quote (x), " requires SVG"); return false;
         case emi_rdfa :
             nits.pick (nit_rdf, es_error, ec_attribute, quote (x), " requires RDFa"); return false;
+        case emi_smil :
+            if (only_smil ())
+            {   nits.pick (nit_smil, es_error, ec_attribute, quote (x), " requires SMIL"); return false; }
+            break;
         default : break; }
     return true; }
 
@@ -1546,6 +1581,29 @@ void html_version::rdf_version (const e_rdf_version v) noexcept
         case rdf_deprecated : set_ext (HE_RDF_DEP); break;
         default : break; } }
 
+e_smil_version html_version::smil_version () const noexcept
+{   if (any_ext5 (H5_SMIL_3_0)) return smv_3_0; 
+    if (any_ext5 (H5_SMIL_2_1)) return smv_2_1; 
+    if (any_ext5 (H5_SMIL_2_0)) return smv_2_0; 
+    if (any_ext5 (H5_SMIL_1_0)) return smv_1_0; 
+    return smv_none; }
+
+void html_version::smil_version (const e_smil_version v) noexcept
+{   reset_ext5 (SMIL_MASK);
+    switch (v)
+    {   case smv_1_0 : set_ext5 (H5_SMIL_1_0); break;
+        case smv_2_0 : set_ext5 (H5_SMIL_2_0); break;
+        case smv_2_1 : set_ext5 (H5_SMIL_2_1); break;
+        case smv_3_0 : set_ext5 (H5_SMIL_3_0); break;
+        default: break; } }
+
+::std::string html_version::smil_version_name () const
+{   if (any_ext5 (H5_SMIL_3_0)) return "SMIL 3.0"; 
+    if (any_ext5 (H5_SMIL_2_1)) return "SMIL 2.1"; 
+    if (any_ext5 (H5_SMIL_2_0)) return "SMIL 2.0";
+    if (any_ext5 (H5_SMIL_1_0)) return "SMIL 1.0";
+    return ::std::string (); }
+
 e_svg_version html_version::svg_version () const noexcept
 {   if (all_ext (HE_SVG_21)) return sv_2_1;
     if (all_ext (HE_SVG_20)) return sv_2_0;
@@ -1662,10 +1720,10 @@ const char *html_version::alternative_charset () const  noexcept
 
 bool html_version::test_extension () const noexcept
 {   if (is_b4_4 ()) return false;
-    return (has_svg () || has_math_not_core () || has_rdfa ()); }
+    return (has_svg () || has_math_not_core () || has_rdfa () || only_smil ()); }
 
 bool html_version::is_plain_html () const noexcept
-{   if (xhtml () || atom () || rdfa () || rsl () || rss ()) return false;
+{   if (xhtml () || atom () || rdfa () || rsl () || rss () || smil ()) return false;
     return ! test_extension (); }
 
 bool html_version::requires_extension () const noexcept
@@ -1712,15 +1770,22 @@ bool html_version::valid_context (const html_version& v) const noexcept
             case math_4 : if (any_ext2 (H2_MATH_4)) return true; res = false; break;  
             case math_core : if (any_ext2 (H2_MATH_C)) return true; res = false; break; 
             default : break; } }
-    if (has_css ())
-    {   if (has_css_crossover (v.css_version (), v, context.html_ver ())) return true;
-        if (has_css_crossover (css_version (), *this, v)) return true; }
-    if (has_rdf ())
-    {   switch (context.rdf_version ())
-        {   case rdf_a : if (any_ext (HE_RDFA)) return true; res = false; break;
-            case rdf_deprecated : if (any_ext (HE_RDF_DEP)) return true; res = false; break;  
-            case rdf_1_0 : 
-            case rdf_1_1 : if (any_ext (HE_RDF)) return true; res = false; break;  
+   if (has_css ())
+   {   if (has_css_crossover (v.css_version (), v, context.html_ver ())) return true;
+       if (has_css_crossover (css_version (), *this, v)) return true; }
+   if (has_rdf ())
+   {   switch (context.rdf_version ())
+       {   case rdf_a : if (any_ext (HE_RDFA)) return true; res = false; break;
+           case rdf_deprecated : if (any_ext (HE_RDF_DEP)) return true; res = false; break;  
+           case rdf_1_0 : 
+           case rdf_1_1 : if (any_ext (HE_RDF)) return true; res = false; break;  
+           default : break; } }
+   if (smil ())
+   {    switch (v.smil_version ())
+        {   case smv_1_0 : if (any_ext5 (H5_SMIL_1_0)) return true; res = false; break;
+            case smv_2_0 : if (any_ext5 (H5_SMIL_2_0)) return true; res = false; break;  
+            case smv_2_1 : if (any_ext5 (H5_SMIL_2_1)) return true; res = false; break;  
+            case smv_3_0 : if (any_ext5 (H5_SMIL_3_0)) return true; res = false; break;  
             default : break; } }
     if (has_rdfa ())
         if (context.has_rdfa ()) return true;
@@ -2788,6 +2853,14 @@ html_version get_min_version (const e_math_version e) noexcept
         case math_3 : return html_math_3;
         case math_4 : return html_math_4;
         case math_core : return html_math_core;
+        default : return html_0; } }
+
+html_version get_min_version (const e_smil_version e) noexcept
+{   switch (e)
+    {   case smv_1_0 : return html_smil_1_0;
+        case smv_2_0 : return html_smil_2_0;
+        case smv_2_1 : return html_smil_2_1;
+        case smv_3_0 : return html_smil_3_0;
         default : return html_0; } }
 
 html_version get_min_version (const e_jsonld_version e) noexcept

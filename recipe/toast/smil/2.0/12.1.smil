@@ -1,0 +1,14 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <seq>
+    <img src="butterfly.jpg" dur="5s" ...="" />
+    <img src="eagle.jpg" dur="5s" ...="" />
+    <img src="wolf.jpg" dur="5s" ...="" />
+    <img src="seal.jpg" dur="5s" ...="" />
+  </seq>
+
+</body>
+</smil>

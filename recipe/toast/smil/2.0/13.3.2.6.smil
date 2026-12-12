@@ -1,0 +1,12 @@
+<!DOCTYPE smil SYSTEM "http://www.example.org/myveryownSMIL.dtd">
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language"
+xmlns:mysmil="http://www.example.org/2001/SMIL40/Language">
+  <mysmil:foo>
+    ...
+  </mysmil:foo>
+<head>
+</head>
+<body>
+
+</body>
+</smil>

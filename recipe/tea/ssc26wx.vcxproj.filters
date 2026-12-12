@@ -1353,12 +1353,6 @@
     <Filter Include="Toast\CSS\3-spatial">
       <UniqueIdentifier>{a6602b1d-e064-4248-a3f3-ffcc13e9b3c1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Sauce\css_value">
-      <UniqueIdentifier>{6e8a8910-06fa-4cdf-92b9-1345ada13ab5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Heater\css_value">
-      <UniqueIdentifier>{54003ffb-f2ea-454c-b54f-04c39b942585}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Toast\Output\args">
       <UniqueIdentifier>{664e7847-c49c-4ee9-a1e9-097f3d338989}</UniqueIdentifier>
     </Filter>
@@ -1481,6 +1475,24 @@
     </Filter>
     <Filter Include="Toast\CSS\4-background">
       <UniqueIdentifier>{50261a8c-ff07-4d58-baa8-31f74a452e75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Heater\css\css_value">
+      <UniqueIdentifier>{54003ffb-f2ea-454c-b54f-04c39b942585}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sauce\attribute\avm">
+      <UniqueIdentifier>{40c323dc-3ffd-4f61-b75d-d7cfcc7c22ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sauce\css\css_property">
+      <UniqueIdentifier>{61e0552b-fe5d-4ecd-b898-a2cd393a1756}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sauce\css\css_value">
+      <UniqueIdentifier>{6e8a8910-06fa-4cdf-92b9-1345ada13ab5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sauce\attribute\attribute_constructor">
+      <UniqueIdentifier>{574f68f7-26b5-49bc-b97f-ef5c31b7f710}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Heater\css\css_property">
+      <UniqueIdentifier>{4e063c73-cc7f-4cec-ae07-efbb2ccc2480}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -1895,9 +1907,6 @@
     <ClInclude Include="..\heater\css\typed_property.h">
       <Filter>Heater\css</Filter>
     </ClInclude>
-    <ClInclude Include="..\heater\css\property_classes.h">
-      <Filter>Heater\css</Filter>
-    </ClInclude>
     <ClInclude Include="..\heater\css\arguments.h">
       <Filter>Heater\css</Filter>
     </ClInclude>
@@ -2166,10 +2175,10 @@
       <Filter>Heater\css</Filter>
     </ClInclude>
     <ClInclude Include="..\heater\css\value.h">
-      <Filter>Heater\css_value</Filter>
+      <Filter>Heater\css\css_value</Filter>
     </ClInclude>
     <ClInclude Include="..\heater\css\value_types.h">
-      <Filter>Heater\css_value</Filter>
+      <Filter>Heater\css\css_value</Filter>
     </ClInclude>
     <ClInclude Include="..\heater\stats\stats6.h">
       <Filter>Heater\stats</Filter>
@@ -2294,18 +2303,21 @@
     <ClInclude Include="..\heater\utility\category.h">
       <Filter>Heater\utility</Filter>
     </ClInclude>
+    <ClInclude Include="..\heater\attribute\attribute_constructor.h">
+      <Filter>Heater\attribute</Filter>
+    </ClInclude>
+    <ClInclude Include="..\heater\css\property_classes.h">
+      <Filter>Heater\css\css_property</Filter>
+    </ClInclude>
+    <ClInclude Include="..\heater\css\property_constructor.h">
+      <Filter>Heater\css\css_property</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\sauce\attribute\attr.cpp">
       <Filter>Sauce\attribute</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\attribute\attribute_constructor.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
     <ClCompile Include="..\sauce\attribute\attributes.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm.cpp">
       <Filter>Sauce\attribute</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\css.cpp">
@@ -2536,71 +2548,11 @@
     <ClCompile Include="..\sauce\parser\text-data.cpp">
       <Filter>Sauce\parser</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_a.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_i.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_d.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_s.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
     <ClCompile Include="..\sauce\attribute\namespace.cpp">
       <Filter>Sauce\attribute</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\main\abort.cpp">
       <Filter>Sauce\main</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_b.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_c.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_e.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_g.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_h.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_k.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_l.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_n.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_o.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_p.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_q.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_r.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_u.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_v.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_w.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_x.cpp">
-      <Filter>Sauce\attribute</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\utility\filesystem.cpp">
       <Filter>Sauce\utility</Filter>
@@ -2610,9 +2562,6 @@
     </ClCompile>
     <ClCompile Include="..\sauce\element\element_rdfa.cpp">
       <Filter>Sauce\element</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_rdf.cpp">
-      <Filter>Sauce\attribute</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\rdf\rdf.cpp">
       <Filter>Sauce\rdf</Filter>
@@ -2628,24 +2577,6 @@
     </ClCompile>
     <ClCompile Include="..\sauce\parser\jsonic.cpp">
       <Filter>Sauce\parser</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_f1.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_f2.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_m1.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_m2.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_t1.cpp">
-      <Filter>Sauce\attribute</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\attribute\avm_data_t2.cpp">
-      <Filter>Sauce\attribute</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\spell\nixspell.cpp">
       <Filter>Sauce\spell</Filter>
@@ -2723,9 +2654,6 @@
       <Filter>Sauce\css</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\weight.cpp">
-      <Filter>Sauce\css</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\property_constructor.cpp">
       <Filter>Sauce\css</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\css_class.cpp">
@@ -3001,12 +2929,6 @@
     <ClCompile Include="..\sauce\webpage\required.cpp">
       <Filter>Sauce\webpage</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value2.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
     <ClCompile Include="..\sauce\gui\gui-link.cpp">
       <Filter>Sauce\gui</Filter>
     </ClCompile>
@@ -3049,344 +2971,554 @@
     <ClCompile Include="..\sauce\utility\category.cpp">
       <Filter>Sauce\utility</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_css_t_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_css_t_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_2.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_css_u.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_3.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_css_v.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_4.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_css_w_z.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_5.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_d_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_6.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_d_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_7.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_d_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_8.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_e.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_9.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_f_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_10.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_f_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_11.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_f_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_12.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_g.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_1.cpp">
+      <Filter>Sauce\attribute\attribute_constructor</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_h.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_i_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_a.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_i_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_b.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_i_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_c.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_j_k.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_d.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_l_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_e.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_l_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_f1.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_l_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_f2.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_m_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_g.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_m_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_h.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_m_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_i.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_m_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_k.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_m_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_l.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_m_6.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_m1.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_n.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_m2.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_o.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_n.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_p_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_o.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_p_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_p.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_p_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_q.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_p_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_r.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_r_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_rdf.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_r_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_s.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_r_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_t1.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_r_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_t2.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_r_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_u.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_r_6.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_v.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_w.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\attribute\avm_data_x.cpp">
+      <Filter>Sauce\attribute\avm</Filter>
     </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_3.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_4.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_5.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_6.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_s_7.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_t_1.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_t_2.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_u_1.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_u_2.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_v_1.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_v_2.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_w.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_x_1.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_x_2.cpp">
-      <Filter>Sauce\css_value</Filter>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value_types_y_z.cpp">
-      <Filter>Sauce\css_value</Filter>
+    <ClCompile Include="..\sauce\css\value.cpp">
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_0_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_2_9.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_a_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_a_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_a_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_a_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_a_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_b_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_b_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_c_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_c_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_c_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_c_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_c_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_c_6.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_a_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_a_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_a_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_b_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_b_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_b_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_b_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_b_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_c_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_c_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_c_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_c_4.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_c_5.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_d.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_e_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_e_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_f_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_f_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_f_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_fn_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_fn_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_fn_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_g_h.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_i_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_i_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_j_k.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_l_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_l_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_l_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_m_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_m_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_n_o.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_p_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_p_q.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_r_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_r_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_s_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_s_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_s_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_t_1.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_t_2.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value_types_css_t_3.cpp">
-      <Filter>Sauce\css_value</Filter>
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_css_t_4.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_css_t_5.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_css_u.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_css_v.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_css_w_z.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_d_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_d_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_d_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_e_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_e_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_f_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_f_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_f_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_g.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_h.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_i_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_i_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_i_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_i_4.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_j_k.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_l_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_l_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_l_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_m_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_m_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_m_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_m_4.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_m_5.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_m_6.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_n.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_o_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_o_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_p_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_p_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_p_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_p_4.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_p_5.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_r_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_r_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_r_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_r_4.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_r_5.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_r_6.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_3.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_4.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_5.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_6.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_s_7.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_t_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_t_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_u_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_u_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_v_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_v_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_w.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_x_1.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_x_2.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\value_types_y_z.cpp">
+      <Filter>Sauce\css\css_value</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_1.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_2.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_3.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_4.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_5.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_6.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_7.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_8.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_9.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_10.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_11.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_12.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_13.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_14.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_15.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_16.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_17.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_18.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_19.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_20.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_21.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_22.cpp">
+      <Filter>Sauce\css\css_property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_23.cpp">
+      <Filter>Sauce\css\css_property</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

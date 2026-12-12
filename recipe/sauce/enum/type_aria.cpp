@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -808,12 +808,7 @@ void role_init (nitpick& nits)
         if (GSL_AT (furq, r) == 0) GSL_AT (furq, r) = i; } }
 
 bool is_role_lookup (const rolemap& rm, const html_version& v, const e_element elem, const e_aria_role role, flags_t* flags = nullptr)
-{   
-//    const auto range = rm.equal_range (role_key (elem, role));
-//    for (rmi i = range.first; i != range.second; ++i)
-    for (   rmi i = rm.find (role_key (elem, role));
-            (i != rm.cend ());
-            ++i)
+{   for (   rmi i = rm.find (role_key (elem, role)); (i != rm.cend ()); ++i)
         if (does_apply < html_version > (v, i -> second.from_, i -> second.to_))
         {   if (flags != nullptr) *flags = i -> second.flags_;
             return true; }

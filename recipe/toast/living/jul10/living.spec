@@ -59,7 +59,7 @@ PASS ../toast/living/jul10/autofocus.html
 6 autofocus
 8 missing_close invalid_attribute_version wrong_version autofocus
 8 missing_close
-10 inserted_missing_closure
+10 inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/jul10/b-1.html
 3 missing_close
@@ -824,7 +824,7 @@ PASS ../toast/living/jul10/pm.html
 15 attribute_name_unexpected_character missing_close
 17 enquote_value attribute_unrecognised missing_close unrecognised_attribute
 19 attribute_unrecognised attribute_name_unexpected_character missing_close unrecognised_attribute
-23 inserted_missing_closure
+23 inserted_missing_closure inserted_missing_closure inserted_missing_closure
 
 PASS ../toast/living/jul10/q.html
 7 use_double_quote_code
@@ -1242,9 +1242,9 @@ PASS ../toast/living/jul10/tls.html
 PASS ../toast/living/jul10/ufe.html
 0 title_required
 2 inserted_missing_parent missing_close inserted_missing_parent missing_close unrecognised_value unrecognised_value unrecognised_value unrecognised_value
-3 inserted_missing_closure inserted_missing_closure
+3 inserted_missing_closure inserted_missing_closure inserted_missing_closure
 4 inserted_missing_closure unrecognised_value
-5 inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
+5 inserted_missing_closure inserted_missing_closure inserted_missing_closure missing_close missing_open missing_open missing_open missing_open missing_open missing_open
 
 PASS ../toast/living/jul10/ul.html
 9 inserted_missing_closure

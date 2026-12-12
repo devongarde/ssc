@@ -1,0 +1,13 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <head>
+    <layout>
+      <region id="region" right="50" bottom="50"/>
+    </layout>
+  </head>
+  <body>
+    <img src="example.jpg" region="region">
+      <area shape="rect" coords="0%,0%,50%,50%" href="example1.smil"/>
+      <area shape="rect" coords="50%,50%,100%,100%" href="example2.smil"/>
+    </img>
+  </body
+</smil>

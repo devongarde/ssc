@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -112,7 +112,7 @@ e_status set_css_col_value (nitpick& nits, const html_version& v, const ::std::s
                 if (compare_no_case (s, "inherit"))
                     return s_good;
                 break; }
-        nits.pick (nit_css_colour, es_error, ec_css, quote (s), " is invalid in CSS ", v.long_css_version_name ());
+        nits.pick (nit_css_colour, es_error, ec_css, quote (s), " is invalid in CSS ", v.long_css_version_name (), " (8)");
         if (context.extra () || context.tell (es_debug))
         {   nits.merge (nuts);
             nits.merge (nets);

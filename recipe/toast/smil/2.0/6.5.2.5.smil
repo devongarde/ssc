@@ -1,0 +1,6 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  ...
+  <video src="http://www.example.org/CoolStuff">
+    <area href="http://www.example.org/AudioVideo" begin="0s" end="5s"/>
+    <area href="http://www.example.org/Style" begin="5s" end="10s"/>
+  </video>

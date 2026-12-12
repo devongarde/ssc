@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -98,6 +98,15 @@ hav_t havt_title [] =
     SVG_HTML_ATTRIBUTES (elem_title),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
+hav_t havt_toplayout [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_toplayout, a_backgroundcolour, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_toplayout, a_close, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_toplayout, a_height, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_toplayout, a_open, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_toplayout, a_width, EP_SMIL },
+    SMIL_20_COMMON (elem_toplayout),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
 hav_t havt_tr [] =
 {   { { HTML_2_0, HV_RFC_1942 | HV_DEPRECATED4 }, { XHTML_2_0 }, elem_tr, a_align, EP_WX },
     { { HTML_2_0, HV_NOT3, HE_IE }, { HTML_2_0 }, elem_tr, a_bgcolour, EP_WX },
@@ -144,14 +153,45 @@ hav_t havt_transformer [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_transition [] =
-{   { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transition, a_dur },
-    { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transition, a_fadecolour },
-    { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transition, a_endprogress},
-    { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transition, a_startprogress },
-    { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transition, a_subtype },
-    { { HTML_SVG12, HV_REQUIRED, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_transition, a_type },
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_bordercolour, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_borderwidth, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_direction, EP_SMIL },
+    { { HTML_SVG12, 0, HE_SVG_12_FULL, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_dur },
+    { { HTML_SVG12, 0, HE_SVG_12_FULL, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_endprogress},
+    { { HTML_SVG12, 0, HE_SVG_12_FULL, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_fadecolour },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_horzrepeat, EP_SMIL },
+    { { HTML_SVG12, 0, HE_SVG_12_FULL, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_startprogress },
+    { { HTML_SVG12, 0, HE_SVG_12_FULL, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_subtype },
+    { { HTML_SVG12, HV_REQUIRED, HE_SVG_12_FULL, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_type },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transition, a_vertrepeat, EP_SMIL },
     SVG_HTML_ATTRIBUTES (elem_transition),
+    SMIL_20_COMMON (elem_transition),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_transitionfilter [] =
+{   { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_begin },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_bordercolour, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_borderwidth, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_calcmode },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_dur },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_end },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_fadecolour },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_fill },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_from },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_horzrepeat, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_href },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_mode },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_repeatcount },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_repeatdur },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_subtype },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_to },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_type },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_values },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_transitionfilter, a_vertrepeat, EP_SMIL },
+    SMIL_20_ANIM (elem_transitionfilter),
+    SMIL_20_COMMON (elem_transitionfilter),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
 
 hav_t havt_transpose [] =
 {   MATH3_DEFS_ATTRIBUTES (elem_transpose),

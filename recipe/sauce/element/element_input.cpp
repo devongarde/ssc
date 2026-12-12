@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -73,6 +73,7 @@ void element::examine_input ()
     CONSTEXPR unsigned it_number = 1 << static_cast < unsigned > (i5_number);
     CONSTEXPR unsigned it_range = 1 << static_cast < unsigned > (i5_range);
     CONSTEXPR unsigned it_colour = 1 << static_cast < unsigned > (i5_colour);
+    CONSTEXPR unsigned it_checkbox = (1 << static_cast < unsigned > (i5_checkbox));
     CONSTEXPR unsigned it_check_radio = (1 << static_cast < unsigned > (i5_checkbox)) + (1 << static_cast < unsigned > (i5_radio));
     CONSTEXPR unsigned it_file = 1 << static_cast < unsigned > (i5_file);
     CONSTEXPR unsigned it_submit = 1 << static_cast < unsigned > (i5_submit);
@@ -301,6 +302,8 @@ void element::examine_input ()
         pick (nit_input_bad_mix, ed_50, "4.10.5 The input element", es_warning, ec_element, "SRC is ignored by type ", quote (n));
     if (a_.known (a_step) && ((t & (it_date_time | it_number | it_range)) == 0))
         pick (nit_input_bad_mix, ed_50, "4.10.5 The input element", es_warning, ec_element, "STEP is ignored by type ", quote (n));
+    if (a_.known (a_switch) && ((t & it_checkbox) == 0))
+        pick (nit_input_bad_mix, ed_dec26, "4.10.5 The input element", es_warning, ec_element, "SWITCH is ignored by type ", quote (n));
     if (a_.known (a_width) && ((t & it_image) == 0))
         pick (nit_input_bad_mix, ed_50, "4.10.5 The input element", es_warning, ec_element, "WIDTH is ignored by type ", quote (n));
     if (a_.known (a_role))

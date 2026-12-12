@@ -1,0 +1,9 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <audio src="song1.au" begin="indefinite" />
+
+</body>
+</smil>

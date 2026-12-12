@@ -1,0 +1,16 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <seq speed="2.0">
+    <video src="movie1.mpg" dur="10s" />
+    <video src="movie2.mpg" dur="10s" />
+    <img src="img1.jpg" begin="2s" dur="10s">
+      <animateMotion from="-100,0" to="0,0" dur="10s" />
+    </img>
+    <video src="movie4.mpg" dur="10s" />
+  </seq>
+
+</body>
+</smil>

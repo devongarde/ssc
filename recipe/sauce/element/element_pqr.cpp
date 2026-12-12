@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -51,6 +51,12 @@ void element::examine_picture ()
         pick (nit_not_img, ed_52, "4.7.3. The picture element", es_error, ec_element, "<PICTURE> must have one child <IMG>");
     else if (! was_img || order_warn)
         pick (nit_not_img, ed_52, "4.7.3. The picture element", es_error, ec_element, "under <PICTURE>, <SOURCE> must precede <IMG>"); }
+
+void element::examine_param ()
+{   test_no_role_no_aria ();
+    if (node_.version ().smil ()) return;
+    if (node_.version () > html_jun21)
+        pick (nit_version, es_error, ec_element, "<PARAM> was withdrawn in July 2021."); }
 
 void element::examine_piecewise ()
 {   bool otherwise = false, noted = false;

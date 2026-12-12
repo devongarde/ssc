@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -46,34 +46,28 @@ hav_t havt_pageset [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_par [] =
-{   { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_abstract, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_author, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_begin, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_copyright, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_dur, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_end, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_endsync, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_region, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_repeat, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_bitrate, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_captions, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_language, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_overdub_or_caption, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_required, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_screen_depth, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_system_screen_size, EP_SMIL },
-    { { HTML_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_title, EP_SMIL },
-    SMIL_ATTRIBUTES (elem_par),
+{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, a_endsync, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_12 }, { HTML_UNDEF }, elem_par, a_repeat, EP_SMIL },
+    { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_1_0 }, { HTML_UNDEF }, elem_par, a_title, EP_SMIL },
+    SMIL_1_MOPART (elem_par),
+    SMIL_20_CONTROL (elem_par),
+    SMIL_20_MEDXTRA (elem_par),
+    SMIL_20_TIMING (elem_par),
+    SMIL_20_COMMON (elem_par),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_param [] =
 {   { { HTML_4_0 }, { XHTML_2_0 }, elem_param, a_id },
     { { HTML_3_2, HV_REQUIRED }, { HTML_UNDEF }, elem_param, a_name },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_param, a_name, EP_SMIL },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_param, a_type },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_param, a_type, EP_SMIL },
     { { HTML_3_2 }, { XHTML_2_0 }, elem_param, a_value },
     { { HTML_SVG12, 0, HE_SVG_12_FULL }, { HTML_UNDEF }, elem_param, a_value },
     { { HTML_JAN05, HV_REQUIRED }, { HTML_UNDEF }, elem_param, a_value },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_param, a_value, EP_SMIL },
     { { HTML_4_0 }, { XHTML_2_0 }, elem_param, a_valuetype },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_param, a_valuetype, EP_SMIL },
     HTML4_ATTRIBUTES_BASE (elem_param),
     EXTRA_HTML5_ATTRIBUTES (elem_param),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
@@ -184,11 +178,15 @@ hav_t havt_pre [] =
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_prefetch [] =
-{   { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, a_bandwidth },
-    { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, a_mediacharacterencoding },
-    { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, a_mediacontentencodings },
-    { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, a_mediasize },
-    { { HTML_SVG12, 0, HE_SVG_12 }, { HTML_UNDEF }, elem_prefetch, a_mediatime },
+{   { { HTML_SVG12, 0, HE_SVG_12, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_prefetch, a_bandwidth },
+    { { HTML_SVG12, 0, HE_SVG_12, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_prefetch, a_mediacharacterencoding },
+    { { HTML_SVG12, 0, HE_SVG_12, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_prefetch, a_mediacontentencodings },
+    { { HTML_SVG12, 0, HE_SVG_12, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_prefetch, a_mediasize },
+    { { HTML_SVG12, 0, HE_SVG_12, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_prefetch, a_mediatime },
+    SMIL_20_MED (elem_prefetch),
+    SMIL_20_MEDXTRA (elem_prefetch),
+    SMIL_20_TIMING (elem_prefetch),
+    SMIL_20_COMMON (elem_prefetch),
     SVG_HTML_ATTRIBUTES (elem_prefetch),
     SVG_XLINK_ATTRIBUTES (elem_prefetch),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
@@ -199,6 +197,20 @@ hav_t havt_preventdefault [] =
 
 hav_t havt_primes [] =
 {   MATH3_DEFS_ATTRIBUTES (elem_primes),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_priorityclass [] =
+{   { { HTML_SMIL_1_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_endsync, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_higher, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_lower, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_pausedisplay, EP_SMIL }, // a_pausedisplay
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_peers, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_repeat, EP_SMIL },
+    { { HTML_SMIL_2_0, 0, 0, 0, 0, 0, H5_SMIL_2_0 }, { HTML_UNDEF }, elem_priorityclass, a_title, EP_SMIL },
+    SMIL_1_MOPART (elem_priorityclass),
+    SMIL_20_TIMING (elem_priorityclass),
+    SMIL_20_CONTROL (elem_priorityclass),
+    SMIL_20_COMMON (elem_priorityclass),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
 
 hav_t havt_product [] =

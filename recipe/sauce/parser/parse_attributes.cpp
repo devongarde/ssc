@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -265,6 +265,10 @@ void attributes_node::manage_xmlns (nitpick& nits, html_version& v)
                 case x_rsl : if (v < html_rsl) v = html_rsl; v.set_ext4 (H4_RSL); break;
                 case x_rss :
                 case x_syn : if (v < html_rss) v = html_rss; v.set_ext4 (H4_RSS); break;
+                case x_smil_1 : if (! v.smil ()) v.set_ext5 (H5_SMIL_1_0); break;
+                case x_smil_20 : if (! v.smil ()) v.set_ext5 (H5_SMIL_2_0); break;
+                case x_smil_21 : if (! v.smil ()) v.set_ext5 (H5_SMIL_2_1); break;
+                case x_smil_3 : if (! v.smil ()) v.set_ext5 (H5_SMIL_3_0); break;
                 case x_svg : if (! v.svg ()) v.set_ext (HE_SVG_10); break;
                 case x_trackback : if (v < html_trackback) v = html_trackback; v.set_ext4 (H4_TRACKBACK); break;
                 case x_xhtml_1_superseded :

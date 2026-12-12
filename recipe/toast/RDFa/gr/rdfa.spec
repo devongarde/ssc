@@ -36,4 +36,4 @@ PASS ../toast/RDFa/gr/example-1.html
 467 missing_close
 481 missing_close
 492 missing_close
-494 inserted_missing_closure
+494 inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure inserted_missing_closure

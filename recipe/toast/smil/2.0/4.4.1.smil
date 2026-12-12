@@ -1,0 +1,14 @@
+<smil xmlns="http://www.w3.org/2001/SMIL20/Language">
+  <body>
+    <seq>
+      <par>
+        <prefetch id="endimage"
+        src="http://www.example.org/logo.gif"/>
+        <text id="interlude"
+        src="http://www.example.org/pleasewait.html" fill="freeze"/>
+      </par>
+      <video id="main-event" src="rtsp://www.example.org/video.mpg"/>
+      <img src="http://www.example.org/logo.gif" dur="5s"/>
+    </seq>
+  </body>
+</smil>

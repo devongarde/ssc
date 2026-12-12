@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -256,4 +256,15 @@ hav_t havt_custom [] =
     { { HTML_JUL19 }, { HTML_UNDEF }, elem_custom, a_name },
     { { HTML_JUL19 }, { HTML_UNDEF }, elem_custom, a_readonly },
     STANDARD_HTMLS_4_5_ATTRIBUTES (elem_custom),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_customattributes [] =
+{   SMIL_20_COMMON (elem_customattributes),
+    { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };
+
+hav_t havt_customtest [] =
+{   { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_customtest, a_defaultstate },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_customtest, a_override },
+    { { HTML_SMIL_2_0 }, { HTML_UNDEF }, elem_customtest, a_uid },
+    SMIL_20_COMMON (elem_customtest),
     { { HTML_UNDEF }, { HTML_UNDEF }, elem_error, a_unknown } };

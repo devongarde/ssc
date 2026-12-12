@@ -1,0 +1,15 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <animate targetElement="foo" attributeName="bar" ...=""/>
+
+  <foo xmlns:xlink="http://www.w3.org/1999/xlink">
+    ...
+    <animate xlink:href="#foo" attributeName="bar" ...=""/>
+    ...
+  </foo>
+
+</body>
+</smil>

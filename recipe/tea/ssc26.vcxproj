@@ -56,6 +56,7 @@
     <ClInclude Include="..\heater\attribute\attribute.h" />
     <ClInclude Include="..\heater\attribute\attributes.h" />
     <ClInclude Include="..\heater\attribute\attribute_classes.h" />
+    <ClInclude Include="..\heater\attribute\attribute_constructor.h" />
     <ClInclude Include="..\heater\attribute\attr_state.h" />
     <ClInclude Include="..\heater\attribute\avm.h" />
     <ClInclude Include="..\heater\attribute\avm_data.h" />
@@ -118,6 +119,7 @@
     <ClInclude Include="..\heater\css\properties.h" />
     <ClInclude Include="..\heater\css\property.h" />
     <ClInclude Include="..\heater\css\property_classes.h" />
+    <ClInclude Include="..\heater\css\property_constructor.h" />
     <ClInclude Include="..\heater\css\rule.h" />
     <ClInclude Include="..\heater\css\rules.h" />
     <ClInclude Include="..\heater\css\selector.h" />
@@ -322,6 +324,18 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_1.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_10.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_11.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_12.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_2.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_3.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_4.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_5.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_6.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_7.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_8.cpp" />
+    <ClCompile Include="..\sauce\attribute\attribute_constructor_9.cpp" />
     <ClCompile Include="..\sauce\attribute\attr_state.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
@@ -708,6 +722,29 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="..\sauce\css\property_constructor_1.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_10.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_11.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_12.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_13.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_14.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_15.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_16.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_17.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_18.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_19.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_2.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_20.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_21.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_22.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_23.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_3.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_4.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_5.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_6.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_7.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_8.cpp" />
+    <ClCompile Include="..\sauce\css\property_constructor_9.cpp" />
     <ClCompile Include="..\sauce\css\rule.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
@@ -751,12 +788,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="..\sauce\css\value.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Profile|ARM64'">Use</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\sauce\css\value2.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='LeakSeek|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
@@ -827,7 +858,8 @@
     <ClCompile Include="..\sauce\css\value_types_d_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_d_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_d_3.cpp" />
-    <ClCompile Include="..\sauce\css\value_types_e.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_e_1.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_e_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_f_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_f_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_f_3.cpp" />
@@ -836,6 +868,7 @@
     <ClCompile Include="..\sauce\css\value_types_i_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_i_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_i_3.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_i_4.cpp" />
     <ClCompile Include="..\sauce\css\value_types_j_k.cpp" />
     <ClCompile Include="..\sauce\css\value_types_l_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_l_2.cpp" />
@@ -847,11 +880,13 @@
     <ClCompile Include="..\sauce\css\value_types_m_5.cpp" />
     <ClCompile Include="..\sauce\css\value_types_m_6.cpp" />
     <ClCompile Include="..\sauce\css\value_types_n.cpp" />
-    <ClCompile Include="..\sauce\css\value_types_o.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_o_1.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_o_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_3.cpp" />
     <ClCompile Include="..\sauce\css\value_types_p_4.cpp" />
+    <ClCompile Include="..\sauce\css\value_types_p_5.cpp" />
     <ClCompile Include="..\sauce\css\value_types_r_1.cpp" />
     <ClCompile Include="..\sauce\css\value_types_r_2.cpp" />
     <ClCompile Include="..\sauce\css\value_types_r_3.cpp" />
@@ -1926,7 +1961,6 @@
     <None Include="..\toast\coop\oct21\e\editing-2.html" />
     <None Include="..\toast\coop\oct21\e\el.html" />
     <None Include="..\toast\coop\oct21\e\em.html" />
-    <None Include="..\toast\coop\oct21\e\embed.html" />
     <None Include="..\toast\coop\oct21\e\ep.html" />
     <None Include="..\toast\coop\oct21\e\et.html" />
     <None Include="..\toast\coop\oct21\f\fieldset.html" />
@@ -2021,7 +2055,6 @@
     <None Include="..\toast\coop\oct21\o\optgroup.html" />
     <None Include="..\toast\coop\oct21\o\output.html" />
     <None Include="..\toast\coop\oct21\p\p.html" />
-    <None Include="..\toast\coop\oct21\p\param.html" />
     <None Include="..\toast\coop\oct21\p\pre.html" />
     <None Include="..\toast\coop\oct21\p\progress.html" />
     <None Include="..\toast\coop\oct21\q\q.html" />
@@ -4567,7 +4600,6 @@
     <None Include="..\toast\living\apr22\editing-2.html" />
     <None Include="..\toast\living\apr22\el.html" />
     <None Include="..\toast\living\apr22\em.html" />
-    <None Include="..\toast\living\apr22\embed.html" />
     <None Include="..\toast\living\apr22\ep.html" />
     <None Include="..\toast\living\apr22\et.html" />
     <None Include="..\toast\living\apr22\extra.html" />
@@ -4664,7 +4696,6 @@
     <None Include="..\toast\living\apr22\optgroup.html" />
     <None Include="..\toast\living\apr22\output.html" />
     <None Include="..\toast\living\apr22\p.html" />
-    <None Include="..\toast\living\apr22\param.html" />
     <None Include="..\toast\living\apr22\pre.html" />
     <None Include="..\toast\living\apr22\progress.html" />
     <None Include="..\toast\living\apr22\q.html" />
@@ -8943,6 +8974,238 @@
     <None Include="..\toast\living\jan26\var.html" />
     <None Include="..\toast\living\jan26\video.html" />
     <None Include="..\toast\living\jan26\wbr.html" />
+    <None Include="..\toast\living\jan27\1.10.1.html" />
+    <None Include="..\toast\living\jan27\1.10.2.html" />
+    <None Include="..\toast\living\jan27\1.10.3.html" />
+    <None Include="..\toast\living\jan27\1.11.2.html" />
+    <None Include="..\toast\living\jan27\1.11.3.html" />
+    <None Include="..\toast\living\jan27\10-1.html" />
+    <None Include="..\toast\living\jan27\10-10.html" />
+    <None Include="..\toast\living\jan27\10-2.html" />
+    <None Include="..\toast\living\jan27\10-3.html" />
+    <None Include="..\toast\living\jan27\10-4.html" />
+    <None Include="..\toast\living\jan27\10-5.html" />
+    <None Include="..\toast\living\jan27\10-6.html" />
+    <None Include="..\toast\living\jan27\10-7.html" />
+    <None Include="..\toast\living\jan27\10-8.html" />
+    <None Include="..\toast\living\jan27\10-9.html" />
+    <None Include="..\toast\living\jan27\12.html" />
+    <None Include="..\toast\living\jan27\13.1-1.html" />
+    <None Include="..\toast\living\jan27\13.1-10.html" />
+    <None Include="..\toast\living\jan27\13.1-11.html" />
+    <None Include="..\toast\living\jan27\13.1-12.html" />
+    <None Include="..\toast\living\jan27\13.1-13.html" />
+    <None Include="..\toast\living\jan27\13.1-14.html" />
+    <None Include="..\toast\living\jan27\13.1-2.html" />
+    <None Include="..\toast\living\jan27\13.1-3.html" />
+    <None Include="..\toast\living\jan27\13.1-4.html" />
+    <None Include="..\toast\living\jan27\13.1-5.html" />
+    <None Include="..\toast\living\jan27\13.1-6.html" />
+    <None Include="..\toast\living\jan27\13.1-7.html" />
+    <None Include="..\toast\living\jan27\13.1-8.html" />
+    <None Include="..\toast\living\jan27\13.1-9.html" />
+    <None Include="..\toast\living\jan27\13.2-1.html" />
+    <None Include="..\toast\living\jan27\13.2-2.html" />
+    <None Include="..\toast\living\jan27\13.2-3.html" />
+    <None Include="..\toast\living\jan27\15.css" />
+    <None Include="..\toast\living\jan27\15.html" />
+    <None Include="..\toast\living\jan27\16.html" />
+    <None Include="..\toast\living\jan27\2.3.2.html" />
+    <None Include="..\toast\living\jan27\3.1.6.html" />
+    <None Include="..\toast\living\jan27\3.2.1.1.html" />
+    <None Include="..\toast\living\jan27\3.2.1.2.html" />
+    <None Include="..\toast\living\jan27\3.2.1.3.html" />
+    <None Include="..\toast\living\jan27\3.2.1.4.html" />
+    <None Include="..\toast\living\jan27\3.2.1.5.html" />
+    <None Include="..\toast\living\jan27\3.2.1.6.html" />
+    <None Include="..\toast\living\jan27\3.2.2.html" />
+    <None Include="..\toast\living\jan27\3.2.5.1.xhtml" />
+    <None Include="..\toast\living\jan27\3.2.5.2.html" />
+    <None Include="..\toast\living\jan27\3.2.6.1.html" />
+    <None Include="..\toast\living\jan27\3.2.6.2.html" />
+    <None Include="..\toast\living\jan27\4.10.19.html" />
+    <None Include="..\toast\living\jan27\4.10.22.html" />
+    <None Include="..\toast\living\jan27\4.11.3.6.html" />
+    <None Include="..\toast\living\jan27\4.14.html" />
+    <None Include="..\toast\living\jan27\4.3.11-1.html" />
+    <None Include="..\toast\living\jan27\4.3.11-2.html" />
+    <None Include="..\toast\living\jan27\4.3.11-3.html" />
+    <None Include="..\toast\living\jan27\4.3.11-4.html" />
+    <None Include="..\toast\living\jan27\4.3.11-5.html" />
+    <None Include="..\toast\living\jan27\4.3.11-6.html" />
+    <None Include="..\toast\living\jan27\4.3.11-7.html" />
+    <None Include="..\toast\living\jan27\4.3.11-8.html" />
+    <None Include="..\toast\living\jan27\4.3.11-9.html" />
+    <None Include="..\toast\living\jan27\4.3.12-1.html" />
+    <None Include="..\toast\living\jan27\4.3.12-2.html" />
+    <None Include="..\toast\living\jan27\4.7.4.html" />
+    <None Include="..\toast\living\jan27\4.7.5.html" />
+    <None Include="..\toast\living\jan27\4.7.6.html" />
+    <None Include="..\toast\living\jan27\4.8.11.11.7.vtt" />
+    <None Include="..\toast\living\jan27\4.8.11.3.html" />
+    <None Include="..\toast\living\jan27\4.9.13.html" />
+    <None Include="..\toast\living\jan27\5.1.html" />
+    <None Include="..\toast\living\jan27\5.2-1.html" />
+    <None Include="..\toast\living\jan27\5.2-2.html" />
+    <None Include="..\toast\living\jan27\5.3.1.html" />
+    <None Include="..\toast\living\jan27\5.3.2-1.html" />
+    <None Include="..\toast\living\jan27\5.3.2-2.html" />
+    <None Include="..\toast\living\jan27\5.3.3.html" />
+    <None Include="..\toast\living\jan27\5.3.4.html" />
+    <None Include="..\toast\living\jan27\6.1.html" />
+    <None Include="..\toast\living\jan27\6.11.html" />
+    <None Include="..\toast\living\jan27\6.12.html" />
+    <None Include="..\toast\living\jan27\6.3.html" />
+    <None Include="..\toast\living\jan27\6.6.html" />
+    <None Include="..\toast\living\jan27\6.7.html" />
+    <None Include="..\toast\living\jan27\6.8.html" />
+    <None Include="..\toast\living\jan27\7.2-1.html" />
+    <None Include="..\toast\living\jan27\7.2-2.html" />
+    <None Include="..\toast\living\jan27\7.2-3.html" />
+    <None Include="..\toast\living\jan27\7.2-4.html" />
+    <None Include="..\toast\living\jan27\7.3-1.html" />
+    <None Include="..\toast\living\jan27\7.3-2.html" />
+    <None Include="..\toast\living\jan27\7.5-1.html" />
+    <None Include="..\toast\living\jan27\7.5-2.html" />
+    <None Include="..\toast\living\jan27\7.5-3.html" />
+    <None Include="..\toast\living\jan27\7.5-4.html" />
+    <None Include="..\toast\living\jan27\8.1-1.html" />
+    <None Include="..\toast\living\jan27\8.1-2.html" />
+    <None Include="..\toast\living\jan27\8.1-3.html" />
+    <None Include="..\toast\living\jan27\8.1-4.html" />
+    <None Include="..\toast\living\jan27\8.1-5.html" />
+    <None Include="..\toast\living\jan27\8.1-6.html" />
+    <None Include="..\toast\living\jan27\8.1-7.html" />
+    <None Include="..\toast\living\jan27\8.1-8.html" />
+    <None Include="..\toast\living\jan27\8.1-9.html" />
+    <None Include="..\toast\living\jan27\8.9.html" />
+    <None Include="..\toast\living\jan27\a.html" />
+    <None Include="..\toast\living\jan27\abbr.html" />
+    <None Include="..\toast\living\jan27\address.html" />
+    <None Include="..\toast\living\jan27\alternate.html" />
+    <None Include="..\toast\living\jan27\area.html" />
+    <None Include="..\toast\living\jan27\article-1.html" />
+    <None Include="..\toast\living\jan27\article-2.html" />
+    <None Include="..\toast\living\jan27\aside-1.html" />
+    <None Include="..\toast\living\jan27\aside-2.html" />
+    <None Include="..\toast\living\jan27\b.html" />
+    <None Include="..\toast\living\jan27\base.html" />
+    <None Include="..\toast\living\jan27\bdi.html" />
+    <None Include="..\toast\living\jan27\blockquote.html" />
+    <None Include="..\toast\living\jan27\body.html" />
+    <None Include="..\toast\living\jan27\bookmark.html" />
+    <None Include="..\toast\living\jan27\br.html" />
+    <None Include="..\toast\living\jan27\button.html" />
+    <None Include="..\toast\living\jan27\canvas.html" />
+    <None Include="..\toast\living\jan27\caption.html" />
+    <None Include="..\toast\living\jan27\cite.html" />
+    <None Include="..\toast\living\jan27\code.html" />
+    <None Include="..\toast\living\jan27\custom.html" />
+    <None Include="..\toast\living\jan27\data.html" />
+    <None Include="..\toast\living\jan27\datalist.html" />
+    <None Include="..\toast\living\jan27\dd.html" />
+    <None Include="..\toast\living\jan27\del.html" />
+    <None Include="..\toast\living\jan27\details.html" />
+    <None Include="..\toast\living\jan27\dfn.html" />
+    <None Include="..\toast\living\jan27\dialogue.html" />
+    <None Include="..\toast\living\jan27\div.html" />
+    <None Include="..\toast\living\jan27\dl.html" />
+    <None Include="..\toast\living\jan27\dt.html" />
+    <None Include="..\toast\living\jan27\em.html" />
+    <None Include="..\toast\living\jan27\fieldset.html" />
+    <None Include="..\toast\living\jan27\figcaption.html" />
+    <None Include="..\toast\living\jan27\figure-1.html" />
+    <None Include="..\toast\living\jan27\figure-2.html" />
+    <None Include="..\toast\living\jan27\footer-1.html" />
+    <None Include="..\toast\living\jan27\footer-2.html" />
+    <None Include="..\toast\living\jan27\footer-3.html" />
+    <None Include="..\toast\living\jan27\form.html" />
+    <None Include="..\toast\living\jan27\h1-h6-1.html" />
+    <None Include="..\toast\living\jan27\h1-h6-2.html" />
+    <None Include="..\toast\living\jan27\head-1.html" />
+    <None Include="..\toast\living\jan27\head-2.html" />
+    <None Include="..\toast\living\jan27\header-1.html" />
+    <None Include="..\toast\living\jan27\header-2.html" />
+    <None Include="..\toast\living\jan27\help.html" />
+    <None Include="..\toast\living\jan27\hgroup.html" />
+    <None Include="..\toast\living\jan27\hr.html" />
+    <None Include="..\toast\living\jan27\html.html" />
+    <None Include="..\toast\living\jan27\i.html" />
+    <None Include="..\toast\living\jan27\icon.html" />
+    <None Include="..\toast\living\jan27\iframe.html" />
+    <None Include="..\toast\living\jan27\img-1.html" />
+    <None Include="..\toast\living\jan27\img-2.html" />
+    <None Include="..\toast\living\jan27\img-3.html" />
+    <None Include="..\toast\living\jan27\index.html" />
+    <None Include="..\toast\living\jan27\input.html" />
+    <None Include="..\toast\living\jan27\ins.html" />
+    <None Include="..\toast\living\jan27\kbd.html" />
+    <None Include="..\toast\living\jan27\label.html" />
+    <None Include="..\toast\living\jan27\licence.html" />
+    <None Include="..\toast\living\jan27\link.html" />
+    <None Include="..\toast\living\jan27\living.conf" />
+    <None Include="..\toast\living\jan27\living.spec" />
+    <None Include="..\toast\living\jan27\main-1.html" />
+    <None Include="..\toast\living\jan27\main-2.html" />
+    <None Include="..\toast\living\jan27\map.html" />
+    <None Include="..\toast\living\jan27\mark.html" />
+    <None Include="..\toast\living\jan27\mathml.html" />
+    <None Include="..\toast\living\jan27\menu.html" />
+    <None Include="..\toast\living\jan27\meta-1.html" />
+    <None Include="..\toast\living\jan27\meta-2.html" />
+    <None Include="..\toast\living\jan27\meta-3.html" />
+    <None Include="..\toast\living\jan27\meta-4.html" />
+    <None Include="..\toast\living\jan27\meter.html" />
+    <None Include="..\toast\living\jan27\modulepreload.html" />
+    <None Include="..\toast\living\jan27\nav-1.html" />
+    <None Include="..\toast\living\jan27\nav-2.html" />
+    <None Include="..\toast\living\jan27\nav-3.html" />
+    <None Include="..\toast\living\jan27\noopener.html" />
+    <None Include="..\toast\living\jan27\noreferrer.html" />
+    <None Include="..\toast\living\jan27\noscript.html" />
+    <None Include="..\toast\living\jan27\object.html" />
+    <None Include="..\toast\living\jan27\ol.html" />
+    <None Include="..\toast\living\jan27\opener.html" />
+    <None Include="..\toast\living\jan27\optgroup.html" />
+    <None Include="..\toast\living\jan27\output.html" />
+    <None Include="..\toast\living\jan27\p.html" />
+    <None Include="..\toast\living\jan27\pre.html" />
+    <None Include="..\toast\living\jan27\progress.html" />
+    <None Include="..\toast\living\jan27\q.html" />
+    <None Include="..\toast\living\jan27\rp.html" />
+    <None Include="..\toast\living\jan27\ruby.html" />
+    <None Include="..\toast\living\jan27\s.html" />
+    <None Include="..\toast\living\jan27\samp.html" />
+    <None Include="..\toast\living\jan27\script.html" />
+    <None Include="..\toast\living\jan27\search-1.html" />
+    <None Include="..\toast\living\jan27\search-2.html" />
+    <None Include="..\toast\living\jan27\section-1.html" />
+    <None Include="..\toast\living\jan27\section-2.html" />
+    <None Include="..\toast\living\jan27\select.html" />
+    <None Include="..\toast\living\jan27\small.html" />
+    <None Include="..\toast\living\jan27\source.html" />
+    <None Include="..\toast\living\jan27\span.html" />
+    <None Include="..\toast\living\jan27\strong.html" />
+    <None Include="..\toast\living\jan27\style.html" />
+    <None Include="..\toast\living\jan27\supsub.html" />
+    <None Include="..\toast\living\jan27\table.html" />
+    <None Include="..\toast\living\jan27\tag-1.html" />
+    <None Include="..\toast\living\jan27\tag-2.html" />
+    <None Include="..\toast\living\jan27\td.html" />
+    <None Include="..\toast\living\jan27\template-1.html" />
+    <None Include="..\toast\living\jan27\template-2.html" />
+    <None Include="..\toast\living\jan27\textarea.html" />
+    <None Include="..\toast\living\jan27\th.html" />
+    <None Include="..\toast\living\jan27\thead.html" />
+    <None Include="..\toast\living\jan27\time.html" />
+    <None Include="..\toast\living\jan27\title-1.html" />
+    <None Include="..\toast\living\jan27\title-2.html" />
+    <None Include="..\toast\living\jan27\track.html" />
+    <None Include="..\toast\living\jan27\u.html" />
+    <None Include="..\toast\living\jan27\ul.html" />
+    <None Include="..\toast\living\jan27\var.html" />
+    <None Include="..\toast\living\jan27\video.html" />
+    <None Include="..\toast\living\jan27\wbr.html" />
     <None Include="..\toast\living\jul07\a.html" />
     <None Include="..\toast\living\jul07\abbr.html" />
     <None Include="..\toast\living\jul07\address.html" />
@@ -10871,7 +11134,6 @@
     <None Include="..\toast\living\jul21\editing-2.html" />
     <None Include="..\toast\living\jul21\el.html" />
     <None Include="..\toast\living\jul21\em.html" />
-    <None Include="..\toast\living\jul21\embed.html" />
     <None Include="..\toast\living\jul21\ep.html" />
     <None Include="..\toast\living\jul21\et.html" />
     <None Include="..\toast\living\jul21\fieldset.html" />
@@ -10966,7 +11228,6 @@
     <None Include="..\toast\living\jul21\optgroup.html" />
     <None Include="..\toast\living\jul21\output.html" />
     <None Include="..\toast\living\jul21\p.html" />
-    <None Include="..\toast\living\jul21\param.html" />
     <None Include="..\toast\living\jul21\pre.html" />
     <None Include="..\toast\living\jul21\progress.html" />
     <None Include="..\toast\living\jul21\q.html" />
@@ -11117,7 +11378,6 @@
     <None Include="..\toast\living\jul22\editing-2.html" />
     <None Include="..\toast\living\jul22\el.html" />
     <None Include="..\toast\living\jul22\em.html" />
-    <None Include="..\toast\living\jul22\embed.html" />
     <None Include="..\toast\living\jul22\ep.html" />
     <None Include="..\toast\living\jul22\et.html" />
     <None Include="..\toast\living\jul22\extra.html" />
@@ -12400,7 +12660,6 @@
     <None Include="..\toast\living\oct21\editing-2.html" />
     <None Include="..\toast\living\oct21\el.html" />
     <None Include="..\toast\living\oct21\em.html" />
-    <None Include="..\toast\living\oct21\embed.html" />
     <None Include="..\toast\living\oct21\ep.html" />
     <None Include="..\toast\living\oct21\et.html" />
     <None Include="..\toast\living\oct21\fieldset.html" />
@@ -12495,7 +12754,6 @@
     <None Include="..\toast\living\oct21\optgroup.html" />
     <None Include="..\toast\living\oct21\output.html" />
     <None Include="..\toast\living\oct21\p.html" />
-    <None Include="..\toast\living\oct21\param.html" />
     <None Include="..\toast\living\oct21\pre.html" />
     <None Include="..\toast\living\oct21\progress.html" />
     <None Include="..\toast\living\oct21\q.html" />
@@ -15742,6 +16000,9 @@
     <None Include="..\toast\other\nits\index.html" />
     <None Include="..\toast\other\nits\nits.conf" />
     <None Include="..\toast\other\nits\nits.spec" />
+    <None Include="..\toast\other\nosnippet\index.html" />
+    <None Include="..\toast\other\nosnippet\nosnippet.conf" />
+    <None Include="..\toast\other\nosnippet\nosnippet.spec" />
     <None Include="..\toast\other\parsing\comment.html" />
     <None Include="..\toast\other\parsing\doctype-missing.html" />
     <None Include="..\toast\other\parsing\elementerror.html" />
@@ -16353,6 +16614,89 @@
     <None Include="..\toast\smil\1.0\index.html" />
     <None Include="..\toast\smil\1.0\smil.conf" />
     <None Include="..\toast\smil\1.0\smil.spec" />
+    <None Include="..\toast\smil\2.0\10.10.2.smil" />
+    <None Include="..\toast\smil\2.0\10.2.smil" />
+    <None Include="..\toast\smil\2.0\10.3.1.smil" />
+    <None Include="..\toast\smil\2.0\10.3.2.smil" />
+    <None Include="..\toast\smil\2.0\10.3.3.smil" />
+    <None Include="..\toast\smil\2.0\10.3.4.smil" />
+    <None Include="..\toast\smil\2.0\10.5.2.smil" />
+    <None Include="..\toast\smil\2.0\10.5.3.smil" />
+    <None Include="..\toast\smil\2.0\10.6.2.smil" />
+    <None Include="..\toast\smil\2.0\10.8.1.smil" />
+    <None Include="..\toast\smil\2.0\10.8.2.smil" />
+    <None Include="..\toast\smil\2.0\10.8.3.smil" />
+    <None Include="..\toast\smil\2.0\10.8.4.smil" />
+    <None Include="..\toast\smil\2.0\10.8.5.smil" />
+    <None Include="..\toast\smil\2.0\10.8.6.smil" />
+    <None Include="..\toast\smil\2.0\11.1.1.smil" />
+    <None Include="..\toast\smil\2.0\11.1.3.smil" />
+    <None Include="..\toast\smil\2.0\12.1.smil" />
+    <None Include="..\toast\smil\2.0\12.4.1.smil" />
+    <None Include="..\toast\smil\2.0\12.4.2.smil" />
+    <None Include="..\toast\smil\2.0\12.4.3.smil" />
+    <None Include="..\toast\smil\2.0\12.5.1.smil" />
+    <None Include="..\toast\smil\2.0\12.5.2.smil" />
+    <None Include="..\toast\smil\2.0\12.6.smil" />
+    <None Include="..\toast\smil\2.0\13.3.11.1.smil" />
+    <None Include="..\toast\smil\2.0\13.3.11.2.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.4.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.5.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.6.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.9.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.a.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.b.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.c.smil" />
+    <None Include="..\toast\smil\2.0\13.3.2.d.smil" />
+    <None Include="..\toast\smil\2.0\13.3.8.smil" />
+    <None Include="..\toast\smil\2.0\14.3.3.1.smil" />
+    <None Include="..\toast\smil\2.0\14.3.3.2.smil" />
+    <None Include="..\toast\smil\2.0\14.3.3.3.smil" />
+    <None Include="..\toast\smil\2.0\14.3.3.4.smil" />
+    <None Include="..\toast\smil\2.0\14.4.2.1.smil" />
+    <None Include="..\toast\smil\2.0\14.4.2.2.smil" />
+    <None Include="..\toast\smil\2.0\14.4.2.3.smil" />
+    <None Include="..\toast\smil\2.0\14.4.2.4.smil" />
+    <None Include="..\toast\smil\2.0\14.4.2.5.smil" />
+    <None Include="..\toast\smil\2.0\3.2.1.smil" />
+    <None Include="..\toast\smil\2.0\3.2.5.smil" />
+    <None Include="..\toast\smil\2.0\3.2.6.smil" />
+    <None Include="..\toast\smil\2.0\3.4.1.smil" />
+    <None Include="..\toast\smil\2.0\3.4.2.smil" />
+    <None Include="..\toast\smil\2.0\3.4.4.smil" />
+    <None Include="..\toast\smil\2.0\3.5.2.smil" />
+    <None Include="..\toast\smil\2.0\3.7.1.smil" />
+    <None Include="..\toast\smil\2.0\4.2.1.smil" />
+    <None Include="..\toast\smil\2.0\4.3.1.smil" />
+    <None Include="..\toast\smil\2.0\4.4.1.html" />
+    <None Include="..\toast\smil\2.0\4.4.1.smil" />
+    <None Include="..\toast\smil\2.0\5.2.smil" />
+    <None Include="..\toast\smil\2.0\5.3.1.smil" />
+    <None Include="..\toast\smil\2.0\5.6.2.smil" />
+    <None Include="..\toast\smil\2.0\5.9.1.smil" />
+    <None Include="..\toast\smil\2.0\5.9.2.smil" />
+    <None Include="..\toast\smil\2.0\5.9.4.smil" />
+    <None Include="..\toast\smil\2.0\6.4.1.smil" />
+    <None Include="..\toast\smil\2.0\6.4.2.smil" />
+    <None Include="..\toast\smil\2.0\6.5.1.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.1.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.2.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.3.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.4.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.5.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.6.1.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.6.2.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.7.1.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.7.2.smil" />
+    <None Include="..\toast\smil\2.0\6.5.2.8.smil" />
+    <None Include="..\toast\smil\2.0\6.6.1.1.smil" />
+    <None Include="..\toast\smil\2.0\6.6.1.2.html" />
+    <None Include="..\toast\smil\2.0\6.6.1.2.smil" />
+    <None Include="..\toast\smil\2.0\7.10.1.smil" />
+    <None Include="..\toast\smil\2.0\7.4.1.smil" />
+    <None Include="..\toast\smil\2.0\7.4.2.smil" />
+    <None Include="..\toast\smil\2.0\7.8.1.smil" />
+    <None Include="..\toast\smil\2.0\8.4.smil" />
     <None Include="..\toast\smil\2.0\index.html" />
     <None Include="..\toast\smil\2.0\smil.conf" />
     <None Include="..\toast\smil\2.0\smil.spec" />
@@ -16362,11 +16706,20 @@
     <None Include="..\toast\smil\3.0\index.html" />
     <None Include="..\toast\smil\3.0\smil.conf" />
     <None Include="..\toast\smil\3.0\smil.spec" />
+    <None Include="..\toast\smil\wikibooks\1.smil" />
+    <None Include="..\toast\smil\wikibooks\2.smil" />
+    <None Include="..\toast\smil\wikibooks\index.html" />
+    <None Include="..\toast\smil\wikibooks\smil.conf" />
+    <None Include="..\toast\smil\wikibooks\smil.spec" />
+    <None Include="..\toast\snippet\accept\snippet.conf" />
+    <None Include="..\toast\snippet\accept\snippet.spec" />
     <None Include="..\toast\snippet\conf\snippet.conf" />
     <None Include="..\toast\snippet\conf\snippet.spec" />
     <None Include="..\toast\snippet\dance" />
     <None Include="..\toast\snippet\kiwi\snippet.conf" />
     <None Include="..\toast\snippet\kiwi\snippet.spec" />
+    <None Include="..\toast\snippet\reject\snippet.conf" />
+    <None Include="..\toast\snippet\reject\snippet.spec" />
     <None Include="..\toast\snippet\simple\pre.bat" />
     <None Include="..\toast\snippet\simple\pre.sh" />
     <None Include="..\toast\snippet\simple\snippet.conf" />
@@ -17830,9 +18183,8 @@
     <Text Include="..\toast\other\security\pgp-key.txt" />
     <Text Include="..\toast\README.txt" />
     <Text Include="..\toast\shadow\update\README.txt" />
-    <Text Include="..\toast\signing\sign-pw\password.txt" />
+    <Text Include="..\toast\signing\sign-pw\README.txt" />
     <Text Include="..\toast\signing\sign\opensslbug.txt" />
-    <Text Include="..\toast\signing\verify-pw\password.txt" />
     <Text Include="..\toast\signing\verify\opensslbug.txt" />
     <Text Include="..\toast\snippet\README.txt" />
     <Text Include="..\toast\spell\spell\list.txt" />
@@ -18206,7 +18558,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;crypto.lib;ssl.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;crypto.lib;ssl.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
@@ -18250,7 +18602,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
@@ -18300,7 +18652,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
       <Profile>false</Profile>
@@ -18344,7 +18696,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
       <Profile>true</Profile>
@@ -18382,7 +18734,7 @@
       <SubSystem>Console</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalOptions>/PDBCOMPRESS /pdbpagesize:8192 %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
@@ -18413,7 +18765,7 @@
       <SubSystem>Console</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>
       <StackReserveSize>67108864</StackReserveSize>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalOptions>/PDBCOMPRESS /pdbpagesize:8192 %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
@@ -18441,7 +18793,7 @@
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <SubSystem>Console</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>
@@ -18477,7 +18829,7 @@
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;Secur32.lib;crypt32.lib;icu.lib;ssl.lib;crypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateMapFile>true</GenerateMapFile>
       <SubSystem>Console</SubSystem>
       <HeapReserveSize>33554432</HeapReserveSize>

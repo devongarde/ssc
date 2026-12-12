@@ -1,6 +1,6 @@
 ssc
-0.2.37
-(c) 2020-2026 Dylan Harris, https://dylanharris.org/
+0.2.38
+(c) 2020-2027 Dylan Harris, https://dylanharris.org/
 
 *** ../toast/ssc-test/lines.txt
 1  201

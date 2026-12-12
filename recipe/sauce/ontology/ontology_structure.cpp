@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -577,6 +577,14 @@ microdata_structure ontology_structure [] =
     { { s_croissant, 1, 3 }, { 0, 0 }, cr_datasource, cp_recordset },
     { { s_croissant, 0, 3 }, { 0, 0 }, cr_datasource, cp_transform },
 
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_evaluationtask, cp_evaluatedsolution },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_evaluationtask, cp_evaluationresults },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_evaluationtask, cp_metric },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_evaluationtask, cp_value },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_evaluationtask, sp_isbasedon },
+
+    { { s_croissant, 1, 103 }, { 0, 0 }, cr_executioninfo, cp_environment },
+
     { { s_croissant, 0, 3 }, { 0, 0 }, cr_extract, cp_column },
     { { s_croissant, 1, 100 }, { 0, 0 }, cr_extract, cp_content },
     { { s_croissant, 0, 3 }, { 0, 0 }, cr_extract, cp_fileproperty },
@@ -609,6 +617,13 @@ microdata_structure ontology_structure [] =
     { { s_croissant, 0, 2 }, { 0, 0 }, cr_fileset, cp_excludes },
     { { s_croissant, 0, 2 }, { 0, 0 }, cr_fileset, cp_includes },
 
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_implementationspec, cp_environment },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_implementationspec, cp_tests },
+
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_inputspec, cp_schema },
+
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_outputspec, cp_schema },
+
     { { s_croissant, 1, 101 }, { 0, 0 }, cr_recordset, cp_annotation },
     { { s_croissant, 0, 2 }, { 0, 0 }, cr_recordset, cp_data },
     { { s_croissant, 1, 4 }, { 0, 0 }, cr_recordset, cp_datatype },
@@ -625,6 +640,13 @@ microdata_structure ontology_structure [] =
     { { s_croissant, 0, 2 }, { s_croissant, 1, 21 }, cr_reference, cp_field },
     { { s_croissant, 0, 2 }, { s_croissant, 1, 21 }, cr_reference, cp_fileobject },
     { { s_croissant, 1, 3 }, { s_croissant, 1, 21 }, cr_reference, cp_recordset },
+
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cp_evaluation },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cp_execution },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cp_implementation },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cp_input },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cp_output },
+    { { s_croissant, 1, 102 }, { 0, 0 }, cr_task, cp_subtask },
 
     { { s_croissant, 1, 1 }, { s_croissant, 1, 100 }, cr_transform, cp_delimiter },
     { { s_croissant, 1, 1 }, { s_croissant, 1, 100 }, cr_transform, cp_jsonquery },

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -122,6 +122,12 @@ template < > struct type_master < t_aces > : four_value < t_aces, e_aces, sz_aut
 template < > struct type_master < t_actiontype2 > : four_value < t_actiontype2, e_actiontype, sz_toggle, sz_statusline, sz_tooltip, sz_highlight >
 { using four_value < t_actiontype2, e_actiontype, sz_toggle, sz_statusline, sz_tooltip, sz_highlight > :: four_value; };
 
+template < > struct type_master < t_actuate > : four_value < t_actuate, e_actuate, sz_none, sz_onload, sz_onrequest, sz_other >
+{ using four_value < t_actuate, e_actuate, sz_none, sz_onload, sz_onrequest, sz_other > :: four_value; };
+
+template < > struct type_master < t_aflm > : four_value < t_aflm, e_aflm, sz_all, sz_first, sz_last, sz_media >
+{ using four_value < t_aflm, e_aflm, sz_all, sz_first, sz_last, sz_media > :: four_value; };
+
 template < > struct type_master < t_aftw > : four_value < t_aftw, e_aftw, sz_at, sz_from, sz_to, sz_with >
 { using four_value < t_aftw, e_aftw, sz_at, sz_from, sz_to, sz_with > :: four_value; };
 
@@ -133,9 +139,6 @@ template < > struct type_master < t_aligndec > : four_value < t_aligndec, e_alig
 
 template < > struct type_master < t_alignfig > : four_value < t_alignfig, e_alignfig, sz_centre, sz_float, sz_left, sz_right >
 { using four_value < t_alignfig, e_alignfig, sz_centre, sz_float, sz_left, sz_right > :: four_value; };
-
-template < > struct type_master < t_analysis > : four_value < t_analysis, e_analysis, sz_default, sz_original, sz_aug25, sz_dec25 >
-{ using four_value < t_analysis, e_analysis, sz_default, sz_original, sz_aug25, sz_dec25 > :: four_value; };
 
 template < > struct type_master < t_arabicenum > : four_value < t_arabicenum, e_arabicenum, sz_initial, sz_medial, sz_terminal, sz_isolated >
 { using four_value < t_arabicenum, e_arabicenum, sz_initial, sz_medial, sz_terminal, sz_isolated > :: four_value; };
@@ -308,6 +311,9 @@ template < > struct type_master < t_ddny > : four_value < t_ddny, e_ddny, sz_dev
 template < > struct type_master < t_device > : four_value < t_device, e_device, sz_media, sz_fs, sz_rs232, sz_usb >
 { using four_value < t_device, e_device, sz_media, sz_fs, sz_rs232, sz_usb > :: four_value; };
 
+template < > struct type_master < t_dnps > : four_value < t_dnps, e_dnps, sz_defer, sz_never, sz_pause, sz_stop >
+{ using four_value < t_dnps, e_dnps, sz_defer, sz_never, sz_pause, sz_stop > :: four_value; };
+
 template < > struct type_master < t_dsc2 > : four_value < t_dsc2, e_dsc2, sz_circle, sz_disc, sz_square, sz_none >
 { using four_value < t_dsc2, e_dsc2, sz_circle, sz_disc, sz_square, sz_none > :: four_value; };
 
@@ -397,6 +403,12 @@ template < > struct type_master < t_recipe_skill > : four_value < t_recipe_skill
 
 template < > struct type_master < t_required_page > : four_value < t_required_page, e_required_page, sz_none, sz_all, sz_front, sz_index >
 { using four_value < t_required_page, e_required_page, sz_none, sz_all, sz_front, sz_index > :: four_value; };
+
+template < > struct type_master < t_restart > : four_value < t_restart, e_restart, sz_always, sz_default, sz_never, sz_whennotactive >
+{ using four_value < t_restart, e_restart, sz_always, sz_default, sz_never, sz_whennotactive > :: four_value; };
+
+template < > struct type_master < t_restart_default > : four_value < t_restart_default, e_restart_default, sz_always, sz_inherit, sz_never, sz_whennotactive >
+{ using four_value < t_restart_default, e_restart_default, sz_always, sz_inherit, sz_never, sz_whennotactive > :: four_value; };
 
 template < > struct type_master < t_rsvp > : four_value < t_rsvp, e_rsvp, sz_yes, sz_no, sz_maybe, sz_interested >
 { using four_value < t_rsvp, e_rsvp, sz_yes, sz_no, sz_maybe, sz_interested > :: four_value; };

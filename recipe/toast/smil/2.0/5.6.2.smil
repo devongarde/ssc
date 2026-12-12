@@ -1,0 +1,16 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <layout>
+    <topLayout id="WinV" title="Video" width="320" height="240"/>
+    <region id="pictures" title="pictures" height="100%" fit="meet"/>
+    </topLayout>
+    <topLayout id="WinC" title="Captions" width="320" height="60">
+      <region id="captions" title="caption text" top="90%" fit="meet"/>
+    </topLayout>
+  </layout>
+
+</body>
+</smil>

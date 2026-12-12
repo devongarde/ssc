@@ -1,0 +1,98 @@
+<smil>
+<head>
+</head>
+<body>
+
+  <par>
+    <img src="butterfly.jpg" dur="10s" />
+    <img src="eagle.jpg" begin="3s" dur="4s" />
+  </par>
+
+  <seq>
+    <img src="butterfly.jpg" dur="5s" ...="" />
+    <img src="eagle.jpg" dur="5s" ...="" />
+  </seq>
+
+  <transition id="toblack1s" type="fade" subtype="fadeToColor"
+  fadeColor="#000000" dur="1s"/>
+
+  <par>
+    <img ...="" dur="10s" transOut="toblack1s" fill="freeze"/>
+    <video ...="" dur="30s" transOut="toblack1s"/>
+  </par>
+
+  <transition id="toblack1s" type="fade" subtype="fadeToColor"
+  fadeColor="#000000" dur="1s"/>
+
+  <par>
+    <img ...="" dur="10s" transOut="toblack1s" fill="remove"/>
+    <video ...="" dur="30s" transOut="toblack1s"/>
+  </par>
+
+  <seq>
+    <video src="foo1.mpg" fill="transition"...="" />
+    <video src="foo2.mpg" transIn="xfade1s" ...="" />
+  </seq>
+
+  <transition id="xfade" type="fade" subtype="crossfade" dur="1s" />
+
+  <par>
+    <video src="foo1.mpg" dur="30s" />
+    <video src="foo2.mpg" begin="10s" dur="10s"
+    transIn="xfade" transOut="xfade" />
+  </par>
+
+  <transition id="awipe" type="barWipe" dur="1s" ...="" />
+
+  <par>
+    <img src="img1.jpg" dur="2s" transOut="awipe" ...=""/>
+    <img src="img2.jpg" begin="5s" dur="2s" ...=""/>
+  </par>
+
+  <transition id="awipe" type="barWipe" dur="2s" ...="" />
+  <transition id="toblack" type="fadeToColor" dur="2s" ...="" />
+
+  <img src="img1.jpg" dur="3s" transIn="awipe" transOut="toblack" ...=""/>
+
+  <transition id="awipe" type="barWipe" dur="1s" ...="" />
+  <transition id="toblack" type="fadeToColor" dur="1s" ...="" />
+
+  <seq>
+    <img src="img1.jpg" dur="5s" fill="transition" ...=""/>
+    <img src="img2.jpg" dur="5s" repeatCount="3"
+    transIn="awipe" transOut="toblack" ...="" />
+    <img src="img3.jpg" dur="5s" ...=""/>
+  </seq>
+
+  <seq>
+    <img src="img1.jpg" dur="10s" ...="" />
+    <img src="img2.jpg" dur="10s" ...="" />
+  </seq>
+
+  <transition id="awipe" type="barWipe" dur="1s" ...="" />
+
+  <seq>
+    <img src="img1.jpg" dur="10s" fill="transition" ...="" />
+    <img src="img2.jpg" dur="10s" transIn="awipe" ...="" />
+  </seq>
+
+  <transition id="wipe1" type="barWipe" subtype="leftToRight" dur="1s"/>
+
+  <seq>
+    <img src="butterfly.jpg" dur="5s" fill="transition" ...="" />
+    <img src="eagle.jpg" dur="5s" fill="transition" transIn="wipe1" ...="" />
+    <img src="wolf.jpg" dur="5s" fill="transition" transIn="wipe1" ...="" />
+    <img src="seal.jpg" dur="5s" transIn="wipe1" ...="" />
+  </seq>
+
+  <transition id="wipe1" type="barWipe" subtype="leftToRight" dur="1s"/>
+
+  <excl>
+    <img src="butterfly.jpg" begin="0" dur="5s" fill="transition" transIn="wipe1" ...="" />
+    <img src="eagle.jpg" begin="button1.click" dur="5s" fill="transition" transIn="wipe1" ...="" />
+    <img src="wolf.jpg" begin="button2.click" dur="5s" fill="transition" transIn="wipe1" ...="" />
+    <img src="seal.jpg" begin="button3.click" dur="5s" fill="transition" transIn="wipe1" ...="" />
+  </excl>
+
+</body>
+</smil>

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -56,8 +56,8 @@ template < > struct type_master < t_dashes > : type_or_either_string < t_dashes,
 template < > struct type_master < t_dur > : type_or_either_string < t_dur, t_svg_time, sz_media, sz_indefinite >
 { using type_or_either_string < t_dur, t_svg_time, sz_media, sz_indefinite > :: type_or_either_string; };
 
-template < > struct type_master < t_dur_repeat > : type_or_string < t_dur_repeat, t_svg_duration, sz_indefinite >
-{ using type_or_string < t_dur_repeat, t_svg_duration, sz_indefinite > :: type_or_string; };
+template < > struct type_master < t_dur_repeat > : type_or_string < t_dur_repeat, t_smilclock, sz_indefinite >
+{ using type_or_string < t_dur_repeat, t_smilclock, sz_indefinite > :: type_or_string; };
 
 template < > struct type_master < t_fontsize > : type_or_string < t_fontsize, t_measure, sz_inherit >
 { using type_or_string < t_fontsize, t_measure, sz_inherit > :: type_or_string; };

@@ -1,6 +1,6 @@
 /*
 ssc (static site checker)
-Copyright (c) 2020-2026 Dylan Harris
+Copyright (c) 2020-2027 Dylan Harris
 https://dylanharris.org/
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 #include "main/standard.h"
 #include "element/element.h"
 #include "type/type.h"
+#include "webpage/page.h"
 
 ids_t& get_varied_names (element* pe)
 {   VERIFY_NOT_NULL (pe, __FILE__, __LINE__);
     return pe -> get_names (); }
+
+bool is_valid_element_id (element* pe, const ::std::string& s)
+{   VERIFY_NOT_NULL (pe, __FILE__, __LINE__);
+    return pe -> get_page ().css ().has_id (s); }
